@@ -1,0 +1,23 @@
+cell_id,app_cpus,dev_cpus,qd,qpairs,controllers,compute,lat,placement,env,workload,rwmix,io_size,engine_cpus
+f1_r_q1,0,2+3+4+5,1,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randread,100,4096,6+7
+f1_w_q1,0,2+3+4+5,1,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randwrite,100,4096,6+7
+f1_m_q1,0,2+3+4+5,1,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randrw,70,4096,6+7
+f1_r_q32,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randread,100,4096,6+7
+f1_w_q32,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randwrite,100,4096,6+7
+f1_m_q32,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randrw,70,4096,6+7
+f1_r_q128,0,2+3+4+5,128,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randread,100,4096,6+7
+f1_w_q128,0,2+3+4+5,128,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randwrite,100,4096,6+7
+f1_m_q128,0,2+3+4+5,128,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randrw,70,4096,6+7
+f2_8k,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randread,100,8192,6+7
+f2_16k,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randread,100,16384,6+7
+f2_64k,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randread,100,65536,6+7
+f2_128k,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randread,100,131072,6+7
+f3_16k_o4k,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr;RC_PERF_EXTRA=-O 4096,randread,100,16384,6+7
+f5_256k,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randread,100,262144,6+7
+f5_256k_w,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randwrite,100,262144,6+7
+f6_nnr,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr;IAU_DEV_FAULT_ERR_EVERY=1000;IAU_DEV_FAULT_ERR_DNR=0,randread,100,4096,6+7
+f6_ipe,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr;IAU_DEV_FAULT_ERR_EVERY=1000;IAU_DEV_FAULT_ERR_SCT=3;IAU_DEV_FAULT_ERR_SC=0;IAU_DEV_FAULT_ERR_DNR=0,randread,100,4096,6+7
+f6_dnr,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr;IAU_DEV_FAULT_ERR_EVERY=1000;IAU_DEV_FAULT_ERR_DNR=1,randread,100,4096,6+7
+f6_dnr_m,0,2+3+4+5,32,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr;IAU_DEV_FAULT_ERR_EVERY=1000;IAU_DEV_FAULT_ERR_DNR=1,randrw,70,4096,6+7
+f10_q128,0,2+3+4+5,128,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr,randread,100,4096,6+7
+f12_q128,0,2+3+4+5,128,1,4,0,1,same-socket,IAU_DEV_CHANNELS=64;IAU_DEV_MODEL=ctrlr;IAU_DEV_FAULT_ERR_EVERY=100;IAU_DEV_FAULT_ERR_DNR=0,randread,100,4096,6+7

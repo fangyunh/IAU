@@ -1,0 +1,100 @@
+@@ -1,14 +1,17 @@
+ endbr64
+ push   %r12
+-mov    %r9d,%r12d
++mov    %rdi,%r12
+ push   %rbp
+ mov    %rsi,%rbp
+ push   %rbx
++mov    %r9d,%ebx
+ sub    $0x40,%rsp
+-mov    0x70(%rsp),%r9d
+ movl   $0x0,0xc(%rsp)
++mov    0x70(%rsp),%r9d
+ mov    0x78(%rsp),%eax
+ mov    0x80(%rsp),%esi
++testb  $0x90,0xc(%rbp)
++jne    <spdk_nvme_ns_cmd_write_with_md>
+ test   $0xfffc,%r9d
+ jne    <spdk_nvme_ns_cmd_write_with_md>
+ vpxor  %xmm0,%xmm0,%xmm0
+@@ -24,7 +27,6 @@
+ movzwl %ax,%eax
+ push   $0x0
+ xor    %ecx,%ecx
+-mov    %rdi,%rbx
+ push   $0x0
+ push   $0x0
+ push   %rsi
+@@ -36,7 +38,7 @@
+ push   $0x1
+ push   0xb0(%rsp)
+ push   0xb0(%rsp)
+-push   %r12
++push   %rbx
+ call   <_nvme_ns_cmd_rw>
+ mov    %rax,%rsi
+ add    $0x60,%rsp
+@@ -55,13 +57,13 @@
+ mov    0xc(%rsp),%r8d
+ cmp    $0xfffffff4,%r8d
+ jne    <spdk_nvme_ns_cmd_write_with_md>
+-mov    0x24(%rbx),%ecx
++mov    0x24(%r12),%ecx
+ test   %ecx,%ecx
+ jne    <spdk_nvme_ns_cmd_write_with_md>
+-mov    0x1c(%rbx),%ecx
++mov    0x1c(%r12),%ecx
+ test   %ecx,%ecx
+ je     <spdk_nvme_ns_cmd_write_with_md>
+-lea    -0x1(%rcx,%r12,1),%eax
++lea    -0x1(%rcx,%rbx,1),%eax
+ xor    %edx,%edx
+ div    %ecx
+ mov    0x0(%rbp),%rdx
+@@ -74,23 +76,38 @@
+ mov    %r8d,%eax
+ pop    %r12
+ ret
++movzwl %si,%esi
++push   %rsi
++movzwl %ax,%eax
++mov    %rbp,%rsi
++push   %rax
++push   %r9
++mov    %ebx,%r9d
++push   $0x1
++push   0x88(%rsp)
++push   0x88(%rsp)
++call   <reloc>
++  reloc R_X86_64_PLT32 nvme_iau_hook_rw-0x4
++add    $0x30,%rsp
++add    $0x40,%rsp
++pop    %rbx
++mov    %eax,%r8d
++pop    %rbp
++mov    %r8d,%eax
++pop    %r12
++ret
+ lea    <spdk_nvme_ns_cmd_write_with_md>(%rip),%r8
+   reloc R_X86_64_PC32 .LC-0x4
+-xor    %eax,%eax
+ lea    <spdk_nvme_ns_cmd_write_with_md>(%rip),%rcx
+   reloc R_X86_64_PC32 .rodata
+ mov    $LINE,%edx
+ lea    <spdk_nvme_ns_cmd_write_with_md>(%rip),%rsi
+   reloc R_X86_64_PC32 .LC-0x4
+ xor    %edi,%edi
++xor    %eax,%eax
+ call   <reloc>
+   reloc R_X86_64_PLT32 spdk_log-0x4
+-add    $0x40,%rsp
+-pop    %rbx
+ mov    $0xffffffea,%r8d
+-pop    %rbp
+-mov    %r8d,%eax
+-pop    %r12
+-ret
++jmp    <spdk_nvme_ns_cmd_write_with_md>
+ mov    $0xffffffea,%r8d
+ jmp    <spdk_nvme_ns_cmd_write_with_md>

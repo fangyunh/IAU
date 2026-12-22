@@ -1,0 +1,147 @@
+
+==========================================================================
+floorplan final report_tns
+--------------------------------------------------------------------------
+tns max 0.00
+
+==========================================================================
+floorplan final report_wns
+--------------------------------------------------------------------------
+wns max 0.00
+
+==========================================================================
+floorplan final report_worst_slack
+--------------------------------------------------------------------------
+worst slack max 804.42
+
+==========================================================================
+floorplan final report_clock_min_period
+--------------------------------------------------------------------------
+
+==========================================================================
+floorplan final report_checks -path_delay min
+--------------------------------------------------------------------------
+Startpoint: _1236269_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: u_ct.u_cn.g_banked.g_row[0].g_col[0].g_bank.u_bank
+          (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                 20.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                 20.00    0.00    0.00 ^ _1236269_/CLK (DFFHQNx1_ASAP7_75t_R)
+     2    0.53   17.14   49.05   49.05 v _1236269_/QN (DFFHQNx1_ASAP7_75t_R)
+                                         _0064946_ (net)
+                 17.14    0.00   49.05 v _0638578_/A (INVxp33_ASAP7_75t_R)
+     1    0.28   13.37   12.39   61.43 ^ _0638578_/Y (INVxp33_ASAP7_75t_R)
+                                         u_in.cn_s_q[0] (net)
+                 13.37    0.00   61.43 ^ u_ct.u_cn.g_banked.g_row[0].g_col[0].g_bank.u_bank/wd[0] (srambank_256x4x16_6t122)
+                                 61.43   data arrival time
+
+                 20.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                         10.00   10.00   clock uncertainty
+                          0.00   10.00   clock reconvergence pessimism
+                                 10.00 ^ u_ct.u_cn.g_banked.g_row[0].g_col[0].g_bank.u_bank/clk (srambank_256x4x16_6t122)
+                         23.21   33.21   library hold time
+                                 33.21   data required time
+-----------------------------------------------------------------------------
+                                 33.21   data required time
+                                -61.43   data arrival time
+-----------------------------------------------------------------------------
+                                 28.22   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_checks -path_delay max
+--------------------------------------------------------------------------
+Startpoint: _1173969_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: mw_be[16] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                 20.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                 20.00    0.00    0.00 ^ _1173969_/CLK (DFFHQNx1_ASAP7_75t_R)
+     2    0.64   18.07   49.83   49.83 v _1173969_/QN (DFFHQNx1_ASAP7_75t_R)
+                                         _0003102_ (net)
+                 18.07    0.00   49.83 v _0638024_/A (INVxp33_ASAP7_75t_R)
+    56   30.39  791.28  367.94  417.77 ^ _0638024_/Y (INVxp33_ASAP7_75t_R)
+                                         mw_be[0] (net)
+                791.28    0.00  417.77 ^ _1278389_/A (BUFx2_ASAP7_75t_R)
+     1    1.00   29.62   91.01  508.78 ^ _1278389_/Y (BUFx2_ASAP7_75t_R)
+                                         mw_be[16] (net)
+                 29.62    0.00  508.78 ^ mw_be[16] (out)
+                                508.78   data arrival time
+
+                 20.00 3333.00 3333.00   clock clk (rise edge)
+                          0.00 3333.00   clock network delay (ideal)
+                        -20.00 3313.00   clock uncertainty
+                          0.00 3313.00   clock reconvergence pessimism
+                       -1999.80 1313.20   output external delay
+                               1313.20   data required time
+-----------------------------------------------------------------------------
+                               1313.20   data required time
+                               -508.78   data arrival time
+-----------------------------------------------------------------------------
+                                804.42   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_checks -unconstrained
+--------------------------------------------------------------------------
+Startpoint: _1173969_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: mw_be[16] (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                 20.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                 20.00    0.00    0.00 ^ _1173969_/CLK (DFFHQNx1_ASAP7_75t_R)
+     2    0.64   18.07   49.83   49.83 v _1173969_/QN (DFFHQNx1_ASAP7_75t_R)
+                                         _0003102_ (net)
+                 18.07    0.00   49.83 v _0638024_/A (INVxp33_ASAP7_75t_R)
+    56   30.39  791.28  367.94  417.77 ^ _0638024_/Y (INVxp33_ASAP7_75t_R)
+                                         mw_be[0] (net)
+                791.28    0.00  417.77 ^ _1278389_/A (BUFx2_ASAP7_75t_R)
+     1    1.00   29.62   91.01  508.78 ^ _1278389_/Y (BUFx2_ASAP7_75t_R)
+                                         mw_be[16] (net)
+                 29.62    0.00  508.78 ^ mw_be[16] (out)
+                                508.78   data arrival time
+
+                 20.00 3333.00 3333.00   clock clk (rise edge)
+                          0.00 3333.00   clock network delay (ideal)
+                        -20.00 3313.00   clock uncertainty
+                          0.00 3313.00   clock reconvergence pessimism
+                       -1999.80 1313.20   output external delay
+                               1313.20   data required time
+-----------------------------------------------------------------------------
+                               1313.20   data required time
+                               -508.78   data arrival time
+-----------------------------------------------------------------------------
+                                804.42   slack (MET)
+
+
+
+==========================================================================
+floorplan final report_power
+--------------------------------------------------------------------------
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             3.85e-02   3.36e-04   2.28e-05   3.89e-02  15.6%
+Combinational          2.17e-03   4.45e-03   2.27e-05   6.65e-03   2.7%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  2.04e-01   0.00e+00   0.00e+00   2.04e-01  81.8%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.45e-01   4.78e-03   4.55e-05   2.50e-01 100.0%
+                          98.1%       1.9%       0.0%

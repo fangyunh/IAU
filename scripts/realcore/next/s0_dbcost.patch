@@ -1,0 +1,108 @@
+diff -ru a/lib/nvme/nvme_pcie_common.c b/lib/nvme/nvme_pcie_common.c
+--- a/lib/nvme/nvme_pcie_common.c	2026-10-29 22:35:06.169876519 +0000
++++ b/lib/nvme/nvme_pcie_common.c	2026-10-29 22:35:06.188820119 +0000
+@@ -21,6 +21,49 @@
+ 
+ static struct spdk_nvme_pcie_stat g_dummy_stat = {};
+ 
++/* P14: the doorbell-cost knob (nvme_pcie_internal.h nvme_db_cost()), same evidence line as the IAU fork */
++uint64_t g_nvme_db_cost_ticks;
++
++void __attribute__((noinline))
++nvme_db_cost_spin(uint64_t ticks)
++{
++	uint64_t t0 = spdk_get_ticks();
++
++	while (spdk_get_ticks() - t0 < ticks) {
++	}
++}
++
++static uint64_t
++db_cost_env_ticks(const char *name, long *ns_out)
++{
++	const char *v = getenv(name);
++	long ns = v != NULL ? strtol(v, NULL, 10) : 0;
++
++	*ns_out = ns > 0 ? ns : 0;
++	return ns > 0 ? spdk_max(1ull, (uint64_t)(((__uint128_t)ns * spdk_get_ticks_hz()) / 1000000000ull)) : 0;
++}
++
++static void
++db_cost_load(void)
++{
++	long ns;
++
++	g_nvme_db_cost_ticks = db_cost_env_ticks("SPDK_DB_COST_NS", &ns);
++	if (ns > 0) {
++		fprintf(stderr, "MD_DBCOST ssd_ns=%ld iau_ns=0 ticks=%" PRIu64 " iau_ticks=0\n",
++			ns, g_nvme_db_cost_ticks);
++	}
++}
++
++/* once per process, from the first IO qpair construct (pthread_once: perf's workers create qpairs concurrently) */
++void
++nvme_db_cost_init(void)
++{
++	static pthread_once_t once = PTHREAD_ONCE_INIT;
++
++	pthread_once(&once, db_cost_load);
++}
++
+ static void nvme_pcie_fail_request_bad_vtophys(struct spdk_nvme_qpair *qpair,
+ 		struct nvme_tracker *tr);
+ 
+@@ -226,6 +269,10 @@
+ 		}
+ 	}
+ 
++	if (qpair->id != 0) {
++		nvme_db_cost_init();	/* before any IO doorbell */
++	}
++
+ 	pqpair->sq_tdbl = pctrlr->doorbell_base + (2 * qpair->id + 0) * pctrlr->doorbell_stride_u32;
+ 	pqpair->cq_hdbl = pctrlr->doorbell_base + (2 * qpair->id + 1) * pctrlr->doorbell_stride_u32;
+ 
+diff -ru a/lib/nvme/nvme_pcie_internal.h b/lib/nvme/nvme_pcie_internal.h
+--- a/lib/nvme/nvme_pcie_internal.h	2026-10-29 22:35:06.166644005 +0000
++++ b/lib/nvme/nvme_pcie_internal.h	2026-10-29 22:35:06.188265490 +0000
+@@ -245,6 +245,20 @@
+ 	return true;
+ }
+ 
++/* P14: SPDK_DB_COST_NS spins this many TSC ticks after each IO doorbell store, as an uncached MMIO write would stall;
++ * 0 (default) = off. Admin doorbells are not charged */
++extern uint64_t g_nvme_db_cost_ticks;
++void nvme_db_cost_spin(uint64_t ticks);
++void nvme_db_cost_init(void);
++
++static inline __attribute__((always_inline)) void
++nvme_db_cost(uint64_t ticks)
++{
++	if (spdk_unlikely(ticks != 0)) {
++		nvme_db_cost_spin(ticks);
++	}
++}
++
+ static inline void
+ nvme_pcie_qpair_ring_sq_doorbell(struct spdk_nvme_qpair *qpair)
+ {
+@@ -271,6 +285,9 @@
+ 		g_thread_mmio_ctrlr = pctrlr;
+ 		spdk_mmio_write_4(pqpair->sq_tdbl, pqpair->sq_tail);
+ 		g_thread_mmio_ctrlr = NULL;
++		if (spdk_unlikely(g_nvme_db_cost_ticks != 0) && qpair->id != 0) {	/* IO doorbells only */
++			nvme_db_cost_spin(g_nvme_db_cost_ticks);
++		}
+ 	}
+ }
+ 
+@@ -294,6 +311,9 @@
+ 		g_thread_mmio_ctrlr = pctrlr;
+ 		spdk_mmio_write_4(pqpair->cq_hdbl, pqpair->cq_head);
+ 		g_thread_mmio_ctrlr = NULL;
++		if (spdk_unlikely(g_nvme_db_cost_ticks != 0) && qpair->id != 0) {	/* IO doorbells only */
++			nvme_db_cost_spin(g_nvme_db_cost_ticks);
++		}
+ 	}
+ }
+ 

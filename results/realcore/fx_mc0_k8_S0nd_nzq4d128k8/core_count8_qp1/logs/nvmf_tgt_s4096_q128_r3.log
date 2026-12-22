@@ -1,0 +1,1007 @@
+[2026-12-09 23:53:23.995800] Starting SPDK v26.05-pre / DPDK 25.11.0 initialization...
+[2026-12-09 23:53:23.995876] [ DPDK EAL parameters: nvmf --no-shconf -c 0x16db6cfb6db6c -m 2048 --huge-unlink --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --iova-mode=va --base-virtaddr=0x200000000000 --match-allocations --file-prefix=spdk_pid247325 ]
+EAL: '-c <coremask>' option is deprecated, and will be removed in a future release
+EAL: 	Use '-l <corelist>' or '--lcores=<corelist>' option instead
+[2026-12-09 23:53:24.347233] app.c: 970:spdk_app_start: *NOTICE*: Total cores available: 32
+[2026-12-09 23:53:24.380568] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 3
+[2026-12-09 23:53:24.380579] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 5
+[2026-12-09 23:53:24.380683] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 6
+[2026-12-09 23:53:24.380777] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 8
+[2026-12-09 23:53:24.380875] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 9
+[2026-12-09 23:53:24.381001] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 11
+[2026-12-09 23:53:24.381101] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 12
+[2026-12-09 23:53:24.381214] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 14
+[2026-12-09 23:53:24.381312] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 15
+[2026-12-09 23:53:24.381430] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 17
+[2026-12-09 23:53:24.381440] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 18
+[2026-12-09 23:53:24.381454] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 20
+[2026-12-09 23:53:24.381467] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 21
+[2026-12-09 23:53:24.381493] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 23
+[2026-12-09 23:53:24.381590] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 24
+[2026-12-09 23:53:24.381614] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 25
+[2026-12-09 23:53:24.381724] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 26
+[2026-12-09 23:53:24.381824] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 27
+[2026-12-09 23:53:24.381839] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 30
+[2026-12-09 23:53:24.381859] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 31
+[2026-12-09 23:53:24.381870] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 33
+[2026-12-09 23:53:24.381893] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 34
+[2026-12-09 23:53:24.381913] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 36
+[2026-12-09 23:53:24.381933] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 37
+[2026-12-09 23:53:24.381954] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 39
+[2026-12-09 23:53:24.381974] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 40
+[2026-12-09 23:53:24.381994] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 42
+[2026-12-09 23:53:24.382014] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 43
+[2026-12-09 23:53:24.382034] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 45
+[2026-12-09 23:53:24.382044] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 46
+[2026-12-09 23:53:24.382057] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 48
+[2026-12-09 23:53:24.382060] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 2
+[2026-12-09 23:53:24.931226] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:24.931260] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:24.931272] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:24.931300] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:24.931314] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null1 (0x55bd2d2fe331): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.931325] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:24.931340] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null1
+[2026-12-09 23:53:24.931527] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:24.931540] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:24.931551] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:24.931563] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:24.931575] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null1 (0x55bd2d2fe331): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.931585] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null1
+[2026-12-09 23:53:24.931597] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null1: Cannot allocate memory
+[2026-12-09 23:53:24.931704] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:24.931714] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:24.931724] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:24.931733] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:24.931744] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null1 (0x55bd2d2fe331): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.931753] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:24.931763] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d2ff7e0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.931773] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:24.962547] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:24.962562] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:24.962572] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:24.962584] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:24.962595] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null2 (0x55bd2d300661): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.962605] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:24.962617] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null2
+[2026-12-09 23:53:24.962712] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:24.962731] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:24.962741] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:24.962751] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:24.962761] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null2 (0x55bd2d300661): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.962775] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null2
+[2026-12-09 23:53:24.962785] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null2: Cannot allocate memory
+[2026-12-09 23:53:24.962913] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:24.962922] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:24.962931] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:24.962940] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:24.962949] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null2 (0x55bd2d300661): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.962957] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:24.962966] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d3085c0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.962975] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:24.994958] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:24.994977] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:24.994986] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:24.994998] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:24.995008] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null3 (0x55bd2d3093a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.995018] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:24.995028] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null3
+[2026-12-09 23:53:24.995137] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:24.995147] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:24.995156] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:24.995166] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:24.995176] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null3 (0x55bd2d3093a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.995186] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null3
+[2026-12-09 23:53:24.995206] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null3: Cannot allocate memory
+[2026-12-09 23:53:24.995311] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:24.995321] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:24.995330] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:24.995340] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:24.995350] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null3 (0x55bd2d3093a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.995360] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:24.995369] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d30b590): Operation not permitted (rc=-1)
+[2026-12-09 23:53:24.995378] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.026517] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.026535] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.026546] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.026559] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.026571] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null4 (0x55bd2d314601): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.026581] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.026593] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null4
+[2026-12-09 23:53:25.026698] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.026710] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.026720] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.026732] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.026743] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null4 (0x55bd2d314601): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.026754] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null4
+[2026-12-09 23:53:25.026769] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null4: Cannot allocate memory
+[2026-12-09 23:53:25.026922] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.026934] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.026944] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.026956] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.026975] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null4 (0x55bd2d314601): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.026986] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.026997] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d314e30): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.027007] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.058504] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.058521] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.058532] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.058544] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.058555] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null5 (0x55bd2d320421): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.058566] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.058578] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null5
+[2026-12-09 23:53:25.058681] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.058693] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.058703] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.058715] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.058726] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null5 (0x55bd2d320421): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.058736] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null5
+[2026-12-09 23:53:25.058747] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null5: Cannot allocate memory
+[2026-12-09 23:53:25.058857] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.058869] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.058880] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.058892] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.058903] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null5 (0x55bd2d320421): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.058913] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.058925] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d320ec0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.058935] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.090501] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.090527] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.090538] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.090550] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.090562] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null6 (0x55bd2d328421): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.090572] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.090585] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null6
+[2026-12-09 23:53:25.090689] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.090700] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.090711] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.090723] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.090735] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null6 (0x55bd2d328421): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.090746] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null6
+[2026-12-09 23:53:25.090757] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null6: Cannot allocate memory
+[2026-12-09 23:53:25.090882] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.090902] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.090913] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.090924] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.090936] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null6 (0x55bd2d328421): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.090946] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.090958] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d328da0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.090968] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.122502] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.122519] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.122530] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.122543] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.122555] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null7 (0x55bd2d328a71): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.122565] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.122586] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null7
+[2026-12-09 23:53:25.122746] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.122757] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.122770] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.122783] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.122795] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null7 (0x55bd2d328a71): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.122806] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null7
+[2026-12-09 23:53:25.122817] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null7: Cannot allocate memory
+[2026-12-09 23:53:25.122921] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.122933] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.122943] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.122955] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.122967] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null7 (0x55bd2d328a71): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.122978] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.122989] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d330ca0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.123000] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.154503] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.154521] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.154532] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.154544] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.154556] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null8 (0x55bd2d331101): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.154566] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.154578] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null8
+[2026-12-09 23:53:25.154704] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.154716] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.154726] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.154738] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.154757] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null8 (0x55bd2d331101): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.154770] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null8
+[2026-12-09 23:53:25.154782] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null8: Cannot allocate memory
+[2026-12-09 23:53:25.154887] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.154899] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.154909] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.154921] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.154932] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null8 (0x55bd2d331101): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.154942] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.154954] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d338ae0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.154965] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.186538] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.186555] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.186566] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.186578] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.186590] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null9 (0x55bd2d338f41): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.186600] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.186613] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null9
+[2026-12-09 23:53:25.186721] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.186733] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.186743] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.186755] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.186770] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null9 (0x55bd2d338f41): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.186781] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null9
+[2026-12-09 23:53:25.186792] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null9: Cannot allocate memory
+[2026-12-09 23:53:25.186898] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.186909] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.186930] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.186941] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.186954] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null9 (0x55bd2d338f41): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.186964] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.186975] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d340860): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.186985] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.218505] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.218522] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.218533] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.218545] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.218557] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null10 (0x55bd2d3890a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.218567] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.218580] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null10
+[2026-12-09 23:53:25.218686] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.218697] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.218708] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.218720] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.218731] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null10 (0x55bd2d3890a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.218742] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null10
+[2026-12-09 23:53:25.218753] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null10: Cannot allocate memory
+[2026-12-09 23:53:25.218861] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.218874] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.218885] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.218896] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.218907] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null10 (0x55bd2d3890a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.218918] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.218929] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d390920): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.218946] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.250504] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.250522] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.250533] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.250545] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.250557] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null11 (0x55bd2d3b1021): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.250567] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.250580] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null11
+[2026-12-09 23:53:25.250685] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.250697] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.250707] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.250719] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.250730] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null11 (0x55bd2d3b1021): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.250741] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null11
+[2026-12-09 23:53:25.250752] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null11: Cannot allocate memory
+[2026-12-09 23:53:25.250860] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.250873] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.250883] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.250895] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.250906] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null11 (0x55bd2d3b1021): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.250917] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.250928] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d3b8be0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.250939] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.282503] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.282520] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.282531] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.282543] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.282562] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null12 (0x55bd2d3b86f1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.282573] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.282585] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null12
+[2026-12-09 23:53:25.282689] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.282701] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.282712] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.282723] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.282735] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null12 (0x55bd2d3b86f1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.282746] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null12
+[2026-12-09 23:53:25.282757] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null12: Cannot allocate memory
+[2026-12-09 23:53:25.282867] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.282880] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.282891] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.282902] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.282914] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null12 (0x55bd2d3b86f1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.282925] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.282936] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d398340): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.282946] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.314504] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.314522] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.314533] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.314545] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.314556] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null13 (0x55bd2d39aa61): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.314567] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.314579] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null13
+[2026-12-09 23:53:25.314682] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.314694] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.314712] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.314723] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.314735] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null13 (0x55bd2d39aa61): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.314746] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null13
+[2026-12-09 23:53:25.314757] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null13: Cannot allocate memory
+[2026-12-09 23:53:25.314952] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.314964] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.314974] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.314983] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.314994] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null13 (0x55bd2d39aa61): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.315003] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.315012] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d39ff30): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.315022] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.346506] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.346524] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.346535] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.346547] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.346558] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null14 (0x55bd2d3a0371): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.346568] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.346581] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null14
+[2026-12-09 23:53:25.346685] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.346697] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.346707] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.346718] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.346730] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null14 (0x55bd2d3a0371): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.346741] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null14
+[2026-12-09 23:53:25.346752] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null14: Cannot allocate memory
+[2026-12-09 23:53:25.346861] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.346903] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.346913] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.346922] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.346932] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null14 (0x55bd2d3a0371): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.346942] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.346951] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d3a7d80): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.346961] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.378506] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.378524] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.378534] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.378547] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.378558] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null15 (0x55bd2d3a81c1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.378569] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.378581] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null15
+[2026-12-09 23:53:25.378686] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.378695] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.378705] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.378714] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.378725] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null15 (0x55bd2d3a81c1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.378735] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null15
+[2026-12-09 23:53:25.378743] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null15: Cannot allocate memory
+[2026-12-09 23:53:25.378850] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.378860] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.378870] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.378879] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.378890] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null15 (0x55bd2d3a81c1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.378909] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.378918] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d3afac0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.378928] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.410509] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.410527] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.410538] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.410551] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.410563] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null16 (0x55bd2d3afd81): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.410573] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.410585] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null16
+[2026-12-09 23:53:25.410691] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.410700] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.410710] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.410719] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.410730] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null16 (0x55bd2d3afd81): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.410740] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null16
+[2026-12-09 23:53:25.410750] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null16: Cannot allocate memory
+[2026-12-09 23:53:25.410857] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.410868] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.410877] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.410887] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.410897] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null16 (0x55bd2d3afd81): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.410907] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.410916] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d3475c0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.410926] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.442509] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.442527] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.442547] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.442557] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.442568] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null17 (0x55bd2d347a01): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.442577] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.442588] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null17
+[2026-12-09 23:53:25.442760] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.442774] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.442783] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.442793] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.442804] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null17 (0x55bd2d347a01): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.442813] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null17
+[2026-12-09 23:53:25.442823] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null17: Cannot allocate memory
+[2026-12-09 23:53:25.442926] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.442936] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.442945] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.442955] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.442966] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null17 (0x55bd2d347a01): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.442975] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.442984] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d34f200): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.442992] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.474508] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.474526] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.474537] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.474548] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.474558] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null18 (0x55bd2d36f911): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.474568] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.474578] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null18
+[2026-12-09 23:53:25.474681] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.474700] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.474709] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.474719] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.474729] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null18 (0x55bd2d36f911): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.474739] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null18
+[2026-12-09 23:53:25.474749] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null18: Cannot allocate memory
+[2026-12-09 23:53:25.474854] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.474864] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.474874] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.474883] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.474893] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null18 (0x55bd2d36f911): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.474903] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.474912] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d377120): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.474922] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.506507] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.506525] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.506535] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.506548] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.506559] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null19 (0x55bd2d377561): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.506570] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.506583] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null19
+[2026-12-09 23:53:25.506688] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.506699] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.506710] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.506721] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.506733] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null19 (0x55bd2d377561): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.506760] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null19
+[2026-12-09 23:53:25.506775] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null19: Cannot allocate memory
+[2026-12-09 23:53:25.506879] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.506890] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.506901] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.506912] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.506924] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null19 (0x55bd2d377561): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.506934] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.506946] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d37ef60): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.506956] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.538506] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.538524] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.538535] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.538547] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.538559] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null20 (0x55bd2d37f3a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.538569] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.538581] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null20
+[2026-12-09 23:53:25.538686] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.538697] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.538708] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.538719] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.538730] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null20 (0x55bd2d37f3a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.538741] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null20
+[2026-12-09 23:53:25.538752] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null20: Cannot allocate memory
+[2026-12-09 23:53:25.538860] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.538873] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.538883] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.538903] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.538915] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null20 (0x55bd2d37f3a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.538925] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.538936] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d386970): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.538948] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.570508] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.570525] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.570536] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.570548] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.570560] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null21 (0x55bd2d386db1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.570571] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.570583] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null21
+[2026-12-09 23:53:25.570820] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.570832] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.570843] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.570855] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.570866] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null21 (0x55bd2d386db1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.570877] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null21
+[2026-12-09 23:53:25.570887] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null21: Cannot allocate memory
+[2026-12-09 23:53:25.570991] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.571003] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.571013] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.571024] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.571036] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null21 (0x55bd2d386db1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.571047] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.571058] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d354c20): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.571069] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.602507] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.602524] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.602535] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.602548] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.602559] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null22 (0x55bd2d3868f1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.602570] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.602582] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null22
+[2026-12-09 23:53:25.602688] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.602699] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.602710] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.602721] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.602733] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null22 (0x55bd2d3868f1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.602744] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null22
+[2026-12-09 23:53:25.602754] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null22: Cannot allocate memory
+[2026-12-09 23:53:25.602916] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.602929] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.602939] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.602951] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.602962] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null22 (0x55bd2d3868f1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.602973] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.602984] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d35c8b0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.602995] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.634508] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.634526] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.634537] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.634549] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.634560] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null23 (0x55bd2d35c4b1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.634578] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.634591] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null23
+[2026-12-09 23:53:25.634695] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.634706] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.634717] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.634728] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.634740] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null23 (0x55bd2d35c4b1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.634750] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null23
+[2026-12-09 23:53:25.634761] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null23: Cannot allocate memory
+[2026-12-09 23:53:25.634869] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.634880] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.634890] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.634902] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.634913] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null23 (0x55bd2d35c4b1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.634924] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.634935] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d364480): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.634945] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.666507] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.666525] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.666536] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.666548] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.666560] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null24 (0x55bd2d364081): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.666570] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.666582] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null24
+[2026-12-09 23:53:25.666684] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.666695] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.666706] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.666724] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.666736] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null24 (0x55bd2d364081): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.666747] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null24
+[2026-12-09 23:53:25.666758] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null24: Cannot allocate memory
+[2026-12-09 23:53:25.666864] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.666884] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.666894] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.666906] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.666918] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null24 (0x55bd2d364081): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.666928] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.666940] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d36c190): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.666951] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.698508] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.698530] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.698541] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.698553] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.698564] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null25 (0x55bd2d36bd11): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.698575] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.698587] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null25
+[2026-12-09 23:53:25.698760] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.698778] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.698789] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.698801] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.698812] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null25 (0x55bd2d36bd11): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.698823] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null25
+[2026-12-09 23:53:25.698834] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null25: Cannot allocate memory
+[2026-12-09 23:53:25.698940] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.698959] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.698970] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.698981] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.698993] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null25 (0x55bd2d36bd11): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.699004] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.699015] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d3bd450): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.699025] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.730512] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.730530] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.730541] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.730553] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.730565] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null26 (0x55bd2d51d2a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.730575] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.730587] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null26
+[2026-12-09 23:53:25.730989] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.731002] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.731013] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.731025] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.731036] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null26 (0x55bd2d51d2a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.731046] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null26
+[2026-12-09 23:53:25.731057] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null26: Cannot allocate memory
+[2026-12-09 23:53:25.731163] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.731174] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.731184] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.731193] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.731203] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null26 (0x55bd2d51d2a1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.731213] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.731231] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d524b70): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.731240] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.762527] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.762545] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.762556] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.762569] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.762580] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null27 (0x55bd2d421b91): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.762590] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.762603] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null27
+[2026-12-09 23:53:25.763074] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.763088] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.763098] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.763110] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.763122] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null27 (0x55bd2d421b91): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.763130] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null27
+[2026-12-09 23:53:25.763139] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null27: Cannot allocate memory
+[2026-12-09 23:53:25.763246] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.763256] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.763265] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.763275] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.763285] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null27 (0x55bd2d421b91): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.763295] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.763304] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d429420): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.763314] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.794744] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.794761] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.794859] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.794880] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.794892] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null28 (0x55bd2d429861): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.794902] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.794914] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null28
+[2026-12-09 23:53:25.795275] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.795285] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.795295] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.795304] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.795315] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null28 (0x55bd2d429861): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.795324] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null28
+[2026-12-09 23:53:25.795333] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null28: Cannot allocate memory
+[2026-12-09 23:53:25.795437] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.795447] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.795456] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.795466] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.795476] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null28 (0x55bd2d429861): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.795486] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.795495] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d431180): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.795505] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.826739] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.826756] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.826770] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.826783] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.826795] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null29 (0x55bd2d430ea1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.826805] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.826817] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null29
+[2026-12-09 23:53:25.827175] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.827193] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.827202] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.827212] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.827223] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null29 (0x55bd2d430ea1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.827232] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null29
+[2026-12-09 23:53:25.827241] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null29: Cannot allocate memory
+[2026-12-09 23:53:25.827345] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.827354] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.827364] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.827373] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.827384] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null29 (0x55bd2d430ea1): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.827393] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.827403] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d524ee0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.827413] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.858737] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.858754] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.858768] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.858781] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.858792] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null30 (0x55bd2d525321): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.858802] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.858815] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null30
+[2026-12-09 23:53:25.859171] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.859181] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.859191] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.859200] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.859211] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null30 (0x55bd2d525321): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.859220] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null30
+[2026-12-09 23:53:25.859237] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null30: Cannot allocate memory
+[2026-12-09 23:53:25.859340] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.859349] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.859359] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.859368] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.859379] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null30 (0x55bd2d525321): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.859389] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.859399] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d52cad0): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.859409] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:25.890739] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.890756] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.890769] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.890783] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.890794] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null31 (0x55bd2d52d031): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.890805] vbdev_gpt.c: 529:vbdev_gpt_read_gpt: *ERROR*: Failed to get an io_channel.
+[2026-12-09 23:53:25.890817] vbdev_gpt.c: 582:vbdev_gpt_examine: *ERROR*: Failed to read info from bdev Null31
+[2026-12-09 23:53:25.891172] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.891183] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.891192] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.891202] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.891212] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null31 (0x55bd2d52d031): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.891222] bdev_raid.c:3914:raid_bdev_examine_load_sb: *ERROR*: Failed to get io channel for bdev Null31
+[2026-12-09 23:53:25.891231] bdev_raid.c:3941:raid_bdev_examine_done: *ERROR*: Failed to examine bdev Null31: Cannot allocate memory
+[2026-12-09 23:53:25.891334] iobuf.c: 425:iobuf_channel_node_populate: *ERROR*: Failed to populate 'accel' iobuf small buffer cache at 0/128 entries. You may need to increase spdk_iobuf_opts.small_pool_count (8192)
+[2026-12-09 23:53:25.891343] iobuf.c: 428:iobuf_channel_node_populate: *ERROR*: See scripts/calc-iobuf.py for guidance on how to calculate this value.
+[2026-12-09 23:53:25.891353] accel.c:3059:accel_create_channel: *ERROR*: Failed to initialize iobuf accel channel
+[2026-12-09 23:53:25.891364] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device accel (0x55bd08008350): Cannot allocate memory (rc=-12)
+[2026-12-09 23:53:25.891382] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device bdev_Null31 (0x55bd2d52d031): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.891392] blobstore.c:3643:bs_channel_create: *ERROR*: Failed to create device channel.
+[2026-12-09 23:53:25.891401] thread.c:2449:spdk_get_io_channel: *ERROR*: could not create io_channel for io_device blobstore (0x55bd2d534820): Operation not permitted (rc=-1)
+[2026-12-09 23:53:25.891411] blobstore.c:6174:bs_register_md_thread: *ERROR*: Failed to get IO channel.
+[2026-12-09 23:53:26.263421] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.263445] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=0 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.263456] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.285515] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0: enabling controller
+[2026-12-09 23:53:26.295576] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.295591] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=1 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.295602] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.317650] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu1: enabling controller
+[2026-12-09 23:53:26.327479] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.327493] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=2 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.327504] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.349551] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu2: enabling controller
+[2026-12-09 23:53:26.359473] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.359487] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=3 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.359497] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.381543] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu3: enabling controller
+[2026-12-09 23:53:26.391475] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.391490] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=4 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.391501] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.413548] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu4: enabling controller
+[2026-12-09 23:53:26.423378] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.423392] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=5 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.423403] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.445448] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu5: enabling controller
+[2026-12-09 23:53:26.455568] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.455582] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=6 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.455593] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.477639] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu6: enabling controller
+[2026-12-09 23:53:26.487472] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.487485] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=7 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.487496] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.509544] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu7: enabling controller
+[2026-12-09 23:53:26.519471] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.519485] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=8 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.519496] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.541546] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu8: enabling controller
+[2026-12-09 23:53:26.551470] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.551485] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=9 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.551495] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.573544] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu9: enabling controller
+[2026-12-09 23:53:26.583373] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.583387] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=10 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.583397] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.605442] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu10: enabling controller
+[2026-12-09 23:53:26.615560] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.615574] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=11 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.615585] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.637632] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu11: enabling controller
+[2026-12-09 23:53:26.647473] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.647487] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=12 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.647498] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.669540] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu12: enabling controller
+[2026-12-09 23:53:26.679469] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.679483] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=13 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.679494] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.701562] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu13: enabling controller
+[2026-12-09 23:53:26.711478] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.711497] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=14 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.711507] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.733584] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu14: enabling controller
+[2026-12-09 23:53:26.743379] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.743397] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=15 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.743408] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.765483] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu15: enabling controller
+[2026-12-09 23:53:26.775572] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.775593] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=16 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.775603] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.797680] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu16: enabling controller
+[2026-12-09 23:53:26.807479] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.807497] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=17 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.807508] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.829588] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu17: enabling controller
+[2026-12-09 23:53:26.839474] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.839493] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=18 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.839503] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.861586] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu18: enabling controller
+[2026-12-09 23:53:26.871481] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.871500] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=19 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.871511] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.893597] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu19: enabling controller
+[2026-12-09 23:53:26.903373] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.903392] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=20 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.903403] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.925478] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu20: enabling controller
+[2026-12-09 23:53:26.935571] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.935589] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=21 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.935600] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.957677] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu21: enabling controller
+[2026-12-09 23:53:26.967476] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.967494] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=22 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.967505] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:26.989585] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu22: enabling controller
+[2026-12-09 23:53:26.999470] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:26.999491] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=23 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:26.999501] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:27.021579] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu23: enabling controller
+[2026-12-09 23:53:27.031474] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:27.031492] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=24 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:27.031504] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:27.053584] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu24: enabling controller
+[2026-12-09 23:53:27.063374] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:27.063393] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=25 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:27.063404] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:27.085484] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu25: enabling controller
+[2026-12-09 23:53:27.095573] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:27.095594] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=26 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:27.095605] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:27.117678] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu26: enabling controller
+[2026-12-09 23:53:27.127473] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:27.127493] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=27 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:27.127504] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:27.149580] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu27: enabling controller
+[2026-12-09 23:53:27.159466] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:27.159485] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=28 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:27.159495] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:27.181573] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu28: enabling controller
+[2026-12-09 23:53:27.191470] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:27.191491] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=29 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:27.191502] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:27.213577] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu29: enabling controller
+[2026-12-09 23:53:27.222484] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:27.222502] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=30 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:27.222513] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:27.244589] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu30: enabling controller
+[2026-12-09 23:53:27.254475] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=1000 tmax=250000 channels=64
+[2026-12-09 23:53:27.254494] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=31 model=ctrlr fastpath=1 channels=64 tmax=250000 lmin_ns=1000 svc_ticks=8400 lmin_ticks=2100 override=-
+[2026-12-09 23:53:27.254504] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=0 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:53:27.276582] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu31: enabling controller
+[2026-12-09 23:53:27.290330] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=6 qid=1 lcore=11 n=32
+[2026-12-09 23:53:27.290491] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=7 qid=1 lcore=12 n=32
+[2026-12-09 23:53:27.290534] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=3 qid=1 lcore=6 n=32
+[2026-12-09 23:53:27.290534] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=7 qid=1 lcore=12 users=1
+[2026-12-09 23:53:27.290589] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=1 qid=1 lcore=3 n=32
+[2026-12-09 23:53:27.290637] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=2 qid=1 lcore=5 n=32
+[2026-12-09 23:53:27.290676] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=2 qid=1 lcore=5 users=1
+[2026-12-09 23:53:27.290677] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=4 qid=1 lcore=8 n=32
+[2026-12-09 23:53:27.290677] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=3 qid=1 lcore=6 users=1
+[2026-12-09 23:53:27.290720] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=4 qid=1 lcore=8 users=1
+[2026-12-09 23:53:27.290722] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=5 qid=1 lcore=9 n=32
+[2026-12-09 23:53:27.290768] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=5 qid=1 lcore=9 users=1
+[2026-12-09 23:53:27.290779] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=0 qid=1 lcore=2 n=32
+[2026-12-09 23:53:27.290820] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=0 qid=1 lcore=2 users=1
+[2026-12-09 23:53:27.294431] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=6 qid=1 lcore=11 users=1
+[2026-12-09 23:53:27.295557] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=1 qid=1 lcore=3 users=1
+[2026-12-09 23:53:27.310608] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=15 qid=1 lcore=24 n=32
+[2026-12-09 23:53:27.311103] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=14 qid=1 lcore=23 n=32
+[2026-12-09 23:53:27.311162] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=15 qid=1 lcore=24 users=1
+[2026-12-09 23:53:27.311432] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=8 qid=1 lcore=14 n=32
+[2026-12-09 23:53:27.311494] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=8 qid=1 lcore=14 users=1
+[2026-12-09 23:53:27.311536] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=13 qid=1 lcore=21 n=32
+[2026-12-09 23:53:27.312263] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=9 qid=1 lcore=15 n=32
+[2026-12-09 23:53:27.312323] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=9 qid=1 lcore=15 users=1
+[2026-12-09 23:53:27.312390] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=10 qid=1 lcore=17 n=32
+[2026-12-09 23:53:27.312432] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=10 qid=1 lcore=17 users=1
+[2026-12-09 23:53:27.313728] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=12 qid=1 lcore=20 n=32
+[2026-12-09 23:53:27.314677] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=13 qid=1 lcore=21 users=1
+[2026-12-09 23:53:27.314708] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=14 qid=1 lcore=23 users=1
+[2026-12-09 23:53:27.315827] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=11 qid=1 lcore=18 n=32
+[2026-12-09 23:53:27.315880] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=11 qid=1 lcore=18 users=1
+[2026-12-09 23:53:27.315882] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=12 qid=1 lcore=20 users=1
+[2026-12-09 23:53:27.328534] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=17 qid=1 lcore=26 n=32
+[2026-12-09 23:53:27.328602] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=16 qid=1 lcore=25 n=32
+[2026-12-09 23:53:27.328673] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=16 qid=1 lcore=25 users=1
+[2026-12-09 23:53:27.328676] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=18 qid=1 lcore=27 n=32
+[2026-12-09 23:53:27.328674] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=17 qid=1 lcore=26 users=1
+[2026-12-09 23:53:27.328741] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=18 qid=1 lcore=27 users=1
+[2026-12-09 23:53:27.329846] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=23 qid=1 lcore=36 n=32
+[2026-12-09 23:53:27.330857] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=21 qid=1 lcore=33 n=32
+[2026-12-09 23:53:27.331340] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=22 qid=1 lcore=34 n=32
+[2026-12-09 23:53:27.331399] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=22 qid=1 lcore=34 users=1
+[2026-12-09 23:53:27.331400] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=23 qid=1 lcore=36 users=1
+[2026-12-09 23:53:27.331455] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=20 qid=1 lcore=31 n=32
+[2026-12-09 23:53:27.331506] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=19 qid=1 lcore=30 n=32
+[2026-12-09 23:53:27.332822] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=21 qid=1 lcore=33 users=1
+[2026-12-09 23:53:27.332862] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=19 qid=1 lcore=30 users=1
+[2026-12-09 23:53:27.335223] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=20 qid=1 lcore=31 users=1
+[2026-12-09 23:53:27.341568] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=31 qid=1 lcore=48 n=32
+[2026-12-09 23:53:27.346377] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=25 qid=1 lcore=39 n=32
+[2026-12-09 23:53:27.346440] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=24 qid=1 lcore=37 n=32
+[2026-12-09 23:53:27.346493] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=24 qid=1 lcore=37 users=1
+[2026-12-09 23:53:27.346499] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=26 qid=1 lcore=40 n=32
+[2026-12-09 23:53:27.346495] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=25 qid=1 lcore=39 users=1
+[2026-12-09 23:53:27.346549] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=26 qid=1 lcore=40 users=1
+[2026-12-09 23:53:27.350360] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=27 qid=1 lcore=42 n=32
+[2026-12-09 23:53:27.350404] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=27 qid=1 lcore=42 users=1
+[2026-12-09 23:53:27.350418] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=29 qid=1 lcore=45 n=32
+[2026-12-09 23:53:27.350466] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=28 qid=1 lcore=43 n=32
+[2026-12-09 23:53:27.350507] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=28 qid=1 lcore=43 users=1
+[2026-12-09 23:53:27.350507] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=29 qid=1 lcore=45 users=1
+[2026-12-09 23:53:27.350517] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=30 qid=1 lcore=46 n=32
+[2026-12-09 23:53:27.350564] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=30 qid=1 lcore=46 users=1
+[2026-12-09 23:53:27.350565] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=31 qid=1 lcore=48 users=1
+[2026-12-09 23:53:52.359595] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_000 kind=dsa cqes=53290240 ops=53290240 batches=2445476 full_waits=0 err=0 lat_p50_ns=2836 lat_p99_ns=11260 split=0 wq_shared=2445476 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.359734] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53290240 writes=0 other=0 ctrlr=1 fp_done=53290240
+[2026-12-09 23:53:52.360396] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_001 kind=dsa cqes=53499570 ops=53499570 batches=2443423 full_waits=0 err=0 lat_p50_ns=2856 lat_p99_ns=11076 split=0 wq_shared=2443423 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.360461] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_002 kind=dsa cqes=54057266 ops=54057266 batches=2466623 full_waits=0 err=0 lat_p50_ns=2820 lat_p99_ns=11068 split=0 wq_shared=2466623 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.360541] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53499570 writes=0 other=0 ctrlr=2 fp_done=53499570
+[2026-12-09 23:53:52.360598] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=54057266 writes=0 other=0 ctrlr=3 fp_done=54057266
+[2026-12-09 23:53:52.360671] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_003 kind=dsa cqes=53608502 ops=53608502 batches=2454591 full_waits=0 err=0 lat_p50_ns=2828 lat_p99_ns=11140 split=0 wq_shared=2454591 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.360735] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_006 kind=dsa cqes=53530496 ops=53530496 batches=2500527 full_waits=0 err=0 lat_p50_ns=3152 lat_p99_ns=11076 split=0 wq_shared=2500527 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.360797] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_004 kind=dsa cqes=52596864 ops=52596864 batches=2427856 full_waits=0 err=0 lat_p50_ns=3048 lat_p99_ns=11144 split=0 wq_shared=2427856 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.360835] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53608502 writes=0 other=0 ctrlr=4 fp_done=53608502
+[2026-12-09 23:53:52.360872] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53530496 writes=0 other=0 ctrlr=7 fp_done=53530496
+[2026-12-09 23:53:52.360943] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=52596864 writes=0 other=0 ctrlr=5 fp_done=52596864
+[2026-12-09 23:53:52.360986] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_031 kind=dsa cqes=54692216 ops=54692216 batches=2462657 full_waits=1 err=0 lat_p50_ns=2732 lat_p99_ns=11208 split=0 wq_shared=2462657 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.361121] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=54692216 writes=0 other=0 ctrlr=0 fp_done=54692216
+[2026-12-09 23:53:52.361354] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_005 kind=dsa cqes=53008768 ops=53008768 batches=2410652 full_waits=0 err=0 lat_p50_ns=3216 lat_p99_ns=11304 split=0 wq_shared=2410652 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.361494] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53008768 writes=0 other=0 ctrlr=6 fp_done=53008768
+[2026-12-09 23:53:52.361506] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_008 kind=dsa cqes=53290490 ops=53290490 batches=2417245 full_waits=0 err=0 lat_p50_ns=3176 lat_p99_ns=11128 split=0 wq_shared=2417245 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.361642] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53290490 writes=0 other=0 ctrlr=9 fp_done=53290490
+[2026-12-09 23:53:52.361785] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_011 kind=dsa cqes=53608448 ops=53608448 batches=2445960 full_waits=0 err=0 lat_p50_ns=2820 lat_p99_ns=11140 split=0 wq_shared=2445960 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.361920] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53608448 writes=0 other=0 ctrlr=12 fp_done=53608448
+[2026-12-09 23:53:52.362542] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_010 kind=dsa cqes=54057287 ops=54057287 batches=2438410 full_waits=0 err=0 lat_p50_ns=2732 lat_p99_ns=11008 split=0 wq_shared=2438410 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.362675] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=54057287 writes=0 other=0 ctrlr=11 fp_done=54057287
+[2026-12-09 23:53:52.363444] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_009 kind=dsa cqes=53499520 ops=53499520 batches=2477026 full_waits=0 err=0 lat_p50_ns=3228 lat_p99_ns=11176 split=0 wq_shared=2477026 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.363492] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_016 kind=dsa cqes=53290624 ops=53290624 batches=3672099 full_waits=0 err=0 lat_p50_ns=2412 lat_p99_ns=5964 split=0 wq_shared=3672099 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.363579] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53499520 writes=0 other=0 ctrlr=10 fp_done=53499520
+[2026-12-09 23:53:52.363593] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53290624 writes=0 other=0 ctrlr=17 fp_done=53290624
+[2026-12-09 23:53:52.363802] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_012 kind=dsa cqes=52597167 ops=52597167 batches=3593971 full_waits=0 err=0 lat_p50_ns=2352 lat_p99_ns=6196 split=0 wq_shared=3593971 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.363848] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_013 kind=dsa cqes=53009024 ops=53009024 batches=3662680 full_waits=0 err=0 lat_p50_ns=2428 lat_p99_ns=6024 split=0 wq_shared=3662680 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.363941] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=52597167 writes=0 other=0 ctrlr=13 fp_done=52597167
+[2026-12-09 23:53:52.363944] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_014 kind=dsa cqes=53530752 ops=53530752 batches=3709924 full_waits=0 err=0 lat_p50_ns=2320 lat_p99_ns=5740 split=0 wq_shared=3709924 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.364006] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_007 kind=dsa cqes=54692480 ops=54692480 batches=2509881 full_waits=1 err=0 lat_p50_ns=3008 lat_p99_ns=11232 split=0 wq_shared=2509881 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.364009] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53009024 writes=0 other=0 ctrlr=14 fp_done=53009024
+[2026-12-09 23:53:52.364056] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53530752 writes=0 other=0 ctrlr=15 fp_done=53530752
+[2026-12-09 23:53:52.364144] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=54692480 writes=0 other=0 ctrlr=8 fp_done=54692480
+[2026-12-09 23:53:52.364181] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_018 kind=dsa cqes=54057216 ops=54057216 batches=2493962 full_waits=0 err=0 lat_p50_ns=2820 lat_p99_ns=11136 split=0 wq_shared=2493962 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.364311] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=54057216 writes=0 other=0 ctrlr=19 fp_done=54057216
+[2026-12-09 23:53:52.364543] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_017 kind=dsa cqes=53499776 ops=53499776 batches=3694035 full_waits=0 err=0 lat_p50_ns=2384 lat_p99_ns=6004 split=0 wq_shared=3694035 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.364643] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53499776 writes=0 other=0 ctrlr=18 fp_done=53499776
+[2026-12-09 23:53:52.365479] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_020 kind=dsa cqes=52596864 ops=52596864 batches=2438855 full_waits=0 err=0 lat_p50_ns=2836 lat_p99_ns=11060 split=0 wq_shared=2438855 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.365609] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=52596864 writes=0 other=0 ctrlr=21 fp_done=52596864
+[2026-12-09 23:53:52.365674] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_026 kind=dsa cqes=54057202 ops=54057202 batches=2460843 full_waits=0 err=0 lat_p50_ns=2832 lat_p99_ns=11056 split=0 wq_shared=2460843 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.365801] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=54057202 writes=0 other=0 ctrlr=27 fp_done=54057202
+[2026-12-09 23:53:52.366048] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_021 kind=dsa cqes=53008945 ops=53008945 batches=2424309 full_waits=0 err=0 lat_p50_ns=2836 lat_p99_ns=11072 split=0 wq_shared=2424309 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.366178] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53008945 writes=0 other=0 ctrlr=22 fp_done=53008945
+[2026-12-09 23:53:52.366789] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_015 kind=dsa cqes=54692660 ops=54692660 batches=3758143 full_waits=0 err=0 lat_p50_ns=2300 lat_p99_ns=6144 split=0 wq_shared=3758143 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.366893] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=54692660 writes=0 other=0 ctrlr=16 fp_done=54692660
+[2026-12-09 23:53:52.367393] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_025 kind=dsa cqes=53499648 ops=53499648 batches=2469709 full_waits=0 err=0 lat_p50_ns=2816 lat_p99_ns=11200 split=0 wq_shared=2469709 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.367642] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_022 kind=dsa cqes=53530624 ops=53530624 batches=2481622 full_waits=0 err=0 lat_p50_ns=2768 lat_p99_ns=11016 split=0 wq_shared=2481622 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.367720] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_019 kind=dsa cqes=53608448 ops=53608448 batches=2473760 full_waits=0 err=0 lat_p50_ns=2876 lat_p99_ns=11108 split=0 wq_shared=2473760 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.367736] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53499648 writes=0 other=0 ctrlr=26 fp_done=53499648
+[2026-12-09 23:53:52.367766] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53530624 writes=0 other=0 ctrlr=23 fp_done=53530624
+[2026-12-09 23:53:52.367815] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_028 kind=dsa cqes=52597044 ops=52597044 batches=2404986 full_waits=0 err=0 lat_p50_ns=2868 lat_p99_ns=11108 split=0 wq_shared=2404986 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.367849] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53608448 writes=0 other=0 ctrlr=20 fp_done=53608448
+[2026-12-09 23:53:52.367943] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=52597044 writes=0 other=0 ctrlr=29 fp_done=52597044
+[2026-12-09 23:53:52.368009] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_023 kind=dsa cqes=54692533 ops=54692533 batches=2507331 full_waits=0 err=0 lat_p50_ns=2760 lat_p99_ns=11008 split=0 wq_shared=2507331 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.368139] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=54692533 writes=0 other=0 ctrlr=24 fp_done=54692533
+[2026-12-09 23:53:52.368157] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_024 kind=dsa cqes=53290496 ops=53290496 batches=2465174 full_waits=0 err=0 lat_p50_ns=2832 lat_p99_ns=11184 split=0 wq_shared=2465174 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.368287] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53290496 writes=0 other=0 ctrlr=25 fp_done=53290496
+[2026-12-09 23:53:52.369422] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_030 kind=dsa cqes=53530552 ops=53530552 batches=2480332 full_waits=0 err=0 lat_p50_ns=2776 lat_p99_ns=10964 split=0 wq_shared=2480332 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.369551] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53530552 writes=0 other=0 ctrlr=31 fp_done=53530552
+[2026-12-09 23:53:52.369783] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_027 kind=dsa cqes=53608511 ops=53608511 batches=2475710 full_waits=0 err=0 lat_p50_ns=2848 lat_p99_ns=11120 split=0 wq_shared=2475710 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.369912] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53608511 writes=0 other=0 ctrlr=28 fp_done=53608511
+[2026-12-09 23:53:52.369973] vfio_user.c:4347:cqdma_put: *NOTICE*: CQDMA thread=nvmf_tgt_poll_group_029 kind=dsa cqes=53008821 ops=53008821 batches=2424364 full_waits=0 err=0 lat_p50_ns=2820 lat_p99_ns=11132 split=0 wq_shared=2424364 pf=0 leak=0 flush_min=1 flush_ns=0
+[2026-12-09 23:53:52.370099] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=53008821 writes=0 other=0 ctrlr=30 fp_done=53008821
+[2026-12-09 23:53:52.387765] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0: disabling controller
+[2026-12-09 23:53:52.388572] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu1: disabling controller
+[2026-12-09 23:53:52.388626] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu2: disabling controller
+[2026-12-09 23:53:52.388863] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu3: disabling controller
+[2026-12-09 23:53:52.388974] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu4: disabling controller
+[2026-12-09 23:53:52.389518] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu5: disabling controller
+[2026-12-09 23:53:52.389902] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu6: disabling controller
+[2026-12-09 23:53:52.390174] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu7: disabling controller
+[2026-12-09 23:53:52.390672] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu8: disabling controller
+[2026-12-09 23:53:52.391608] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu9: disabling controller
+[2026-12-09 23:53:52.391863] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu10: disabling controller
+[2026-12-09 23:53:52.392023] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu11: disabling controller
+[2026-12-09 23:53:52.392973] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu12: disabling controller
+[2026-12-09 23:53:52.393063] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu13: disabling controller
+[2026-12-09 23:53:52.394081] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu14: disabling controller
+[2026-12-09 23:53:52.394916] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu15: disabling controller
+[2026-12-09 23:53:52.395894] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu16: disabling controller
+[2026-12-09 23:53:52.396752] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu17: disabling controller
+[2026-12-09 23:53:52.397339] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu18: disabling controller
+[2026-12-09 23:53:52.397874] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu19: disabling controller
+[2026-12-09 23:53:52.398636] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu20: disabling controller
+[2026-12-09 23:53:52.399204] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu21: disabling controller
+[2026-12-09 23:53:52.399790] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu22: disabling controller
+[2026-12-09 23:53:52.400163] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu23: disabling controller
+[2026-12-09 23:53:52.400312] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu24: disabling controller
+[2026-12-09 23:53:52.400765] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu25: disabling controller
+[2026-12-09 23:53:52.400843] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu26: disabling controller
+[2026-12-09 23:53:52.400938] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu27: disabling controller
+[2026-12-09 23:53:52.401967] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu28: disabling controller
+[2026-12-09 23:53:52.402171] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu29: disabling controller
+[2026-12-09 23:53:52.402578] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu30: disabling controller
+[2026-12-09 23:53:52.403152] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu31: disabling controller

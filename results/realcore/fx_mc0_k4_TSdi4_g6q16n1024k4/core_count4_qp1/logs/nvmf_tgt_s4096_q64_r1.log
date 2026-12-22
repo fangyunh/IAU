@@ -1,0 +1,1318 @@
+[2026-12-09 23:40:11.262033] Starting SPDK v26.05-pre / DPDK 25.11.0 initialization...
+[2026-12-09 23:40:11.262117] [ DPDK EAL parameters: nvmf --no-shconf -c 0x7b6c -m 2048 --main-lcore=13 --huge-unlink --no-telemetry --log-level=lib.eal:6 --log-level=lib.cryptodev:5 --log-level=lib.power:5 --log-level=user1:6 --iova-mode=va --base-virtaddr=0x200000000000 --match-allocations --file-prefix=spdk_pid227361 ]
+EAL: '-c <coremask>' option is deprecated, and will be removed in a future release
+EAL: 	Use '-l <corelist>' or '--lcores=<corelist>' option instead
+[2026-12-09 23:40:11.597824] app.c: 970:spdk_app_start: *NOTICE*: Total cores available: 10
+[2026-12-09 23:40:11.613333] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 2
+[2026-12-09 23:40:11.613436] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 3
+[2026-12-09 23:40:11.613563] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 5
+[2026-12-09 23:40:11.613676] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 6
+[2026-12-09 23:40:11.613771] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 8
+[2026-12-09 23:40:11.613870] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 9
+[2026-12-09 23:40:11.613973] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 11
+[2026-12-09 23:40:11.614089] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 13
+[2026-12-09 23:40:11.614084] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 14
+[2026-12-09 23:40:11.614074] reactor.c: 996:reactor_run: *NOTICE*: Reactor started on core 12
+[2026-12-09 23:40:12.234746] vfio_user.c:5516:iau2ts_tgt_create: *NOTICE*: IAU2TS_START k=4 delivery=dsa rtl_mhz=300 cyc_per_io=2.000 fetch_ns=100 ssd_in_ns=0 ssd_out_ns=0 hold_ns=128 lat_row=16 constant=0 tile_miops=0 flush_min=1 flush_ns=0
+[2026-12-09 23:40:12.234801] vfio_user.c:5402:iau2ts_eng_start_msg: *NOTICE*: IAU2TS_THREAD engine=0 lcore=2 role=S core=0
+[2026-12-09 23:40:12.234839] vfio_user.c:5402:iau2ts_eng_start_msg: *NOTICE*: IAU2TS_THREAD engine=2 lcore=5 role=S core=1
+[2026-12-09 23:40:12.234878] vfio_user.c:5402:iau2ts_eng_start_msg: *NOTICE*: IAU2TS_THREAD engine=4 lcore=8 role=S core=2
+[2026-12-09 23:40:12.234917] vfio_user.c:5402:iau2ts_eng_start_msg: *NOTICE*: IAU2TS_THREAD engine=6 lcore=11 role=S core=3
+[2026-12-09 23:40:12.234934] vfio_user.c:5539:iau2ts_tgt_create: *NOTICE*: IAU mode 7: IAU2 timing stand-in for 4 app core(s) on 8 engine thread(s) (IAU_ENGINE_CPUS=2,3,5,6,8,9,11,12; S_i, F_i on entries 2i, 2i + 1)
+[2026-12-09 23:40:12.237851] vfio_user.c:5402:iau2ts_eng_start_msg: *NOTICE*: IAU2TS_THREAD engine=1 lcore=3 role=F core=0
+[2026-12-09 23:40:12.238111] vfio_user.c:5402:iau2ts_eng_start_msg: *NOTICE*: IAU2TS_THREAD engine=5 lcore=9 role=F core=2
+[2026-12-09 23:40:12.238143] vfio_user.c:5402:iau2ts_eng_start_msg: *NOTICE*: IAU2TS_THREAD engine=3 lcore=6 role=F core=1
+[2026-12-09 23:40:12.238185] vfio_user.c:5402:iau2ts_eng_start_msg: *NOTICE*: IAU2TS_THREAD engine=7 lcore=12 role=F core=3
+[2026-12-09 23:40:12.514834] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0 page=0 id=1 inst=0
+[2026-12-09 23:40:12.546829] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu1 page=1 id=2 inst=0
+[2026-12-09 23:40:12.578830] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu2 page=2 id=3 inst=0
+[2026-12-09 23:40:12.610832] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu3 page=3 id=4 inst=0
+[2026-12-09 23:40:12.642832] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu4 page=4 id=5 inst=0
+[2026-12-09 23:40:12.674832] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu5 page=5 id=6 inst=0
+[2026-12-09 23:40:12.706834] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu6 page=6 id=7 inst=0
+[2026-12-09 23:40:12.738834] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu7 page=7 id=8 inst=0
+[2026-12-09 23:40:12.770836] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu8 page=8 id=9 inst=0
+[2026-12-09 23:40:12.802836] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu9 page=9 id=10 inst=0
+[2026-12-09 23:40:12.834837] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu10 page=10 id=11 inst=0
+[2026-12-09 23:40:12.866837] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu11 page=11 id=12 inst=0
+[2026-12-09 23:40:12.898839] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu12 page=12 id=13 inst=0
+[2026-12-09 23:40:12.930839] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu13 page=13 id=14 inst=0
+[2026-12-09 23:40:12.962841] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu14 page=14 id=15 inst=0
+[2026-12-09 23:40:12.994841] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu15 page=15 id=16 inst=0
+[2026-12-09 23:40:13.026842] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu16 page=16 id=17 inst=0
+[2026-12-09 23:40:13.058843] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu17 page=17 id=18 inst=0
+[2026-12-09 23:40:13.090844] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu18 page=18 id=19 inst=0
+[2026-12-09 23:40:13.122845] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu19 page=19 id=20 inst=0
+[2026-12-09 23:40:13.154845] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu20 page=20 id=21 inst=0
+[2026-12-09 23:40:13.186846] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu21 page=21 id=22 inst=0
+[2026-12-09 23:40:13.218848] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu22 page=22 id=23 inst=0
+[2026-12-09 23:40:13.250849] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu23 page=23 id=24 inst=0
+[2026-12-09 23:40:13.282849] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu24 page=24 id=25 inst=0
+[2026-12-09 23:40:13.314850] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu25 page=25 id=26 inst=0
+[2026-12-09 23:40:13.346851] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu26 page=26 id=27 inst=0
+[2026-12-09 23:40:13.378852] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu27 page=27 id=28 inst=0
+[2026-12-09 23:40:13.410853] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu28 page=28 id=29 inst=0
+[2026-12-09 23:40:13.442854] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu29 page=29 id=30 inst=0
+[2026-12-09 23:40:13.474855] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu30 page=30 id=31 inst=0
+[2026-12-09 23:40:13.506856] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu31 page=31 id=32 inst=0
+[2026-12-09 23:40:13.538857] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu32 page=32 id=33 inst=0
+[2026-12-09 23:40:13.570857] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu33 page=33 id=34 inst=0
+[2026-12-09 23:40:13.602859] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu34 page=34 id=35 inst=0
+[2026-12-09 23:40:13.634859] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu35 page=35 id=36 inst=0
+[2026-12-09 23:40:13.666860] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu36 page=36 id=37 inst=0
+[2026-12-09 23:40:13.698861] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu37 page=37 id=38 inst=0
+[2026-12-09 23:40:13.730862] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu38 page=38 id=39 inst=0
+[2026-12-09 23:40:13.762864] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu39 page=39 id=40 inst=0
+[2026-12-09 23:40:13.794864] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu40 page=40 id=41 inst=0
+[2026-12-09 23:40:13.826865] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu41 page=41 id=42 inst=0
+[2026-12-09 23:40:13.858866] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu42 page=42 id=43 inst=0
+[2026-12-09 23:40:13.890867] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu43 page=43 id=44 inst=0
+[2026-12-09 23:40:13.922868] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu44 page=44 id=45 inst=0
+[2026-12-09 23:40:13.954869] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu45 page=45 id=46 inst=0
+[2026-12-09 23:40:13.986870] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu46 page=46 id=47 inst=0
+[2026-12-09 23:40:14.018870] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu47 page=47 id=48 inst=0
+[2026-12-09 23:40:14.050871] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu48 page=48 id=49 inst=0
+[2026-12-09 23:40:14.082873] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu49 page=49 id=50 inst=0
+[2026-12-09 23:40:14.114873] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu50 page=50 id=51 inst=0
+[2026-12-09 23:40:14.146874] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu51 page=51 id=52 inst=0
+[2026-12-09 23:40:14.178875] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu52 page=52 id=53 inst=0
+[2026-12-09 23:40:14.210876] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu53 page=53 id=54 inst=0
+[2026-12-09 23:40:14.242877] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu54 page=54 id=55 inst=0
+[2026-12-09 23:40:14.274879] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu55 page=55 id=56 inst=0
+[2026-12-09 23:40:14.306879] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu56 page=56 id=57 inst=0
+[2026-12-09 23:40:14.338880] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu57 page=57 id=58 inst=0
+[2026-12-09 23:40:14.370880] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu58 page=58 id=59 inst=0
+[2026-12-09 23:40:14.402882] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu59 page=59 id=60 inst=0
+[2026-12-09 23:40:14.434882] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu60 page=60 id=61 inst=0
+[2026-12-09 23:40:14.466883] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu61 page=61 id=62 inst=0
+[2026-12-09 23:40:14.498884] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu62 page=62 id=63 inst=0
+[2026-12-09 23:40:14.530885] vfio_user.c:5361:iau2ts_tgt_refresh: *NOTICE*: IAU2_PAGE endpoint=/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu63 page=63 id=64 inst=0
+[2026-12-09 23:40:14.964582] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:14.964611] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=0 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:14.964621] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:14.986671] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0: enabling controller
+[2026-12-09 23:40:14.997287] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:14.997299] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=1 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:14.997307] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.019337] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu1: enabling controller
+[2026-12-09 23:40:15.028540] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.028551] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=2 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.028559] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.050589] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu2: enabling controller
+[2026-12-09 23:40:15.060554] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.060566] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=3 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.060573] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.082597] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu3: enabling controller
+[2026-12-09 23:40:15.092584] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.092600] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=4 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.092606] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.114634] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu4: enabling controller
+[2026-12-09 23:40:15.124539] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.124551] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=5 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.124556] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.146582] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu5: enabling controller
+[2026-12-09 23:40:15.156583] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.156594] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=6 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.156599] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.178627] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu6: enabling controller
+[2026-12-09 23:40:15.188538] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.188549] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=7 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.188554] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.210580] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu7: enabling controller
+[2026-12-09 23:40:15.220552] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.220563] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=8 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.220568] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.242598] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu8: enabling controller
+[2026-12-09 23:40:15.252583] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.252594] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=9 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.252599] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.274628] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu9: enabling controller
+[2026-12-09 23:40:15.284537] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.284547] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=10 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.284552] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.306581] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu10: enabling controller
+[2026-12-09 23:40:15.316582] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.316598] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=11 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.316604] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.338630] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu11: enabling controller
+[2026-12-09 23:40:15.348535] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.348545] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=12 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.348550] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.370578] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu12: enabling controller
+[2026-12-09 23:40:15.380549] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.380560] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=13 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.380566] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.402590] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu13: enabling controller
+[2026-12-09 23:40:15.412582] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.412592] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=14 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.412598] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.434624] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu14: enabling controller
+[2026-12-09 23:40:15.444536] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.444547] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=15 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.444553] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.466580] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu15: enabling controller
+[2026-12-09 23:40:15.476580] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.476589] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=16 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.476595] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.498625] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu16: enabling controller
+[2026-12-09 23:40:15.508535] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.508545] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=17 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.508551] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.530575] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu17: enabling controller
+[2026-12-09 23:40:15.540548] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.540564] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=18 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.540570] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.562596] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu18: enabling controller
+[2026-12-09 23:40:15.572580] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.572591] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=19 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.572596] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.594622] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu19: enabling controller
+[2026-12-09 23:40:15.604534] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.604544] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=20 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.604550] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.626590] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu20: enabling controller
+[2026-12-09 23:40:15.636585] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.636600] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=21 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.636605] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.658664] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu21: enabling controller
+[2026-12-09 23:40:15.668536] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.668548] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=22 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.668554] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.690611] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu22: enabling controller
+[2026-12-09 23:40:15.700553] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.700566] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=23 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.700571] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.722620] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu23: enabling controller
+[2026-12-09 23:40:15.732581] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.732595] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=24 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.732601] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.754657] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu24: enabling controller
+[2026-12-09 23:40:15.764542] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.764559] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=25 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.764564] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.786614] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu25: enabling controller
+[2026-12-09 23:40:15.796582] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.796594] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=26 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.796601] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.818654] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu26: enabling controller
+[2026-12-09 23:40:15.828539] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.828556] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=27 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.828561] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.850611] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu27: enabling controller
+[2026-12-09 23:40:15.860550] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.860562] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=28 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.860568] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.882622] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu28: enabling controller
+[2026-12-09 23:40:15.892585] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.892598] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=29 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.892603] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.914658] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu29: enabling controller
+[2026-12-09 23:40:15.924539] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.924552] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=30 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.924557] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.946611] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu30: enabling controller
+[2026-12-09 23:40:15.956583] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.956596] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=31 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.956602] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:15.978662] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu31: enabling controller
+[2026-12-09 23:40:15.988534] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:15.988547] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=32 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:15.988552] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.010609] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu32: enabling controller
+[2026-12-09 23:40:16.020552] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.020565] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=33 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.020571] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.042629] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu33: enabling controller
+[2026-12-09 23:40:16.052581] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.052595] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=34 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.052601] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.074658] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu34: enabling controller
+[2026-12-09 23:40:16.084538] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.084551] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=35 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.084556] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.106610] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu35: enabling controller
+[2026-12-09 23:40:16.116581] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.116594] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=36 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.116599] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.138651] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu36: enabling controller
+[2026-12-09 23:40:16.148537] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.148550] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=37 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.148556] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.170612] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu37: enabling controller
+[2026-12-09 23:40:16.180548] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.180561] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=38 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.180567] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.202618] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu38: enabling controller
+[2026-12-09 23:40:16.212586] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.212599] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=39 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.212605] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.234660] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu39: enabling controller
+[2026-12-09 23:40:16.244533] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.244545] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=40 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.244550] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.266608] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu40: enabling controller
+[2026-12-09 23:40:16.276586] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.276602] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=41 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.276608] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.298670] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu41: enabling controller
+[2026-12-09 23:40:16.308511] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.308524] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=42 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.308529] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.330586] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu42: enabling controller
+[2026-12-09 23:40:16.340552] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.340567] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=43 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.340574] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.362627] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu43: enabling controller
+[2026-12-09 23:40:16.372580] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.372594] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=44 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.372599] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.394651] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu44: enabling controller
+[2026-12-09 23:40:16.404520] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.404532] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=45 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.404538] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.426591] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu45: enabling controller
+[2026-12-09 23:40:16.436544] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.436557] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=46 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.436563] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.458616] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu46: enabling controller
+[2026-12-09 23:40:16.468512] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.468525] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=47 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.468531] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.490582] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu47: enabling controller
+[2026-12-09 23:40:16.500550] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.500565] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=48 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.500571] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.522624] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu48: enabling controller
+[2026-12-09 23:40:16.532587] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.532601] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=49 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.532607] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.554660] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu49: enabling controller
+[2026-12-09 23:40:16.564515] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.564528] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=50 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.564534] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.586589] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu50: enabling controller
+[2026-12-09 23:40:16.596550] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.596563] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=51 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.596569] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.618622] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu51: enabling controller
+[2026-12-09 23:40:16.628507] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.628520] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=52 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.628525] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.650581] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu52: enabling controller
+[2026-12-09 23:40:16.660533] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.660547] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=53 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.660553] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.682610] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu53: enabling controller
+[2026-12-09 23:40:16.692578] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.692591] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=54 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.692598] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.714657] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu54: enabling controller
+[2026-12-09 23:40:16.724520] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.724532] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=55 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.724538] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.746594] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu55: enabling controller
+[2026-12-09 23:40:16.756546] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.756558] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=56 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.756564] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.778620] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu56: enabling controller
+[2026-12-09 23:40:16.788513] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.788526] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=57 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.788531] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.810585] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu57: enabling controller
+[2026-12-09 23:40:16.820503] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.820516] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=58 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.820522] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.842579] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu58: enabling controller
+[2026-12-09 23:40:16.852507] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.852523] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=59 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.852529] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.874583] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu59: enabling controller
+[2026-12-09 23:40:16.884507] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.884519] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=60 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.884524] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.906582] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu60: enabling controller
+[2026-12-09 23:40:16.916554] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.916567] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=61 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.916572] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.938626] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu61: enabling controller
+[2026-12-09 23:40:16.948359] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.948372] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=62 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.948377] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:16.970433] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu62: enabling controller
+[2026-12-09 23:40:16.980370] vfio_user.c:5852:fp_load_cfg: *NOTICE*: IAU fastpath on: lmin_ns=59000 tmax=687500 channels=8
+[2026-12-09 23:40:16.980383] vfio_user.c:5856:fp_load_cfg: *NOTICE*: DEV_MODEL ctrlr=63 model=ctrlr fastpath=1 channels=8 tmax=687500 lmin_ns=59000 svc_ticks=3054 lmin_ticks=123900 override=-
+[2026-12-09 23:40:16.980389] vfio_user.c:8043:nvmf_vfio_user_create_ctrlr: *NOTICE*: IAU mode=7 batch_n=1 batch_t_ticks=8400
+[2026-12-09 23:40:17.002446] vfio_user.c:7165:enable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu63: enabling controller
+[2026-12-09 23:40:17.005866] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=0 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.005905] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=0 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.005923] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=0 sqid=2 cqid=2 window=0 drive=0 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.006581] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=0 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.006600] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=0 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.006613] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=0 sqid=3 cqid=3 window=1 drive=0 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.006953] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_REGISTER core=0 page=0 desc=0x20007c513f80 rec=0x20007ba0cf80
+[2026-12-09 23:40:17.008273] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=0 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.008296] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=0 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.008977] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=2 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.009020] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=2 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.009032] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=2 sqid=2 cqid=2 window=4 drive=2 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.009735] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=2 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.009781] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=2 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.009794] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=2 sqid=3 cqid=3 window=5 drive=2 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.009989] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_REGISTER core=1 page=2 desc=0x20007c8f3f80 rec=0x20007b28bf80
+[2026-12-09 23:40:17.010660] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=3 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.010682] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=3 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.010700] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=3 sqid=2 cqid=2 window=6 drive=3 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.011292] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=3 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.011330] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=3 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.011342] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=3 sqid=3 cqid=3 window=7 drive=3 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.012031] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_REGISTER core=2 page=3 desc=0x20007c8d3f80 rec=0x20007ab0af80
+[2026-12-09 23:40:17.012655] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=1 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.012690] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=1 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.012701] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=1 sqid=2 cqid=2 window=2 drive=1 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.013287] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=1 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.013304] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=1 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.013315] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=1 sqid=3 cqid=3 window=3 drive=1 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.014071] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_REGISTER core=3 page=1 desc=0x20007a3c5f80 rec=0x20007a385f00
+[2026-12-09 23:40:17.015622] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=1 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.016038] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=2 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.017057] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=4 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.017110] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=3 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.017135] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=1 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.017167] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=3 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.017180] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=2 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.017193] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=4 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.017203] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=4 sqid=2 cqid=2 window=8 drive=4 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.017919] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=4 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.017937] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=4 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.017947] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=4 sqid=3 cqid=3 window=9 drive=4 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.018773] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=5 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.019569] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=4 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.019622] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=4 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.019639] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=5 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.019651] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=5 sqid=2 cqid=2 window=10 drive=5 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.020239] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=5 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.020278] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=5 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.020289] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=5 sqid=3 cqid=3 window=11 drive=5 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.021432] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=5 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.022018] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=7 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.022038] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=5 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.022066] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=7 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.022076] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=7 sqid=2 cqid=2 window=14 drive=7 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.022662] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=7 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.022679] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=7 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.022690] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=7 sqid=3 cqid=3 window=15 drive=7 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.023440] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=6 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.023458] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=6 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.023469] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=6 sqid=2 cqid=2 window=12 drive=6 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.024180] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=6 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.024222] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=6 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.024233] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=6 sqid=3 cqid=3 window=13 drive=6 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.025745] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=7 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.026049] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=6 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.026078] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=6 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.026790] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=8 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.026833] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=8 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.026845] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=8 sqid=2 cqid=2 window=16 drive=8 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.026852] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=7 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.027572] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=8 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.027608] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=8 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.027617] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=8 sqid=3 cqid=3 window=17 drive=8 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.028387] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=9 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.029203] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=8 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.029251] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=8 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.029264] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=9 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.029276] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=9 sqid=2 cqid=2 window=18 drive=9 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.029863] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=9 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.029902] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=9 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.029913] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=9 sqid=3 cqid=3 window=19 drive=9 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.030924] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=10 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.031304] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=9 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.031328] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=9 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.031358] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=10 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.031372] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=10 sqid=2 cqid=2 window=20 drive=10 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.032086] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=10 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.032122] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=10 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.032132] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=10 sqid=3 cqid=3 window=21 drive=10 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.032899] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=11 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.033717] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=10 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.033764] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=10 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.033776] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=11 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.033788] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=11 sqid=2 cqid=2 window=22 drive=11 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.034372] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=11 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.034411] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=11 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.034421] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=11 sqid=3 cqid=3 window=23 drive=11 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.035475] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=12 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.035839] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=11 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.035891] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=11 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.035904] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=12 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.035917] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=12 sqid=2 cqid=2 window=24 drive=12 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.036634] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=12 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.036671] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=12 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.036681] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=12 sqid=3 cqid=3 window=25 drive=12 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.037499] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=13 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.038303] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=12 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.038350] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=12 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.038362] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=13 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.038374] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=13 sqid=2 cqid=2 window=26 drive=13 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.038963] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=13 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.039001] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=13 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.039012] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=13 sqid=3 cqid=3 window=27 drive=13 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.039996] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=14 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.040365] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=13 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.040389] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=13 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.040419] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=14 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.040431] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=14 sqid=2 cqid=2 window=28 drive=14 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.041147] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=14 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.041184] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=14 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.041194] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=14 sqid=3 cqid=3 window=29 drive=14 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.041988] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=15 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.042789] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=14 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.042834] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=14 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.042848] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=15 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.042859] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=15 sqid=2 cqid=2 window=30 drive=15 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.043444] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=15 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.043482] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=15 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.043493] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=15 sqid=3 cqid=3 window=31 drive=15 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.044511] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=16 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.044846] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=15 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.044869] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=15 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.044901] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=16 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.044912] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=16 sqid=2 cqid=2 window=32 drive=16 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.045621] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=16 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.045660] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=16 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.045677] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=16 sqid=3 cqid=3 window=33 drive=16 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.046442] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=17 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.047270] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=16 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.047317] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=16 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.047329] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=17 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.047341] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=17 sqid=2 cqid=2 window=34 drive=17 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.047926] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=17 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.047963] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=17 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.047973] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=17 sqid=3 cqid=3 window=35 drive=17 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.048990] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=18 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.049346] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=17 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.049370] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=17 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.049401] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=18 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.049412] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=18 sqid=2 cqid=2 window=36 drive=18 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.050124] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=18 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.050161] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=18 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.050171] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=18 sqid=3 cqid=3 window=37 drive=18 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.050951] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=19 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.051771] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=18 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.051817] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=18 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.051831] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=19 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.051845] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=19 sqid=2 cqid=2 window=38 drive=19 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.052428] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=19 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.052468] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=19 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.052478] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=19 sqid=3 cqid=3 window=39 drive=19 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.053512] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=20 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.053867] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=19 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.053893] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=19 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.053926] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=20 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.053939] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=20 sqid=2 cqid=2 window=40 drive=20 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.054665] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=20 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.054702] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=20 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.054712] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=20 sqid=3 cqid=3 window=41 drive=20 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.055550] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=21 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.056364] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=20 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.056412] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=20 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.056424] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=21 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.056439] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=21 sqid=2 cqid=2 window=42 drive=21 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.057025] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=21 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.057063] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=21 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.057073] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=21 sqid=3 cqid=3 window=43 drive=21 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.058156] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=22 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.058558] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=21 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.058583] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=21 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.058614] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=22 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.058625] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=22 sqid=2 cqid=2 window=44 drive=22 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.059369] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=22 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.059406] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=22 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.059417] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=22 sqid=3 cqid=3 window=45 drive=22 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.060262] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=23 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.061095] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=22 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.061142] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=22 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.061153] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=23 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.061165] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=23 sqid=2 cqid=2 window=46 drive=23 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.061752] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=23 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.061791] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=23 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.061801] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=23 sqid=3 cqid=3 window=47 drive=23 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.062872] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=24 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.063233] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=23 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.063258] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=23 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.063289] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=24 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.063306] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=24 sqid=2 cqid=2 window=48 drive=24 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.064017] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=24 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.064054] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=24 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.064064] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=24 sqid=3 cqid=3 window=49 drive=24 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.064916] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=25 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.065708] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=24 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.065755] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=24 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.065767] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=25 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.065779] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=25 sqid=2 cqid=2 window=50 drive=25 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.066363] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=25 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.066401] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=25 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.066412] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=25 sqid=3 cqid=3 window=51 drive=25 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.067492] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=26 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.067862] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=25 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.067887] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=25 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.067918] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=26 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.067929] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=26 sqid=2 cqid=2 window=52 drive=26 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.068638] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=26 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.068675] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=26 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.068685] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=26 sqid=3 cqid=3 window=53 drive=26 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.069533] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=27 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.070330] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=26 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.070378] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=26 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.070390] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=27 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.070401] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=27 sqid=2 cqid=2 window=54 drive=27 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.070989] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=27 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.071029] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=27 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.071039] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=27 sqid=3 cqid=3 window=55 drive=27 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.072146] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=28 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.072506] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=27 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.072531] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=27 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.072563] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=28 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.072574] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=28 sqid=2 cqid=2 window=56 drive=28 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.073289] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=28 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.073327] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=28 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.073337] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=28 sqid=3 cqid=3 window=57 drive=28 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.074162] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=29 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.074980] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=28 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.075027] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=28 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.075042] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=29 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.075054] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=29 sqid=2 cqid=2 window=58 drive=29 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.075642] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=29 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.075680] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=29 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.075690] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=29 sqid=3 cqid=3 window=59 drive=29 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.076717] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=30 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.077100] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=29 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.077126] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=29 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.077158] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=30 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.077169] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=30 sqid=2 cqid=2 window=60 drive=30 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.077882] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=30 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.077921] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=30 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.077933] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=30 sqid=3 cqid=3 window=61 drive=30 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.078836] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=31 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.079628] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=30 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.079675] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=30 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.079689] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=31 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.079700] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=31 sqid=2 cqid=2 window=62 drive=31 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.080283] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=31 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.080322] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=31 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.080332] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=31 sqid=3 cqid=3 window=63 drive=31 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.081454] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=31 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.081486] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=31 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.082055] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=33 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.082099] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=33 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.082110] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=33 sqid=2 cqid=2 window=66 drive=33 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.082697] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=33 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.082738] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=33 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.082749] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=33 sqid=3 cqid=3 window=67 drive=33 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.083474] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=32 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.083493] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=32 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.083504] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=32 sqid=2 cqid=2 window=64 drive=32 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.084213] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=32 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.084255] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=32 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.084265] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=32 sqid=3 cqid=3 window=65 drive=32 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.085823] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=33 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.086108] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=32 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.086138] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=32 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.086844] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=34 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.086888] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=34 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.086898] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=34 sqid=2 cqid=2 window=68 drive=34 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.086905] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=33 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.087629] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=34 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.087664] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=34 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.087675] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=34 sqid=3 cqid=3 window=69 drive=34 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.088556] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=35 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.089330] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=34 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.089379] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=34 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.089392] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=35 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.089404] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=35 sqid=2 cqid=2 window=70 drive=35 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.089989] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=35 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.090031] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=35 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.090042] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=35 sqid=3 cqid=3 window=71 drive=35 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.091167] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=35 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.091197] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=35 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.091797] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=37 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.091844] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=37 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.091855] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=37 sqid=2 cqid=2 window=74 drive=37 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.092478] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=37 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.092518] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=37 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.092528] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=37 sqid=3 cqid=3 window=75 drive=37 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.093588] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=36 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.093957] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=37 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.093979] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=37 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.094014] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=36 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.094027] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=36 sqid=2 cqid=2 window=72 drive=36 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.094749] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=36 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.094790] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=36 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.094800] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=36 sqid=3 cqid=3 window=73 drive=36 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.095543] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=38 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.095566] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=38 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.095576] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=38 sqid=2 cqid=2 window=76 drive=38 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.096288] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=38 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.096330] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=38 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.096340] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=38 sqid=3 cqid=3 window=77 drive=38 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.097162] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=39 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.097964] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=38 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.098012] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=38 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.098024] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=39 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.098036] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=39 sqid=2 cqid=2 window=78 drive=39 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.098620] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=39 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.098659] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=39 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.098669] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=39 sqid=3 cqid=3 window=79 drive=39 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.100308] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=39 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.100661] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=36 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.101006] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=41 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.101052] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=39 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.101065] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=41 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.101076] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=41 sqid=2 cqid=2 window=82 drive=41 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.101091] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=36 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.101671] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=41 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.101712] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=41 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.101722] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=41 sqid=3 cqid=3 window=83 drive=41 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.102791] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=42 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.103172] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=41 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.103225] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=41 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.103241] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=42 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.103252] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=42 sqid=2 cqid=2 window=84 drive=42 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.103968] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=42 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.104006] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=42 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.104016] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=42 sqid=3 cqid=3 window=85 drive=42 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.104808] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=43 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.105634] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=42 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.105684] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=42 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.105697] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=43 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.105711] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=43 sqid=2 cqid=2 window=86 drive=43 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.106296] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=43 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.106335] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=43 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.106346] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=43 sqid=3 cqid=3 window=87 drive=43 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.107403] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=40 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.107762] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=43 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.107787] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=43 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.107820] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=40 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.107831] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=40 sqid=2 cqid=2 window=80 drive=40 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.108537] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=40 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.108582] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=40 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.108592] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=40 sqid=3 cqid=3 window=81 drive=40 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.109532] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=45 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.110301] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=40 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.110351] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=40 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.110363] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=45 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.110378] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=45 sqid=2 cqid=2 window=90 drive=45 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.110978] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=45 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.111018] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=45 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.111028] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=45 sqid=3 cqid=3 window=91 drive=45 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.111765] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=46 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.111803] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=46 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.111813] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=46 sqid=2 cqid=2 window=92 drive=46 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.112526] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=46 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.112547] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=46 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.112557] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=46 sqid=3 cqid=3 window=93 drive=46 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.113151] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=47 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.113190] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=47 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.113204] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=47 sqid=2 cqid=2 window=94 drive=47 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.113789] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=47 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.113809] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=47 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.113819] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=47 sqid=3 cqid=3 window=95 drive=47 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.114884] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=44 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.115275] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=47 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.115298] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=47 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.115331] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=44 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.115342] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=44 sqid=2 cqid=2 window=88 drive=44 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.116054] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=44 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.116093] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=44 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.116103] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=44 sqid=3 cqid=3 window=89 drive=44 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.117779] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=45 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.118153] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=44 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.118626] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=51 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.119684] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=46 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.119708] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=44 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.119737] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=46 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.119748] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=45 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.119761] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=51 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.119772] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=51 sqid=2 cqid=2 window=102 drive=51 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.120361] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=51 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.120401] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=51 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.120411] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=51 sqid=3 cqid=3 window=103 drive=51 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.121137] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=48 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.121177] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=48 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.121187] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=48 sqid=2 cqid=2 window=96 drive=48 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.121898] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=48 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.121921] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=48 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.121931] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=48 sqid=3 cqid=3 window=97 drive=48 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.122658] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=50 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.122700] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=50 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.122710] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=50 sqid=2 cqid=2 window=100 drive=50 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.123441] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=50 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.123462] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=50 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.123472] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=50 sqid=3 cqid=3 window=101 drive=50 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.124320] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=49 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.125126] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=50 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.125177] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=50 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.125192] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=49 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.125203] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=49 sqid=2 cqid=2 window=98 drive=49 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.125779] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=49 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.125820] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=49 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.125835] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=49 sqid=3 cqid=3 window=99 drive=49 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.127497] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=49 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.127895] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=48 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.129039] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=54 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.129188] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=51 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.129215] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=49 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.129227] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=51 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.129251] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=48 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.129262] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=54 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.129272] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=54 sqid=2 cqid=2 window=108 drive=54 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.129985] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=54 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.130008] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=54 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.130018] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=54 sqid=3 cqid=3 window=109 drive=54 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.130605] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=55 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.130648] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=55 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.130659] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=55 sqid=2 cqid=2 window=110 drive=55 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.131245] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=55 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.131264] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=55 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.131275] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=55 sqid=3 cqid=3 window=111 drive=55 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.131867] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=53 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.131913] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=53 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.131923] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=53 sqid=2 cqid=2 window=106 drive=53 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.132506] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=53 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.132526] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=53 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.132536] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=53 sqid=3 cqid=3 window=107 drive=53 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.133581] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=52 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.133975] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=53 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.134002] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=53 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.134035] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=52 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.134048] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=52 sqid=2 cqid=2 window=104 drive=52 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.134761] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=52 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.134807] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=52 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.134817] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=52 sqid=3 cqid=3 window=105 drive=52 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.136473] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=55 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.136863] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=52 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.137270] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=57 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.138350] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=54 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.138374] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=52 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.138402] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=54 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.138417] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=55 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.138432] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=57 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.138442] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=57 sqid=2 cqid=2 window=114 drive=57 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.139030] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=57 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.139071] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=57 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.139081] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=57 sqid=3 cqid=3 window=115 drive=57 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.139824] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=56 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.139863] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=56 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.139873] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=56 sqid=2 cqid=2 window=112 drive=56 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.140587] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=56 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.140609] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=56 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.140618] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=56 sqid=3 cqid=3 window=113 drive=56 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.142001] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=56 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.142711] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=58 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.142731] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=56 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.142759] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=58 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.142771] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=58 sqid=2 cqid=2 window=116 drive=58 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.143483] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=58 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.143505] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=58 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.143515] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=58 sqid=3 cqid=3 window=117 drive=58 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.144099] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=59 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.144136] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=59 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.144148] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=59 sqid=2 cqid=2 window=118 drive=59 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.144739] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=59 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.144760] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=59 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.144770] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=59 sqid=3 cqid=3 window=119 drive=59 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.145861] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=60 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.146253] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=57 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.147386] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=59 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.147414] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=57 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.147428] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=59 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.147451] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=60 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.147462] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=60 sqid=2 cqid=2 window=120 drive=60 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.148174] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=60 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.148213] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=60 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.148223] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=60 sqid=3 cqid=3 window=121 drive=60 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.149097] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=61 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.149883] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=58 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.151261] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=60 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.151286] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=58 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.151315] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=60 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.151325] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=61 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.151339] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=61 sqid=2 cqid=2 window=122 drive=61 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.151924] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=61 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.151946] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=61 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.151956] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=61 sqid=3 cqid=3 window=123 drive=61 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.152547] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=63 qid=2 lcore=14 n=2
+[2026-12-09 23:40:17.152594] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=63 qid=2 lcore=14 users=1
+[2026-12-09 23:40:17.152605] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=63 sqid=2 cqid=2 window=126 drive=63 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.153185] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=63 qid=3 lcore=14 n=2
+[2026-12-09 23:40:17.153204] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=63 qid=3 lcore=14 users=2
+[2026-12-09 23:40:17.153215] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=63 sqid=3 cqid=3 window=127 drive=63 nsid=1 block=4096 max_blocks=32 lcore=14
+[2026-12-09 23:40:17.153935] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=62 qid=2 lcore=13 n=2
+[2026-12-09 23:40:17.153981] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=62 qid=2 lcore=13 users=1
+[2026-12-09 23:40:17.153992] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=62 sqid=2 cqid=2 window=124 drive=62 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.154702] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=62 qid=3 lcore=13 n=2
+[2026-12-09 23:40:17.154726] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=62 qid=3 lcore=13 users=2
+[2026-12-09 23:40:17.154736] vfio_user.c:5112:iau2_sq_connect: *NOTICE*: IAU2_QUEUE ctrlr=62 sqid=3 cqid=3 window=125 drive=62 nsid=1 block=4096 max_blocks=32 lcore=13
+[2026-12-09 23:40:17.156387] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=61 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.156753] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=62 qid=1 lcore=13 n=2
+[2026-12-09 23:40:17.157611] vfio_user.c:8513:nvmf_vfio_user_get_optimal_poll_group: *NOTICE*: PG_BY_CTRLR ctrlr=63 qid=1 lcore=14 n=2
+[2026-12-09 23:40:17.157641] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=61 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.157655] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=63 qid=1 lcore=14 users=3
+[2026-12-09 23:40:17.157676] vfio_user.c:8915:sq_fp_bind: *NOTICE*: FP_SHARE ctrlr=62 qid=1 lcore=13 users=3
+[2026-12-09 23:40:17.160733] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=2 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160751] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=6 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160765] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=10 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160780] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=14 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160786] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=1 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160793] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=18 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160802] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=5 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160807] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=22 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160814] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=9 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160821] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=26 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160828] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=13 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160839] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=30 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160841] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=17 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160844] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=3 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160854] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=34 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160855] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=21 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160861] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=7 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160878] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=25 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160871] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=38 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160887] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=11 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160930] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=15 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160945] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=19 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160958] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=23 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160971] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=27 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160974] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=0 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160995] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=31 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161002] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=4 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161011] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=35 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161018] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=8 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161027] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=39 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161034] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=12 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161051] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=16 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161062] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=20 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161075] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=24 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160895] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=29 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161088] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=28 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161106] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=43 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161104] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=32 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161135] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=33 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161156] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=37 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161153] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=47 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.160911] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=42 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161178] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=36 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161183] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=41 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161202] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=51 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161224] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=45 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161227] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=46 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161239] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=40 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161250] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=55 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161269] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=59 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161353] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=49 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161356] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=50 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161357] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=44 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161374] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=53 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161381] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=54 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161386] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=48 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161401] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=63 core=2 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161408] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=52 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161409] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=58 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161409] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=57 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161425] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=56 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161433] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=62 core=1 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161437] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=61 core=3 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:17.161447] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_CLAIM drive=60 core=0 channels=8 svc_ticks=3054 lmin_ticks=123900
+[2026-12-09 23:40:42.161338] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=2 fp_done=0
+[2026-12-09 23:40:42.161508] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=3 fp_done=0
+[2026-12-09 23:40:42.162026] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=7 fp_done=0
+[2026-12-09 23:40:42.162108] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=6 fp_done=0
+[2026-12-09 23:40:42.162109] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=1 fp_done=0
+[2026-12-09 23:40:42.162219] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=0 fp_done=0
+[2026-12-09 23:40:42.162761] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=11 fp_done=0
+[2026-12-09 23:40:42.163033] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=5 fp_done=0
+[2026-12-09 23:40:42.163126] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=10 fp_done=0
+[2026-12-09 23:40:42.163326] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=15 fp_done=0
+[2026-12-09 23:40:42.163871] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=19 fp_done=0
+[2026-12-09 23:40:42.163963] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=14 fp_done=0
+[2026-12-09 23:40:42.164662] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=9 fp_done=0
+[2026-12-09 23:40:42.164947] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=18 fp_done=0
+[2026-12-09 23:40:42.165023] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=4 fp_done=0
+[2026-12-09 23:40:42.165033] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=23 fp_done=0
+[2026-12-09 23:40:42.165505] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=22 fp_done=0
+[2026-12-09 23:40:42.165762] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=13 fp_done=0
+[2026-12-09 23:40:42.165837] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=27 fp_done=0
+[2026-12-09 23:40:42.166587] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=26 fp_done=0
+[2026-12-09 23:40:42.166673] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=8 fp_done=0
+[2026-12-09 23:40:42.166687] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=17 fp_done=0
+[2026-12-09 23:40:42.167125] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=31 fp_done=0
+[2026-12-09 23:40:42.167673] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=35 fp_done=0
+[2026-12-09 23:40:42.167764] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=21 fp_done=0
+[2026-12-09 23:40:42.167774] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=30 fp_done=0
+[2026-12-09 23:40:42.168243] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=12 fp_done=0
+[2026-12-09 23:40:42.168334] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=34 fp_done=0
+[2026-12-09 23:40:42.168511] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=25 fp_done=0
+[2026-12-09 23:40:42.169565] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=39 fp_done=0
+[2026-12-09 23:40:42.169649] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=29 fp_done=0
+[2026-12-09 23:40:42.169652] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=16 fp_done=0
+[2026-12-09 23:40:42.169755] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=38 fp_done=0
+[2026-12-09 23:40:42.170305] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=33 fp_done=0
+[2026-12-09 23:40:42.170579] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=43 fp_done=0
+[2026-12-09 23:40:42.171135] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=37 fp_done=0
+[2026-12-09 23:40:42.171139] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=42 fp_done=0
+[2026-12-09 23:40:42.171235] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=47 fp_done=0
+[2026-12-09 23:40:42.171398] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=20 fp_done=0
+[2026-12-09 23:40:42.172209] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=46 fp_done=0
+[2026-12-09 23:40:42.172301] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=41 fp_done=0
+[2026-12-09 23:40:42.172382] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=51 fp_done=0
+[2026-12-09 23:40:42.173032] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=50 fp_done=0
+[2026-12-09 23:40:42.173309] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=24 fp_done=0
+[2026-12-09 23:40:42.173396] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=55 fp_done=0
+[2026-12-09 23:40:42.173582] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=45 fp_done=0
+[2026-12-09 23:40:42.173665] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=54 fp_done=0
+[2026-12-09 23:40:42.174130] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=28 fp_done=0
+[2026-12-09 23:40:42.174148] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=49 fp_done=0
+[2026-12-09 23:40:42.174406] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=59 fp_done=0
+[2026-12-09 23:40:42.174672] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=53 fp_done=0
+[2026-12-09 23:40:42.175248] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=63 fp_done=0
+[2026-12-09 23:40:42.175491] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=58 fp_done=0
+[2026-12-09 23:40:42.175806] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=57 fp_done=0
+[2026-12-09 23:40:42.176538] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_DETACH core=2 page=3
+[2026-12-09 23:40:42.176589] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=62 fp_done=0
+[2026-12-09 23:40:42.176675] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=32 fp_done=0
+[2026-12-09 23:40:42.176680] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=61 fp_done=0
+[2026-12-09 23:40:42.177978] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_DETACH core=3 page=1
+[2026-12-09 23:40:42.177990] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=36 fp_done=0
+[2026-12-09 23:40:42.178880] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=40 fp_done=0
+[2026-12-09 23:40:42.179039] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_DETACH core=1 page=2
+[2026-12-09 23:40:42.179776] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=44 fp_done=0
+[2026-12-09 23:40:42.180129] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=48 fp_done=0
+[2026-12-09 23:40:42.180485] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=52 fp_done=0
+[2026-12-09 23:40:42.180845] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=56 fp_done=0
+[2026-12-09 23:40:42.181196] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=1 reads=0 writes=0 other=0 ctrlr=60 fp_done=0
+[2026-12-09 23:40:42.181849] vfio_user.c:4787:iau2_tgt_log: *NOTICE*: IAU2TS_DETACH core=0 page=0
+[2026-12-09 23:40:42.217001] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0: disabling controller
+[2026-12-09 23:40:42.217037] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=0 sqid=2 window=0 drive=0 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.217085] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=0 fp_done=0
+[2026-12-09 23:40:42.217095] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=0 sqid=3 window=1 drive=0 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.217135] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=0 fp_done=0
+[2026-12-09 23:40:42.217278] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu1: disabling controller
+[2026-12-09 23:40:42.217280] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=1 sqid=2 window=2 drive=1 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.217378] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=1 fp_done=0
+[2026-12-09 23:40:42.217392] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=1 sqid=3 window=3 drive=1 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.217430] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=1 fp_done=0
+[2026-12-09 23:40:42.218008] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu2: disabling controller
+[2026-12-09 23:40:42.218036] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=2 sqid=2 window=4 drive=2 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.218079] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=2 fp_done=0
+[2026-12-09 23:40:42.218086] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=2 sqid=3 window=5 drive=2 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.218125] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=2 fp_done=0
+[2026-12-09 23:40:42.218274] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu3: disabling controller
+[2026-12-09 23:40:42.218276] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=3 sqid=2 window=6 drive=3 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.218334] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=3 fp_done=0
+[2026-12-09 23:40:42.218343] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=3 sqid=3 window=7 drive=3 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.218379] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=3 fp_done=0
+[2026-12-09 23:40:42.219001] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu4: disabling controller
+[2026-12-09 23:40:42.219023] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=4 sqid=2 window=8 drive=4 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.219067] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=4 fp_done=0
+[2026-12-09 23:40:42.219074] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=4 sqid=3 window=9 drive=4 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.219114] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=4 fp_done=0
+[2026-12-09 23:40:42.219274] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu5: disabling controller
+[2026-12-09 23:40:42.219276] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=5 sqid=2 window=10 drive=5 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.219323] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=5 fp_done=0
+[2026-12-09 23:40:42.219331] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=5 sqid=3 window=11 drive=5 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.219371] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=5 fp_done=0
+[2026-12-09 23:40:42.220001] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu6: disabling controller
+[2026-12-09 23:40:42.220022] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=6 sqid=2 window=12 drive=6 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.220063] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=6 fp_done=0
+[2026-12-09 23:40:42.220071] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=6 sqid=3 window=13 drive=6 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.220111] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=6 fp_done=0
+[2026-12-09 23:40:42.220273] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu7: disabling controller
+[2026-12-09 23:40:42.220276] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=7 sqid=2 window=14 drive=7 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.220327] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=7 fp_done=0
+[2026-12-09 23:40:42.220335] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=7 sqid=3 window=15 drive=7 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.220374] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=7 fp_done=0
+[2026-12-09 23:40:42.221001] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu8: disabling controller
+[2026-12-09 23:40:42.221025] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=8 sqid=2 window=16 drive=8 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.221064] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=8 fp_done=0
+[2026-12-09 23:40:42.221071] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=8 sqid=3 window=17 drive=8 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.221109] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=8 fp_done=0
+[2026-12-09 23:40:42.221274] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu9: disabling controller
+[2026-12-09 23:40:42.221276] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=9 sqid=2 window=18 drive=9 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.221331] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=9 fp_done=0
+[2026-12-09 23:40:42.221341] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=9 sqid=3 window=19 drive=9 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.221382] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=9 fp_done=0
+[2026-12-09 23:40:42.222001] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu10: disabling controller
+[2026-12-09 23:40:42.222025] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=10 sqid=2 window=20 drive=10 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.222067] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=10 fp_done=0
+[2026-12-09 23:40:42.222074] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=10 sqid=3 window=21 drive=10 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.222115] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=10 fp_done=0
+[2026-12-09 23:40:42.222274] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu11: disabling controller
+[2026-12-09 23:40:42.222277] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=11 sqid=2 window=22 drive=11 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.222324] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=11 fp_done=0
+[2026-12-09 23:40:42.222332] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=11 sqid=3 window=23 drive=11 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.222370] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=11 fp_done=0
+[2026-12-09 23:40:42.222994] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu12: disabling controller
+[2026-12-09 23:40:42.223034] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=12 sqid=2 window=24 drive=12 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.223080] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=12 fp_done=0
+[2026-12-09 23:40:42.223088] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=12 sqid=3 window=25 drive=12 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.223134] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=12 fp_done=0
+[2026-12-09 23:40:42.223274] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu13: disabling controller
+[2026-12-09 23:40:42.223275] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=13 sqid=2 window=26 drive=13 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.223324] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=13 fp_done=0
+[2026-12-09 23:40:42.223332] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=13 sqid=3 window=27 drive=13 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.223371] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=13 fp_done=0
+[2026-12-09 23:40:42.224001] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu14: disabling controller
+[2026-12-09 23:40:42.224025] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=14 sqid=2 window=28 drive=14 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.224071] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=14 fp_done=0
+[2026-12-09 23:40:42.224079] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=14 sqid=3 window=29 drive=14 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.224121] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=14 fp_done=0
+[2026-12-09 23:40:42.224274] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu15: disabling controller
+[2026-12-09 23:40:42.224276] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=15 sqid=2 window=30 drive=15 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.224329] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=15 fp_done=0
+[2026-12-09 23:40:42.224337] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=15 sqid=3 window=31 drive=15 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.224378] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=15 fp_done=0
+[2026-12-09 23:40:42.225001] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu16: disabling controller
+[2026-12-09 23:40:42.225024] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=16 sqid=2 window=32 drive=16 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.225071] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=16 fp_done=0
+[2026-12-09 23:40:42.225078] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=16 sqid=3 window=33 drive=16 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.225119] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=16 fp_done=0
+[2026-12-09 23:40:42.225272] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu17: disabling controller
+[2026-12-09 23:40:42.225274] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=17 sqid=2 window=34 drive=17 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.225323] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=17 fp_done=0
+[2026-12-09 23:40:42.225331] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=17 sqid=3 window=35 drive=17 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.225371] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=17 fp_done=0
+[2026-12-09 23:40:42.226001] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu18: disabling controller
+[2026-12-09 23:40:42.226025] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=18 sqid=2 window=36 drive=18 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.226069] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=18 fp_done=0
+[2026-12-09 23:40:42.226077] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=18 sqid=3 window=37 drive=18 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.226114] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=18 fp_done=0
+[2026-12-09 23:40:42.226273] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu19: disabling controller
+[2026-12-09 23:40:42.226275] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=19 sqid=2 window=38 drive=19 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.226326] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=19 fp_done=0
+[2026-12-09 23:40:42.226333] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=19 sqid=3 window=39 drive=19 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.226369] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=19 fp_done=0
+[2026-12-09 23:40:42.226997] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu20: disabling controller
+[2026-12-09 23:40:42.227025] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=20 sqid=2 window=40 drive=20 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.227064] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=20 fp_done=0
+[2026-12-09 23:40:42.227071] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=20 sqid=3 window=41 drive=20 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.227107] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=20 fp_done=0
+[2026-12-09 23:40:42.227273] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu21: disabling controller
+[2026-12-09 23:40:42.227275] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=21 sqid=2 window=42 drive=21 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.227328] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=21 fp_done=0
+[2026-12-09 23:40:42.227338] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=21 sqid=3 window=43 drive=21 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.227382] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=21 fp_done=0
+[2026-12-09 23:40:42.228001] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu22: disabling controller
+[2026-12-09 23:40:42.228028] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=22 sqid=2 window=44 drive=22 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.228072] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=22 fp_done=0
+[2026-12-09 23:40:42.228079] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=22 sqid=3 window=45 drive=22 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.228119] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=22 fp_done=0
+[2026-12-09 23:40:42.228272] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu23: disabling controller
+[2026-12-09 23:40:42.228274] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=23 sqid=2 window=46 drive=23 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.228325] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=23 fp_done=0
+[2026-12-09 23:40:42.228333] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=23 sqid=3 window=47 drive=23 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.228375] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=23 fp_done=0
+[2026-12-09 23:40:42.229001] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu24: disabling controller
+[2026-12-09 23:40:42.229036] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=24 sqid=2 window=48 drive=24 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.229082] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=24 fp_done=0
+[2026-12-09 23:40:42.229090] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=24 sqid=3 window=49 drive=24 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.229129] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=24 fp_done=0
+[2026-12-09 23:40:42.229272] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu25: disabling controller
+[2026-12-09 23:40:42.229273] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=25 sqid=2 window=50 drive=25 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.229324] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=25 fp_done=0
+[2026-12-09 23:40:42.229332] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=25 sqid=3 window=51 drive=25 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.229371] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=25 fp_done=0
+[2026-12-09 23:40:42.230001] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu26: disabling controller
+[2026-12-09 23:40:42.230026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=26 sqid=2 window=52 drive=26 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.230068] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=26 fp_done=0
+[2026-12-09 23:40:42.230078] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=26 sqid=3 window=53 drive=26 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.230118] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=26 fp_done=0
+[2026-12-09 23:40:42.230272] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu27: disabling controller
+[2026-12-09 23:40:42.230274] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=27 sqid=2 window=54 drive=27 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.230325] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=27 fp_done=0
+[2026-12-09 23:40:42.230333] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=27 sqid=3 window=55 drive=27 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.230374] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=27 fp_done=0
+[2026-12-09 23:40:42.231000] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu28: disabling controller
+[2026-12-09 23:40:42.231026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=28 sqid=2 window=56 drive=28 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.231064] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=28 fp_done=0
+[2026-12-09 23:40:42.231072] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=28 sqid=3 window=57 drive=28 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.231109] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=28 fp_done=0
+[2026-12-09 23:40:42.231272] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu29: disabling controller
+[2026-12-09 23:40:42.231274] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=29 sqid=2 window=58 drive=29 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.231327] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=29 fp_done=0
+[2026-12-09 23:40:42.231335] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=29 sqid=3 window=59 drive=29 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.231379] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=29 fp_done=0
+[2026-12-09 23:40:42.232000] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu30: disabling controller
+[2026-12-09 23:40:42.232026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=30 sqid=2 window=60 drive=30 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.232067] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=30 fp_done=0
+[2026-12-09 23:40:42.232074] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=30 sqid=3 window=61 drive=30 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.232114] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=30 fp_done=0
+[2026-12-09 23:40:42.232272] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu31: disabling controller
+[2026-12-09 23:40:42.232274] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=31 sqid=2 window=62 drive=31 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.232321] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=31 fp_done=0
+[2026-12-09 23:40:42.232329] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=31 sqid=3 window=63 drive=31 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.232367] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=31 fp_done=0
+[2026-12-09 23:40:42.232997] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu32: disabling controller
+[2026-12-09 23:40:42.233026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=32 sqid=2 window=64 drive=32 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.233069] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=32 fp_done=0
+[2026-12-09 23:40:42.233076] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=32 sqid=3 window=65 drive=32 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.233116] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=32 fp_done=0
+[2026-12-09 23:40:42.233271] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu33: disabling controller
+[2026-12-09 23:40:42.233273] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=33 sqid=2 window=66 drive=33 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.233325] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=33 fp_done=0
+[2026-12-09 23:40:42.233332] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=33 sqid=3 window=67 drive=33 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.233369] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=33 fp_done=0
+[2026-12-09 23:40:42.233998] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu34: disabling controller
+[2026-12-09 23:40:42.234026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=34 sqid=2 window=68 drive=34 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.234072] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=34 fp_done=0
+[2026-12-09 23:40:42.234082] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=34 sqid=3 window=69 drive=34 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.234123] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=34 fp_done=0
+[2026-12-09 23:40:42.234272] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu35: disabling controller
+[2026-12-09 23:40:42.234274] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=35 sqid=2 window=70 drive=35 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.234325] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=35 fp_done=0
+[2026-12-09 23:40:42.234337] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=35 sqid=3 window=71 drive=35 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.234375] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=35 fp_done=0
+[2026-12-09 23:40:42.234997] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu36: disabling controller
+[2026-12-09 23:40:42.235025] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=36 sqid=2 window=72 drive=36 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.235066] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=36 fp_done=0
+[2026-12-09 23:40:42.235073] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=36 sqid=3 window=73 drive=36 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.235113] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=36 fp_done=0
+[2026-12-09 23:40:42.235269] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu37: disabling controller
+[2026-12-09 23:40:42.235271] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=37 sqid=2 window=74 drive=37 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.235323] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=37 fp_done=0
+[2026-12-09 23:40:42.235330] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=37 sqid=3 window=75 drive=37 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.235368] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=37 fp_done=0
+[2026-12-09 23:40:42.235997] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu38: disabling controller
+[2026-12-09 23:40:42.236025] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=38 sqid=2 window=76 drive=38 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.236069] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=38 fp_done=0
+[2026-12-09 23:40:42.236076] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=38 sqid=3 window=77 drive=38 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.236114] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=38 fp_done=0
+[2026-12-09 23:40:42.236270] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu39: disabling controller
+[2026-12-09 23:40:42.236272] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=39 sqid=2 window=78 drive=39 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.236323] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=39 fp_done=0
+[2026-12-09 23:40:42.236331] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=39 sqid=3 window=79 drive=39 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.236367] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=39 fp_done=0
+[2026-12-09 23:40:42.236996] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu40: disabling controller
+[2026-12-09 23:40:42.237025] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=40 sqid=2 window=80 drive=40 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.237067] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=40 fp_done=0
+[2026-12-09 23:40:42.237075] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=40 sqid=3 window=81 drive=40 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.237114] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=40 fp_done=0
+[2026-12-09 23:40:42.237271] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu41: disabling controller
+[2026-12-09 23:40:42.237272] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=41 sqid=2 window=82 drive=41 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.237330] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=41 fp_done=0
+[2026-12-09 23:40:42.237337] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=41 sqid=3 window=83 drive=41 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.237375] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=41 fp_done=0
+[2026-12-09 23:40:42.237994] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu42: disabling controller
+[2026-12-09 23:40:42.238026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=42 sqid=2 window=84 drive=42 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.238072] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=42 fp_done=0
+[2026-12-09 23:40:42.238080] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=42 sqid=3 window=85 drive=42 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.238122] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=42 fp_done=0
+[2026-12-09 23:40:42.238270] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu43: disabling controller
+[2026-12-09 23:40:42.238271] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=43 sqid=2 window=86 drive=43 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.238318] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=43 fp_done=0
+[2026-12-09 23:40:42.238325] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=43 sqid=3 window=87 drive=43 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.238362] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=43 fp_done=0
+[2026-12-09 23:40:42.238995] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu44: disabling controller
+[2026-12-09 23:40:42.239026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=44 sqid=2 window=88 drive=44 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.239072] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=44 fp_done=0
+[2026-12-09 23:40:42.239080] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=44 sqid=3 window=89 drive=44 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.239123] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=44 fp_done=0
+[2026-12-09 23:40:42.239269] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu45: disabling controller
+[2026-12-09 23:40:42.239271] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=45 sqid=2 window=90 drive=45 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.239316] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=45 fp_done=0
+[2026-12-09 23:40:42.239323] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=45 sqid=3 window=91 drive=45 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.239362] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=45 fp_done=0
+[2026-12-09 23:40:42.239996] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu46: disabling controller
+[2026-12-09 23:40:42.240026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=46 sqid=2 window=92 drive=46 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.240067] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=46 fp_done=0
+[2026-12-09 23:40:42.240075] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=46 sqid=3 window=93 drive=46 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.240113] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=46 fp_done=0
+[2026-12-09 23:40:42.240269] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu47: disabling controller
+[2026-12-09 23:40:42.240270] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=47 sqid=2 window=94 drive=47 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.240321] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=47 fp_done=0
+[2026-12-09 23:40:42.240328] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=47 sqid=3 window=95 drive=47 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.240365] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=47 fp_done=0
+[2026-12-09 23:40:42.240996] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu48: disabling controller
+[2026-12-09 23:40:42.241026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=48 sqid=2 window=96 drive=48 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.241069] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=48 fp_done=0
+[2026-12-09 23:40:42.241076] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=48 sqid=3 window=97 drive=48 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.241114] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=48 fp_done=0
+[2026-12-09 23:40:42.241269] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu49: disabling controller
+[2026-12-09 23:40:42.241270] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=49 sqid=2 window=98 drive=49 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.241322] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=49 fp_done=0
+[2026-12-09 23:40:42.241330] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=49 sqid=3 window=99 drive=49 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.241369] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=49 fp_done=0
+[2026-12-09 23:40:42.241995] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu50: disabling controller
+[2026-12-09 23:40:42.242027] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=50 sqid=2 window=100 drive=50 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.242071] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=50 fp_done=0
+[2026-12-09 23:40:42.242081] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=50 sqid=3 window=101 drive=50 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.242119] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=50 fp_done=0
+[2026-12-09 23:40:42.242269] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu51: disabling controller
+[2026-12-09 23:40:42.242271] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=51 sqid=2 window=102 drive=51 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.242323] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=51 fp_done=0
+[2026-12-09 23:40:42.242330] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=51 sqid=3 window=103 drive=51 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.242368] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=51 fp_done=0
+[2026-12-09 23:40:42.242993] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu52: disabling controller
+[2026-12-09 23:40:42.243027] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=52 sqid=2 window=104 drive=52 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.243068] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=52 fp_done=0
+[2026-12-09 23:40:42.243079] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=52 sqid=3 window=105 drive=52 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.243117] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=52 fp_done=0
+[2026-12-09 23:40:42.243285] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu53: disabling controller
+[2026-12-09 23:40:42.243286] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=53 sqid=2 window=106 drive=53 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.243334] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=53 fp_done=0
+[2026-12-09 23:40:42.243341] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=53 sqid=3 window=107 drive=53 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.243378] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=53 fp_done=0
+[2026-12-09 23:40:42.243994] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu54: disabling controller
+[2026-12-09 23:40:42.244025] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=54 sqid=2 window=108 drive=54 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.244071] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=54 fp_done=0
+[2026-12-09 23:40:42.244081] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=54 sqid=3 window=109 drive=54 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.244123] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=54 fp_done=0
+[2026-12-09 23:40:42.244286] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu55: disabling controller
+[2026-12-09 23:40:42.244287] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=55 sqid=2 window=110 drive=55 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.244339] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=55 fp_done=0
+[2026-12-09 23:40:42.244347] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=55 sqid=3 window=111 drive=55 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.244386] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=55 fp_done=0
+[2026-12-09 23:40:42.244993] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu56: disabling controller
+[2026-12-09 23:40:42.245026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=56 sqid=2 window=112 drive=56 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.245069] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=56 fp_done=0
+[2026-12-09 23:40:42.245077] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=56 sqid=3 window=113 drive=56 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.245115] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=56 fp_done=0
+[2026-12-09 23:40:42.245284] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu57: disabling controller
+[2026-12-09 23:40:42.245285] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=57 sqid=2 window=114 drive=57 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.245334] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=57 fp_done=0
+[2026-12-09 23:40:42.245341] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=57 sqid=3 window=115 drive=57 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.245380] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=57 fp_done=0
+[2026-12-09 23:40:42.245993] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu58: disabling controller
+[2026-12-09 23:40:42.246027] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=58 sqid=2 window=116 drive=58 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.246073] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=58 fp_done=0
+[2026-12-09 23:40:42.246082] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=58 sqid=3 window=117 drive=58 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.246120] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=58 fp_done=0
+[2026-12-09 23:40:42.246283] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu59: disabling controller
+[2026-12-09 23:40:42.246284] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=59 sqid=2 window=118 drive=59 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.246336] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=59 fp_done=0
+[2026-12-09 23:40:42.246343] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=59 sqid=3 window=119 drive=59 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.246381] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=59 fp_done=0
+[2026-12-09 23:40:42.246992] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu60: disabling controller
+[2026-12-09 23:40:42.247026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=60 sqid=2 window=120 drive=60 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.247068] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=60 fp_done=0
+[2026-12-09 23:40:42.247075] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=60 sqid=3 window=121 drive=60 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.247112] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=60 fp_done=0
+[2026-12-09 23:40:42.247283] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu61: disabling controller
+[2026-12-09 23:40:42.247284] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=61 sqid=2 window=122 drive=61 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.247337] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=61 fp_done=0
+[2026-12-09 23:40:42.247344] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=61 sqid=3 window=123 drive=61 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.247382] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=61 fp_done=0
+[2026-12-09 23:40:42.247991] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu62: disabling controller
+[2026-12-09 23:40:42.248026] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=62 sqid=2 window=124 drive=62 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.248066] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=62 fp_done=0
+[2026-12-09 23:40:42.248076] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=62 sqid=3 window=125 drive=62 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.248114] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=62 fp_done=0
+[2026-12-09 23:40:42.248283] vfio_user.c:7118:disable_ctrlr: *NOTICE*: /home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu63: disabling controller
+[2026-12-09 23:40:42.248285] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=63 sqid=2 window=126 drive=63 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.248335] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=2 reads=0 writes=0 other=0 ctrlr=63 fp_done=0
+[2026-12-09 23:40:42.248343] vfio_user.c:5159:iau2_sq_unbind: *NOTICE*: IAU2_QUEUE_UNBIND ctrlr=63 sqid=3 window=127 drive=63 cmds=0 host_db_ignored=0
+[2026-12-09 23:40:42.248380] vfio_user.c:2462:sq_opc_stats_dump: *NOTICE*: OPC_STATS qid=3 reads=0 writes=0 other=0 ctrlr=63 fp_done=0
+[2026-12-09 23:40:42.859382] vfio_user.c:5709:iau2_engines_destroy: *NOTICE*: IAU2TS_ENGINE threads=8 busy_s0=0.419 busy_f0=0.806 wbusy_s0=0.509 wbusy_f0=0.981 busy_s1=0.381 busy_f1=0.806 wbusy_s1=0.463 wbusy_f1=0.981 busy_s2=0.386 busy_f2=0.806 wbusy_s2=0.470 wbusy_f2=0.981 busy_s3=0.390 busy_f3=0.805 wbusy_s3=0.474 wbusy_f3=0.980 taken=1435780613 records=1435780613 lines=381023981 fetched_recs=88139291 would_busy=0 unsupported=0 late_p50_ns=1024 late_p99_ns=1024 int_p50_ns=2792 cap_waits=1412452980 refused=0 discarded=0
+[2026-12-09 23:40:42.859426] vfio_user.c:5712:iau2_engines_destroy: *NOTICE*: IAU2TS_DMA f=0 kind=dsa ops=95275458 batches=6326769 full_waits=0 err=0 lat_p50_ns=4184 lat_p99_ns=6132 split=0 wq_shared=0 pf=0 leak=0
+[2026-12-09 23:40:42.859438] vfio_user.c:5712:iau2_engines_destroy: *NOTICE*: IAU2TS_DMA f=1 kind=dsa ops=94585107 batches=6309891 full_waits=0 err=0 lat_p50_ns=4176 lat_p99_ns=6540 split=0 wq_shared=0 pf=0 leak=0
+[2026-12-09 23:40:42.859446] vfio_user.c:5712:iau2_engines_destroy: *NOTICE*: IAU2TS_DMA f=2 kind=dsa ops=94783714 batches=6292329 full_waits=0 err=0 lat_p50_ns=4184 lat_p99_ns=6336 split=0 wq_shared=0 pf=0 leak=0
+[2026-12-09 23:40:42.859454] vfio_user.c:5712:iau2_engines_destroy: *NOTICE*: IAU2TS_DMA f=3 kind=dsa ops=96379702 batches=6869667 full_waits=0 err=0 lat_p50_ns=3868 lat_p99_ns=5516 split=0 wq_shared=0 pf=0 leak=0

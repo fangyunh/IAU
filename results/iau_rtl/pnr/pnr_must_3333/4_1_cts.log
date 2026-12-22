@@ -1,0 +1,1552 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 8 thread(s).
+source /home/fangy6/SimpleSSD_Gem5_simulation/rtl/iau2/pnr/platform.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib.gz
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib.gz
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib.gz
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+read_liberty /OpenROAD-flow-scripts/flow/platforms/asap7/lib/NLDM/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib.gz
+read_liberty /home/fangy6/SimpleSSD_Gem5_simulation/.build/asap7/sram/lib/srambank_256x4x16_6t122.lib
+read_liberty /home/fangy6/SimpleSSD_Gem5_simulation/.build/asap7/sram/lib/srambank_256x4x32_6t122.lib
+read_liberty /home/fangy6/SimpleSSD_Gem5_simulation/.build/asap7/sram/lib/srambank_256x4x34_6t122.lib
+read_liberty /home/fangy6/SimpleSSD_Gem5_simulation/.build/asap7/sram/lib/srambank_256x4x40_6t122.lib
+read_liberty /home/fangy6/SimpleSSD_Gem5_simulation/.build/asap7/sram/lib/srambank_256x4x80_6t122.lib
+read_db /home/fangy6/SimpleSSD_Gem5_simulation/.build/iau2_pnr/pnr_must_3333/results/asap7/iau2_tile/base/3_place.odb
+[WARNING ORD-2001] LEF macro srambank_256x4x16_6t122 pin sdel[0] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x16_6t122 pin sdel[1] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x16_6t122 pin sdel[2] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x16_6t122 pin sdel[3] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x16_6t122 pin sdel[4] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x32_6t122 pin sdel[0] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x32_6t122 pin sdel[1] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x32_6t122 pin sdel[2] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x32_6t122 pin sdel[3] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x32_6t122 pin sdel[4] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x34_6t122 pin sdel[0] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x34_6t122 pin sdel[1] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x34_6t122 pin sdel[2] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x34_6t122 pin sdel[3] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x34_6t122 pin sdel[4] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x40_6t122 pin sdel[0] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x40_6t122 pin sdel[1] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x40_6t122 pin sdel[2] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x40_6t122 pin sdel[3] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x40_6t122 pin sdel[4] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x80_6t122 pin sdel[0] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x80_6t122 pin sdel[1] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x80_6t122 pin sdel[2] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x80_6t122 pin sdel[3] missing from liberty cell.
+[WARNING ORD-2001] LEF macro srambank_256x4x80_6t122 pin sdel[4] missing from liberty cell.
+read_sdc /home/fangy6/SimpleSSD_Gem5_simulation/.build/iau2_pnr/pnr_must_3333/results/asap7/iau2_tile/base/3_place.sdc
+source /OpenROAD-flow-scripts/flow/platforms/asap7/setRC.tcl
+clock_tree_synthesis -sink_clustering_enable -repair_clock_nets -macro_clustering_size 2 -macro_clustering_max_diameter 20
+[INFO CTS-0050] Root buffer is BUFx24_ASAP7_75t_R.
+[INFO CTS-0051] Sink buffer is BUFx24_ASAP7_75t_R.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    BUFx24_ASAP7_75t_R
+[INFO CTS-0049] Characterization buffer is BUFx24_ASAP7_75t_R.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0011]  Clock net "clk" for macros has 161 sinks.
+[INFO CTS-0011]  Clock net "clk_regs" for registers has 104945 sinks.
+[INFO CTS-0008] TritonCTS found 2 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 161 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 161.
+[INFO CTS-0029]  Macro  sinks will be clustered in groups of up to 2 and with maximum cluster diameter of 20.0 um.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 1350  dbu (1 um).
+[INFO CTS-0204] A clustering solution was found from clustering size of 2 and clustering diameter of 20.
+[INFO CTS-0205] Better solution may be possible if either -sink_clustering_size, -sink_clustering_max_diameter, or both options are omitted to enable automatic clustering.
+[INFO CTS-0019]  Total number of sinks after clustering: 161.
+[INFO CTS-0024]  Normalized sink region: [(8.08, 9.4), (678.637, 435)].
+[INFO CTS-0025]     Width:  670.5570.
+[INFO CTS-0026]     Height: 425.6000.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 81
+    Sub-region size: 335.2785 X 425.6000
+[INFO CTS-0034]     Segment length (rounded): 168.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 41
+    Sub-region size: 335.2785 X 212.8000
+[INFO CTS-0034]     Segment length (rounded): 106.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 21
+    Sub-region size: 167.6393 X 212.8000
+[INFO CTS-0034]     Segment length (rounded): 84.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 11
+    Sub-region size: 167.6393 X 106.4000
+[INFO CTS-0034]     Segment length (rounded): 54.
+ Level 5
+    Direction: Horizontal
+    Sinks per sub-region: 6
+    Sub-region size: 83.8196 X 106.4000
+[INFO CTS-0034]     Segment length (rounded): 42.
+ Level 6
+    Direction: Vertical
+    Sinks per sub-region: 3
+    Sub-region size: 83.8196 X 53.2000
+[INFO CTS-0034]     Segment length (rounded): 26.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (183.934 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 161.
+[INFO CTS-0201] 161 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk_regs.
+[INFO CTS-0028]  Total number of sinks: 104945.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 1350  dbu (1 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 26 and max clustering diameter of 113.
+[INFO CTS-0019]  Total number of sinks after clustering: 5185.
+[INFO CTS-0024]  Normalized sink region: [(178.96, 10.5222), (694.324, 453.85)].
+[INFO CTS-0025]     Width:  515.3642.
+[INFO CTS-0026]     Height: 443.3278.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 2593
+    Sub-region size: 257.6821 X 443.3278
+[INFO CTS-0034]     Segment length (rounded): 128.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 1297
+    Sub-region size: 257.6821 X 221.6639
+[INFO CTS-0034]     Segment length (rounded): 110.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 649
+    Sub-region size: 128.8410 X 221.6639
+[INFO CTS-0034]     Segment length (rounded): 64.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 325
+    Sub-region size: 128.8410 X 110.8319
+[INFO CTS-0034]     Segment length (rounded): 56.
+ Level 5
+    Direction: Horizontal
+    Sinks per sub-region: 163
+    Sub-region size: 64.4205 X 110.8319
+[INFO CTS-0034]     Segment length (rounded): 32.
+ Level 6
+    Direction: Vertical
+    Sinks per sub-region: 82
+    Sub-region size: 64.4205 X 55.4160
+[INFO CTS-0034]     Segment length (rounded): 28.
+ Level 7
+    Direction: Horizontal
+    Sinks per sub-region: 41
+    Sub-region size: 32.2103 X 55.4160
+[INFO CTS-0034]     Segment length (rounded): 16.
+ Level 8
+    Direction: Vertical
+    Sinks per sub-region: 21
+    Sub-region size: 32.2103 X 27.7080
+[INFO CTS-0034]     Segment length (rounded): 14.
+ Level 9
+    Direction: Horizontal
+    Sinks per sub-region: 11
+    Sub-region size: 16.1051 X 27.7080
+[INFO CTS-0034]     Segment length (rounded): 8.
+ Level 10
+    Direction: Vertical
+    Sinks per sub-region: 6
+    Sub-region size: 16.1051 X 13.8540
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 11
+    Direction: Horizontal
+    Sinks per sub-region: 3
+    Sub-region size: 8.0526 X 13.8540
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 12
+    Direction: Vertical
+    Sinks per sub-region: 2
+    Sub-region size: 8.0526 X 6.9270
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 13
+    Direction: Horizontal
+    Sinks per sub-region: 1
+    Sub-region size: 4.0263 X 6.9270
+[INFO CTS-0034]     Segment length (rounded): 2.
+ Level 14
+    Direction: Vertical
+    Sinks per sub-region: 1
+    Sub-region size: 4.0263 X 3.4635
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (183.934 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 5185.
+[INFO CTS-0018]     Created 336 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 17.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 17.
+[INFO CTS-0015]     Created 336 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 1:168, 2:26, 3:22, 4:9..
+[INFO CTS-0017]     Max level of the clock tree: 6.
+[INFO CTS-0018]     Created 12828 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 18.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 18.
+[INFO CTS-0015]     Created 12828 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 1:5185, 2:5, 3:5, 4:5, 5:4, 6:4, 7:5, 8:10, 9:12, 10:9, 11:18, 12:18, 13:43, 14:49, 15:84, 16:121, 17:207, 18:336, 19:601, 20:917, 21:1001, 22:868, 23:558, 24:223, 25:73, 26:9..
+[INFO CTS-0017]     Max level of the clock tree: 14.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 161
+[INFO CTS-0100]  Leaf buffers 161
+[INFO CTS-0101]  Average sink wire length 1055.82 um
+[INFO CTS-0102]  Path depth 17 - 17
+[INFO CTS-0207]  Dummy loads inserted 15
+[INFO CTS-0098] Clock net "clk_regs"
+[INFO CTS-0099]  Sinks 106190
+[INFO CTS-0100]  Leaf buffers 5185
+[INFO CTS-0101]  Average sink wire length 611.52 um
+[INFO CTS-0102]  Path depth 15 - 18
+[INFO CTS-0207]  Dummy loads inserted 1245
+[INFO RSZ-0047] Found 13 long wires.
+[INFO RSZ-0048] Inserted 16 buffers in 13 nets.
+[INFO CTS-0033] Balancing latency for clock clk
+[INFO CTS-0036]  inserted 1 delay buffers
+[INFO CTS-0037] Total number of delay buffers: 1
+[INFO CTS-0500] Runtime: 36.56s
+Took 37 seconds: clock_tree_synthesis -sink_clustering_enable -repair_clock_nets -macro_clustering_size 2 -macro_clustering_max_diameter 20
+estimate_parasitics -placement
+Took 5 seconds: estimate_parasitics -placement
+detailed_placement
+[INFO DPL-0006] Core area: 565097.01 um^2
+[INFO DPL-0007] Movable instances area: 75222.32 um^2
+[INFO DPL-0008] Fixed instances area within core: 229947.92 um^2
+[INFO DPL-0009] Utilization: 54.0%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (6 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 699823 cells
+[INFO DPL-0393]   height 96 row(s): 33 cells
+[INFO DPL-0393]   height 160 row(s): 16 cells
+[INFO DPL-0393]   height 168 row(s): 80 cells
+[INFO DPL-0393]   height 192 row(s): 16 cells
+[INFO DPL-0393]   height 352 row(s): 16 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |      64261 |      9903 |     54178
+        1 |       8423 |       885 |      7283
+        2 |       2793 |       233 |      2461
+        3 |       1320 |       114 |      1176
+        4 |        866 |        68 |       789
+        5 |        618 |        50 |       568
+        6 |        427 |        37 |       357
+        7 |        344 |        34 |       280
+        8 |        289 |        29 |       260
+        9 |        188 |        18 |       147
+       10 |         80 |        10 |        70
+       15 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 15.
+[INFO DPL-0500] Runtime: 33.84s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves              435764
+total displacement     106757.8 u
+average displacement        0.2 u
+max displacement           35.7 u
+original HPWL         5390783.9 u
+legalized HPWL        5450795.9 u
+delta HPWL                    1 %
+
+Took 34 seconds: detailed_placement
+estimate_parasitics -placement
+Took 5 seconds: estimate_parasitics -placement
+repair_timing -setup_margin 0 -hold_margin 40 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 8850 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 8850 out of 8850 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% | -940.501 | -4190894.8 |   8850 | _1177190_/D
+      10* |       0 |       9 |        0 |      0 |     0 |    -0.0% | -708.005 | -2374606.2 |   8850 | _1178310_/D
+      20* |       0 |      19 |        0 |      0 |     0 |    +0.0% | -577.177 | -2096748.6 |   8850 | _1178310_/D
+      30* |       0 |      29 |        0 |      0 |     0 |    +0.0% | -513.833 | -1714559.2 |   8850 | _1177226_/D
+      40* |       0 |      39 |        0 |      0 |     0 |    +0.0% | -493.017 | -1710905.8 |   8850 | _1177803_/D
+      50* |       0 |      49 |        0 |      0 |     0 |    +0.0% | -480.380 | -1702409.6 |   8850 | _1178335_/D
+      60* |       0 |      58 |        1 |      0 |     0 |    +0.0% | -458.950 | -1494743.5 |   8850 | _1174705_/D
+      70* |       0 |      68 |        1 |      0 |     0 |    +0.0% | -423.191 | -1407982.0 |   8850 | _1177226_/D
+      80* |       0 |      78 |        1 |      0 |     0 |    +0.0% | -354.567 | -1033814.0 |   8850 | _1177226_/D
+      90* |       0 |      88 |        1 |      0 |     0 |    +0.0% | -320.819 |  -789275.1 |   8850 | _1270845_/D
+     100* |       0 |      98 |        1 |      0 |     0 |    +0.0% | -305.281 |  -782002.8 |   8850 | _1178310_/D
+     110* |       0 |     108 |        1 |      0 |     0 |    +0.0% | -296.564 |  -768304.6 |   8850 | _1178497_/D
+     120* |       0 |     118 |        1 |      0 |     0 |    +0.0% | -292.398 |  -760678.2 |   8850 | _1177922_/D
+     130* |       0 |     128 |        1 |      0 |     0 |    +0.0% | -286.041 |  -699436.2 |   8850 | _1174674_/D
+     140* |       0 |     138 |        1 |      0 |     0 |    +0.0% | -260.889 |  -667142.1 |   8850 | _1175368_/D
+     150* |       0 |     148 |        1 |      0 |     0 |    +0.0% | -244.270 |  -635830.9 |   8850 | _1273970_/D
+     160* |       0 |     158 |        1 |      0 |     0 |    +0.0% | -237.468 |  -631299.1 |   8850 | _1176794_/D
+     170* |       0 |     167 |        2 |      0 |     0 |    +0.0% | -224.457 |  -515311.7 |   8850 | _1272341_/D
+     180* |       0 |     177 |        2 |      0 |     0 |    +0.0% | -199.846 |  -457378.8 |   8850 | _1272341_/D
+     190* |       0 |     187 |        2 |      0 |     0 |    +0.0% | -174.992 |  -381147.1 |   8850 | _1177220_/D
+     200* |       0 |     197 |        2 |      0 |     0 |    +0.0% | -144.355 |  -253995.7 |   8850 | _1273622_/D
+     210* |       0 |     207 |        2 |      0 |     0 |    +0.0% | -118.991 |  -165727.6 |   8850 | _1270845_/D
+     220* |       0 |     217 |        2 |      0 |     0 |    +0.0% |  -97.888 |  -130343.8 |   8850 | _1274167_/D
+     230* |       0 |     227 |        2 |      0 |     0 |    +0.0% |  -83.742 |   -92448.1 |   8850 | _1273622_/D
+     240* |       0 |     237 |        2 |      0 |     0 |    +0.0% |  -64.992 |   -52824.2 |   8850 | _1177220_/D
+     250* |       0 |     245 |        3 |      0 |     1 |    +0.0% |  -58.651 |   -45546.4 |   8850 | _1177190_/D
+     260* |       0 |     255 |        3 |      0 |     1 |    +0.0% |  -48.740 |   -23451.8 |   8850 | _1177220_/D
+     270* |       0 |     265 |        3 |      0 |     1 |    +0.0% |  -28.028 |    -2234.9 |   8850 | _1273622_/D
+     276* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     277* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     278* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     279* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     280* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     280* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     281* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     282* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     283* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     284* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     285* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     286* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     287* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     288* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     289* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     290* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     290* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     291* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     292* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     293* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     294* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     295* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     296* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     297* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     298* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     299* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     300* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     300* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     301* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     302* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     303* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     304* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     305* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     306* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     307* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     308* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     309* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     310* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     310* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     311* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     312* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     313* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     314* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     315* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     316* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     317* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     318* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     319* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     320* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     320* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     321* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     322* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     323* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     324* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     325* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     326* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     327* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     328* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     329* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     330* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     330* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     331* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     332* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     333* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     334* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     335* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     336* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     337* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     338* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     339* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     340* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     340* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     341* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     342* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     343* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     344* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     345* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     346* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     347* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     348* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     349* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     350* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     350* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     351* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     352* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     353* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     354* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     355* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     356* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     357* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     358* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     359* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     360* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     360* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     361* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     362* |       1 |     270 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -341.2 |   8850 | _1274167_/D
+     364* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     365* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     366* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     367* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     368* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     369* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     370* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     370* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     371* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     372* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     373* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     374* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     375* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     376* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     377* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     378* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     379* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     380* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     380* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     381* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     382* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     383* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     384* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     385* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     386* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     387* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     388* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     389* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     390* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     390* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     391* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     392* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     393* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     394* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     395* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     396* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     397* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     398* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     399* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     400* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     400* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     401* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     402* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     403* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     404* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     405* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     406* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     407* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     408* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     409* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     410* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     410* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     411* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     412* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     413* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     414* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     415* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     416* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     417* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     418* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     419* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     420* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     420* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     421* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     422* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     423* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     424* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     425* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     426* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     427* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     428* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     429* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     430* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     430* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     431* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     432* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     433* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     434* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     435* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     436* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     437* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     438* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     439* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     440* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     440* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     441* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     442* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     443* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     444* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     445* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     446* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     447* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     448* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     449* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     450* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     450* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     451* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     452* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     453* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     454* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     455* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     456* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     457* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     458* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     459* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     460* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     460* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     461* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     462* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     463* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     464* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     465* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     466* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     467* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     468* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     469* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     470* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     470* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     471* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     472* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     473* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     474* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     475* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     476* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     477* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     478* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     479* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     480* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     480* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     481* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     482* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     483* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     484* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     485* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     486* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     487* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     488* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     489* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     490* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     490* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     491* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     492* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     493* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     494* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     495* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     496* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     497* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     498* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     499* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     500* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     500* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     501* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     502* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     503* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     504* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     505* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     506* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     507* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     508* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     509* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     510* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     510* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     511* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     512* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     513* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     514* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     515* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     516* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     517* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     518* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     519* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     520* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     520* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     521* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     522* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     523* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     524* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     525* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     526* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     527* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     528* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     529* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     530* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     530* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     531* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     532* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     533* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     534* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     535* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     536* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     537* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     538* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     539* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     540* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     540* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     541* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     542* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     543* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     544* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     545* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     546* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     547* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     548* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     549* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     550* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     550* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     551* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     552* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     553* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     554* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     555* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     556* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     557* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     558* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     559* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     560* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     560* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     561* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     562* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     563* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     564* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     565* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     566* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     567* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     568* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     569* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     570* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     570* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     571* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     572* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     573* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     574* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     575* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     576* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     577* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     578* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     579* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     580* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     580* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     581* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     582* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     583* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     584* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     585* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     586* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     587* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     588* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     589* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     590* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     590* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     591* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     592* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     593* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     594* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     595* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     596* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     597* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     598* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     599* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     600* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     600* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     601* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     602* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     603* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     604* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     605* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     606* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     607* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     608* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     609* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     610* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     610* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     611* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     612* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     613* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     614* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     615* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     616* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     617* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     618* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     619* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     620* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     620* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     621* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     622* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     623* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     624* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     625* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     626* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     627* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     628* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     629* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     630* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     630* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     631* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     632* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     633* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     634* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     635* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     636* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     637* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     638* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     639* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     640* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     640* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     641* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     642* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     643* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     644* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     645* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     646* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     647* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     648* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     649* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     650* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     650* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     651* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     652* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     653* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     654* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     655* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     656* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     657* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     658* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     659* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     660* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     660* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     661* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     662* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     663* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     664* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     665* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     666* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     667* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     668* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     669* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     670* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     670* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     671* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     672* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     673* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     674* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     675* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     676* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     677* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     678* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     679* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     680* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     680* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     681* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     682* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     683* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     684* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     685* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     686* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     687* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     688* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     689* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     690* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     690* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     691* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     692* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     693* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     694* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     695* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     696* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     697* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     698* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     699* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     700* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     700* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     701* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     702* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     703* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     704* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     705* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     706* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     707* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     708* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     709* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     710* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     710* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     711* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     712* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     713* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     714* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     715* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     716* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     717* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     718* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     719* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     720* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     720* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     721* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     722* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     723* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     724* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     725* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     726* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     727* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     728* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     729* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     730* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     730* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     731* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     732* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     733* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     734* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     735* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     736* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     737* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     738* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     739* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     740* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     740* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     741* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     742* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     743* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     744* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     745* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     746* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     747* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     748* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     749* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     750* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     750* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     751* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     752* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     753* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     754* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     755* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     756* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     757* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     758* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     759* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     760* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     760* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     761* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     762* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     763* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     764* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     765* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     766* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     767* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     768* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     769* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     770* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     770* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     771* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     772* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     773* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     774* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     775* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     776* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     777* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     778* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     779* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     780* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     780* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     781* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     782* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     783* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     784* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     785* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     786* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     787* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     788* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     789* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     790* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     790* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     791* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     792* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     793* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     794* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     795* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     796* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     797* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     798* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     799* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     800* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     800* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     801* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     802* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     803* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     804* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     805* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     806* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     807* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     808* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     809* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     810* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     810* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     811* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     812* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     813* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     814* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     815* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     816* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     817* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     818* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     819* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     820* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     820* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     821* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     822* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     823* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     824* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     825* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     826* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     827* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     828* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     829* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     830* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     830* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     831* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     832* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     833* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     834* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     835* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     836* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     837* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     838* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     839* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     840* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     840* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     841* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     842* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     843* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     844* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     845* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     846* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     847* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     848* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     849* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     850* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     850* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     851* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     852* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     853* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     854* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     855* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     856* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     857* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     858* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     859* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     860* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     860* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     861* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     862* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     863* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     864* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     865* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     866* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     867* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     868* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     869* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     870* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     870* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     871* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     872* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     873* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     874* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     875* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     876* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     877* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     878* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     879* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     880* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     880* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     881* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     882* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     883* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     884* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     885* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     886* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     887* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     888* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     889* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     890* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     890* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     891* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     892* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     893* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     894* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     895* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     896* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     897* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     898* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     899* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     900* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     900* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     901* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     902* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     903* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     904* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     905* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     906* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     907* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     908* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     909* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     910* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     910* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     911* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     912* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     913* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     914* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     915* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     916* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     917* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     918* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     919* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     920* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     920* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     921* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     922* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     923* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     924* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     925* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     926* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     927* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     928* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     929* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     930* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     930* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     931* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     932* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     933* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     934* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     935* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     936* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     937* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     938* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     939* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     940* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     940* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     941* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     942* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     943* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     944* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     945* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     946* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     947* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     948* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     949* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     950* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     950* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     951* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     952* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     953* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     954* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     955* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     956* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     957* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     958* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     959* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     960* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     960* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     961* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     962* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     963* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     964* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     965* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     966* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     967* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     968* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     969* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     970* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     970* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     971* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     972* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     973* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     974* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     975* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     976* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     977* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     978* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     979* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     980* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     980* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     981* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     982* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     983* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     984* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     985* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     986* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     987* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     988* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     989* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     990* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     990* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     991* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     992* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     993* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     994* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     995* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     996* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     997* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     998* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+     999* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1000* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1000* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1001* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1002* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1003* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1004* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1005* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1006* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1007* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1008* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1009* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1010* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1010* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1011* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1012* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1013* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1014* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1015* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1016* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1017* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1018* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1019* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1020* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1020* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1021* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1022* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1023* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1024* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1025* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1026* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1027* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1028* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1029* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1030* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1030* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1031* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1032* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1033* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1034* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1035* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1036* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1037* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1038* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1039* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1040* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1040* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1041* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1042* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1043* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1044* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1045* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1046* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1047* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1048* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1049* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1050* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1050* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1051* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1052* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1053* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1054* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1055* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1056* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1057* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1058* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1059* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1060* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1060* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1061* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1062* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1063* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1064* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1065* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1066* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1067* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1068* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1069* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1070* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1070* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1071* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1072* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1073* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1074* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1075* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1076* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1077* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1078* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1079* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1080* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1080* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1081* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1082* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1083* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1084* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1085* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1086* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1087* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1088* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1089* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1090* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1090* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1091* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1092* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1093* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1094* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1095* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1096* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1097* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1098* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1099* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1100* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1100* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1101* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1102* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1103* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1104* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1105* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1106* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1107* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1108* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1109* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1110* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1110* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1111* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1112* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1113* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1114* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1115* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1116* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1117* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1118* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1119* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1120* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1120* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1121* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1122* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1123* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1124* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1125* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1126* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1127* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1128* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1129* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1130* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1130* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1131* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1132* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1133* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1134* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1135* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1136* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1137* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1138* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1139* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1140* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1140* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1141* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1142* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1143* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1144* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1145* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1146* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1147* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1148* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1149* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1150* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1150* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1151* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1152* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1153* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1154* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1155* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1156* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1157* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1158* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1159* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1160* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1160* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1161* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1162* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1163* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1164* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1165* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1166* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1167* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1168* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1169* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1170* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1170* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1171* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1172* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1173* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1174* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1175* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1176* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1177* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1178* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1179* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1180* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1180* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1181* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1182* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1183* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1184* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1185* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1186* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1187* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1188* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1189* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1190* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1190* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1191* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1192* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1193* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1194* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1195* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1196* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1197* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1198* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1199* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1200* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1200* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1200* |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |   8850 | _1274167_/D
+    1200+ |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |     82 | _1274167_/D
+    1201+ |       1 |     271 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -319.1 |     82 | _1274167_/D
+    1203+ |       1 |     273 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -277.7 |     82 | _1274167_/D
+    1204+ |       1 |     273 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -277.7 |     82 | _1274167_/D
+    1205+ |       1 |     273 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -277.7 |     82 | _1274167_/D
+    1207+ |       1 |     275 |        3 |      0 |     1 |    +0.0% |  -16.392 |     -174.6 |     82 | _1274167_/D
+    1208+ |       1 |     276 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -58.2 |     82 | _1274167_/D
+    1209+ |       1 |     277 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -22.9 |     82 | _1274167_/D
+    1210+ |       1 |     277 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -22.9 |     82 | _1274167_/D
+    1210+ |       1 |     277 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -22.9 |     82 | _1274167_/D
+    1211+ |       1 |     277 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -22.9 |     82 | _1274167_/D
+    1212+ |       1 |     277 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -22.9 |     82 | _1274167_/D
+    1213+ |       1 |     277 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -22.9 |     82 | _1274167_/D
+    1214+ |       1 |     277 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -22.9 |     82 | _1274167_/D
+    1215+ |       1 |     277 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -22.9 |     82 | _1274167_/D
+    1216+ |       1 |     277 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -22.9 |     82 | _1274167_/D
+    1217+ |       1 |     277 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -22.9 |     82 | _1274167_/D
+    1218+ |       1 |     277 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -22.9 |     82 | _1274167_/D
+    1219+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1220+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1220+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1221+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1222+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1223+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1224+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1225+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1226+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1227+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1228+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1229+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1230+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1230+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1231+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1232+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1233+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1234+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1235+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1236+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1237+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1238+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1239+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1240+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1240+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1241+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1242+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1243+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1244+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1245+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1246+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1247+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1248+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1249+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1250+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1250+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1251+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1252+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1253+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1254+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1255+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1256+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1257+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1258+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1259+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1260+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1260+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1261+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1262+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1263+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1264+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1265+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1266+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1267+ |       1 |     278 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -17.2 |     82 | _1274167_/D
+    1268+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1269+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1270+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1270+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1271+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1272+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1273+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1274+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1275+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1276+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1277+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1278+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1279+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1280+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1280+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1281+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1282+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1283+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    1284+ |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |     82 | _1274167_/D
+    final |       1 |     279 |        3 |      0 |     1 |    +0.0% |  -16.392 |      -16.4 |      1 | _1274167_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0059] Removed 1 buffers.
+[INFO RSZ-0040] Inserted 3 buffers.
+[INFO RSZ-0051] Resized 279 instances: 279 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 1 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 118.72s
+[INFO RSZ-0046] Found 138 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.738 |  -0.738 | _1278081_/D
+       10 |       0 |      21 |            0 |    +0.0% |  15.633 |   0.000 | _1271448_/D
+       20 |       0 |      32 |            0 |    +0.0% |  31.939 |   0.000 | _1274629_/D
+       30 |       0 |      42 |            0 |    +0.0% |  34.220 |   0.000 | _1236471_/D
+       40 |       0 |      50 |            0 |    +0.0% |  35.668 |   0.000 | _1237027_/D
+       50 |       0 |      60 |            0 |    +0.0% |  37.045 |   0.000 | _1274270_/D
+       60 |       0 |      69 |            0 |    +0.0% |  37.637 |   0.000 | _1278287_/D
+       70 |       0 |      79 |            0 |    +0.0% |  37.637 |   0.000 | _1278287_/D
+       80 |       0 |      88 |            0 |    +0.0% |  37.637 |   0.000 | _1278287_/D
+       90 |       0 |      96 |            0 |    +0.0% |  33.470 |   0.000 | _1216884_/D
+      100 |       0 |     104 |            0 |    +0.0% |  33.470 |   0.000 | _1216884_/D
+      110 |       0 |     113 |            0 |    +0.0% |  33.470 |   0.000 | _1216884_/D
+      120 |       0 |     123 |            0 |    +0.0% |  33.470 |   0.000 | _1216884_/D
+      130 |       0 |     133 |            0 |    +0.0% |  33.470 |   0.000 | _1216884_/D
+      140 |       0 |     143 |            0 |    +0.0% |  37.637 |   0.000 | _1278287_/D
+    final |       0 |     143 |            0 |    +0.0% |  37.637 |   0.000 | _1278287_/D
+--------------------------------------------------------------------------------------
+[WARNING RSZ-0064] Unable to repair all hold checks within margin.
+[INFO RSZ-0032] Inserted 143 hold buffers.
+[INFO RSZ-0506] Runtime: 10.82s
+Took 130 seconds: repair_timing -setup_margin 0 -hold_margin 40 -repair_tns 100 -verbose
+Elapsed time: 1:34.59[h:]min:sec. CPU time: user 109.99 sys 3.64 (120%). Peak memory: 3254356KB.
+Repair timing output passed lec test
+detailed_placement
+[INFO DPL-0006] Core area: 565097.01 um^2
+[INFO DPL-0007] Movable instances area: 75241.11 um^2
+[INFO DPL-0008] Fixed instances area within core: 229947.92 um^2
+[INFO DPL-0009] Utilization: 54.0%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (6 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 699968 cells
+[INFO DPL-0393]   height 96 row(s): 33 cells
+[INFO DPL-0393]   height 160 row(s): 16 cells
+[INFO DPL-0393]   height 168 row(s): 80 cells
+[INFO DPL-0393]   height 192 row(s): 16 cells
+[INFO DPL-0393]   height 352 row(s): 16 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        265 |        57 |       208
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 11.23s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                5334
+total displacement        153.9 u
+average displacement        0.0 u
+max displacement            8.6 u
+original HPWL         5450888.0 u
+legalized HPWL        5450936.0 u
+delta HPWL                    0 %
+
+Took 12 seconds: detailed_placement
+estimate_parasitics -placement
+Took 6 seconds: estimate_parasitics -placement
+Report metrics stage 4, cts final...
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 305189 um^2 54% utilization.
+source /home/fangy6/SimpleSSD_Gem5_simulation/rtl/iau2/pnr/post_cts.tcl
+IAU2_POST_CTS_SETUP before phases={WNS_PATH} wns_ps=-16.32 tns_ps=-16.32 hold_ws_ps=37.64 max_slew=768 max_cap=0
+repair_timing -setup_margin 0 -hold_margin 40 -repair_tns 100 -setup -phases WNS_PATH -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 1 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 1 out of 1 (100.00%) violating endpoints...
+[INFO RSZ-0221] Using custom phase sequence: WNS_PATH
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |  -16.316 |      -16.3 |      1 | _1274167_/D
+       2* |       0 |       2 |        0 |      0 |     0 |    +0.0% |    1.491 |        0.0 |      1 | _1270845_/D
+       2* |       0 |       2 |        0 |      0 |     0 |    +0.0% |    1.491 |        0.0 |      1 | _1270845_/D
+    final |       0 |       2 |        0 |      0 |     0 |    +0.0% |    1.491 |        0.0 |      0 | _1270845_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 2 instances: 2 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0505] Runtime: 33.63s
+Took 33 seconds: repair_timing -setup_margin 0 -hold_margin 40 -repair_tns 100 -setup -phases WNS_PATH -verbose
+Elapsed time: 1:02.14[h:]min:sec. CPU time: user 77.95 sys 2.95 (130%). Peak memory: 3155980KB.
+Global output passed lec test
+detailed_placement
+[INFO DPL-0006] Core area: 565097.01 um^2
+[INFO DPL-0007] Movable instances area: 75241.20 um^2
+[INFO DPL-0008] Fixed instances area within core: 229947.92 um^2
+[INFO DPL-0009] Utilization: 54.0%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (6 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 699968 cells
+[INFO DPL-0393]   height 96 row(s): 33 cells
+[INFO DPL-0393]   height 160 row(s): 16 cells
+[INFO DPL-0393]   height 168 row(s): 80 cells
+[INFO DPL-0393]   height 192 row(s): 16 cells
+[INFO DPL-0393]   height 352 row(s): 16 cells
+[INFO DPL-0500] Runtime: 9.73s
+Detailed Placement Analysis
+---------------------------------
+legalizer            negotiation
+total moves                   0
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL         5450936.2 u
+legalized HPWL        5450936.2 u
+delta HPWL                    0 %
+
+Took 10 seconds: detailed_placement
+IAU2_POST_CTS_SETUP after phases={WNS_PATH} wns_ps=1.49 tns_ps=0.00 hold_ws_ps=37.64 max_slew=768 max_cap=0
+Report metrics stage 4, cts final...
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 305189 um^2 54% utilization.
+Took 545 seconds: source /home/fangy6/SimpleSSD_Gem5_simulation/rtl/iau2/pnr/post_cts.tcl
+write_db /home/fangy6/SimpleSSD_Gem5_simulation/.build/iau2_pnr/pnr_must_3333/results/asap7/iau2_tile/base/4_1_cts.odb
+write_sdc -no_timestamp /home/fangy6/SimpleSSD_Gem5_simulation/.build/iau2_pnr/pnr_must_3333/results/asap7/iau2_tile/base/4_cts.sdc
+Elapsed time: 21:36.55[h:]min:sec. CPU time: user 2795.52 sys 127.89 (225%). Peak memory: 7191496KB.
+Log                    Ext     Elapsed      CPU     CPU/ Peak Mem sha1sum
+                                     s        s  Elapsed       MB [0:10)
+4_1_cts                .odb         94      114     1.20     3178 c1e7af1f3b

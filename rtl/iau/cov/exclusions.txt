@@ -1,0 +1,41 @@
+# Coverage exclusions of the must build (plan Task 20; read by cov/report.py). One per line:
+#   <kind> <pattern> [@ <anchor>] | <reason>
+# kind: block (line and branch points), cover (user cover points), toggle (control bits); the pattern matches the id that
+# report.py prints after HOLE (`*` any text, `?` one character, `{a,b}` one of the texts). A block entry that cites source
+# lines carries an anchor, text of each cited line that report.py checks, so a moved line (an RTL edit, a --gen of the
+# generated iau2_defs.vh) fails the report instead of excluding another point. Every entry needs a concrete reason; an entry
+# that matches no point fails the report.
+# Reasons start with the class: UNREACHABLE (no input sequence reaches it at the must parameters), TIED (a constant by
+# construction), BENCH (reachable only outside a face contract the bench's driver or SSD model keeps). A reachable legal behaviour
+# never hit is a hole, closed by a scenario (scen_h.cpp closes the timing windows), never an entry here. A toggle entry ending in
+# ` rise` or ` fall` excludes only that direction.
+
+# ---- line and branch points
+block rtl/iau/src/iau2_ctl.v:320:* branch:cond_else * @ (NDRIVE > 1) ? e_drv | UNREACHABLE: (NDRIVE > 1) ? e_drv : 0 is a parameter constant, NDRIVE = 32 at must; the else arm is the NDRIVE = 1 (small) form
+block rtl/iau/src/iau2_intake.v:{240,306,442}:* branch:cond_else * @ (NDRIVE > 1) ? | UNREACHABLE: (NDRIVE > 1) ? drive : 0 is a parameter constant, NDRIVE = 32 at must; the else arm is the NDRIVE = 1 (small) form
+block rtl/iau/src/iau2_defs.vh:392:* * @ function [15:0] iau2_status; | UNREACHABLE: iau2_status of the generated header is called by no RTL module (the IAU2_STATUS_* constants are generated values); the unit tbs call it (tb_iau2_defs, tb_iau2_ctl)
+block rtl/iau/src/iau2_defs.vh:{399,401}:* * @ iau2_sweep_k | UNREACHABLE: iau2_sweep_k is a constant function, evaluated by the elaborator for ctl's SWEEP_K localparam; it has no run-time code
+block rtl/iau/src/iau2_ctl.v:585:* line:case * @ default: xs_q <= X_IDLE; | UNREACHABLE: xs_q default arm (C4.5 safe state); xs_q only takes its X_* codes (a_xs_legal, fire-proven by inj xs_legal)
+block rtl/iau/src/iau2_intake.v:518:* line:case * @ default: js_d = J_NEW; | UNREACHABLE: js_q default arm (C4.5 safe state); js_q only takes its J_* codes (a_js_legal, fire-proven by inj js_legal)
+block rtl/iau/src/iau2_regs.v:209:* line:case * @ st_d = ST_FREE; | UNREACHABLE: core block state default arm; all four 2-bit codes (FREE, REFUSED, ACTIVE, DETACHING) are listed arms
+block rtl/iau/src/iau2_regs.v:344:* branch:cond_then * @ (sum[16] ? 2'b11 : 2'b00) | UNREACHABLE: the quarantined gauge borrows into its high half only when it falls from 65,536; it never exceeds SLOTS = 16,384 (a_quar_iu: gauge <= slots in use)
+block rtl/iau/src/iau2_qtable.v:302:* branch:cond_else * @ cre_all ? (g_new ? IAU2_GATE_RUN | UNREACHABLE: a create that completes the queue set while the gate is RUN or FRESH; in both every used queue is created (only a delete clears one, and that event moves the gate to DOWN) and a STATE write that changes nothing is no event (iau2_regs stw)
+block rtl/iau/src/iau2_intake.v:515:* branch:else * @ J_END:  if (~cn_v_q) js_d = J_CE; | UNREACHABLE: cn_v_q outlives the cycle after a push (cm_cn, in J_RUN) only while cn_ready = ~ph_rd & ~cfull_q (ctl.v:327) is low; ph_rd lasts one cycle and J_END comes at least 4 cycles after the last push (pop_q, then dec_q, then J_SET: intake.v:513-514, 619-622), so it needs cfull_q, which is never set (see the toggle cfull_q entry)
+
+# ---- cover points
+cover TOP.iau2_tile.u_in.u_intake_sva.c_peek_again | UNREACHABLE: a peek (cm_s2) comes only with the S2 bus, which lives in read cycles (iau2_store.v:302, 314-321), and ctl takes a CANCEL push in the write cycle after it unless cfull_q (cn_ready = ~ph_rd & ~cfull_q, ctl.v:327), so cn_v_q is 0 at every peek but with cfull_q, which is never set (toggle cfull_q entry); abort_share (6 IOs of one cb_arg on must, ctl.v:540 hit) confirms it unhit
+cover TOP.iau2_tile.u_fe.u_fetch_sva.c_b2b | UNREACHABLE: a take sets intake's i_v_q and ds_ready = acc_ok needs ~i_v_q (iau2_intake.v:402-403), so two takes are at least 2 cycles apart at the tile (the unit tb drives ds_ready on its own)
+cover TOP.iau2_tile.u_rw.u_recw_sva.c_drop | UNREACHABLE: cpl offers a finisher record only for a core whose det is low (need = valid & ((d_lrec & ~dt) | d_err | d_ok), both gated by ~dt, iau2_cpl.v:155-159) and recw reads the same det wire in that cycle (iau2_tile.v), so fn_valid never meets det[fn_core]
+
+# ---- toggle of control (1-bit) signals
+toggle rtl/iau/src/* * {unused,unused_i,unused_p1,unused_pl,unused_q,unused_rq,unused_t} | TIED: lint sink wire unused* = &{1'b0, ...}, an AND with 1'b0: constant 0
+toggle rtl/iau/src/* * g_core[*].unused_c | TIED: lint sink &{1'b0, ...} (iau2_fetch.v:340, iau2_regs.v:181): constant 0
+toggle rtl/iau/src/iau2_intake.v * g_fet[*].unused_f | TIED: lint sink &{1'b0, ...} (iau2_intake.v:750): constant 0
+toggle rtl/iau/src/iau2_regs.v * g_drv[*].unused_d | TIED: lint sink &{1'b0, ...} (iau2_regs.v:269): constant 0
+toggle rtl/iau/src/iau2_sram_sp.v * g_banked.g_rsel1.g_unused.unused_pad | TIED: XOR of the padding columns, which every write fills with 0 (wd_pad above WIDTH): constant 0
+toggle rtl/iau/src/* * {int_s2_free,swp_s2_free,plr_s2_wr,plr_s2_free} | TIED: store-port outputs assigned 1'b0 (iau2_intake.v:323, iau2_ctl.v:295, iau2_responder.v:258-259); those owners never write or free a slot through them, the ports keep the store's per-owner interface
+toggle rtl/iau/src/iau2_regs.v * g_cnt[{0,1,2,3,4,6,7,8,9,10,11}].{neg,p_dec} | TIED: GAUGE = 0 for every counter but quarantined (5), so neg = GAUGE & dl[2] and p_dec <= GAUGE & q_dec are constant 0
+toggle rtl/iau/src/iau2_recw.v * g_pos[0].h1 | TIED: h1 = st_k2 & (p_st + 1 == 0) needs p_st = 7 in NB = 3 bits, and p_st counts positions 0..NP = 4
+toggle rtl/iau/src/iau2_ctl.v * cfull_q | UNREACHABLE: cfull_q = (count == CFULL = CND = QPD x POS, ctl.v:66, 74); CANCEL is empty when intake takes an ABORT (A-13: ctl_ok needs cn_empty, intake.v:397) and one ABORT pushes only its drive's unannounced tails, appended - announced <= appended - sq_head <= POS - 1 per queue (the SSD reads only announced entries; B-067, B-073), so at most QPD x (POS - 1) = CND - QPD entries (1,022 at must)
+toggle rtl/iau/src/iau2_responder.v * len_nz fall | BENCH: len_nz falls only on a zero-length drive request, outside the drive face contract (dq_len 1..4096, design.md:64; D-RC-16: refused with one error beat); the responder's refusal of dq_len 0 is checked by the unit tb (rs_prog.svh:297, B-081); only the fall is excluded
+toggle rtl/iau/src/iau2_sram_sp.v TOP.iau2_tile.u_ct.u_cn g_banked.row[0] | TIED: the CANCEL memory is one bank row at must (QPD x POS = 1,024 entries = its bank depth), so row = 1'b0 (g_one_row)

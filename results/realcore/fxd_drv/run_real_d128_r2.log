@@ -1,0 +1,52 @@
+PERF_WORKER_GROUP enabled
+EAL: '-c <coremask>' option is deprecated, and will be removed in a future release
+EAL: 	Use '-l <corelist>' or '--lcores=<corelist>' option instead
+Initializing NVMe Controllers
+Attached to NVMe Controller at PCIE (0000:46:00.0) [1344:51c4]
+Associating PCIE (0000:46:00.0) [1344:51c4] NSID 1 with lcore 1
+Initialization complete. Launching workers.
+PERF_WORKER_GROUP lcore=1 group=created
+QPAIR_MAP lcore=1 qid=1
+PHASE1_TRACE_INFO: SPDK_COMPUTE_PER_IO=0 (co-resident distance kernels/IO)
+PERF_IDLE_TIME lcore=1 idle_tsc=36106826810 window_tsc=42000000464 idle_time_frac=0.8597
+PERF_WORKER_GROUP lcore=1 ns_ctx=1 qpairs=1
+
+====================
+lcore 1, worker group (ns PCIE (0000:46:00.0) [1344:51c4] NSID 1 +0 more) statistics:
+PCIE transport:
+	polls:               464269187
+	idle_polls:          451282705
+	completions:         13075613
+	cq_mmio_doorbell_updates: 12986482
+	cq_shadow_doorbell_updates: 0
+	submitted_requests:  13075613
+	sq_mmio_doorbell_updates:  12986377
+	sq_shadow_doorbell_updates:  0
+	queued_requests:     0
+	pcie_stats: polls=464269187 completions=13075613 sq_mmio=12986377 cq_mmio=12986482
+	compute_stats: compute_ops=0 compute_per_io=0 compute_calls=0
+========================================================
+                                                                                       Latency(us)
+Device Information                                 :       IOPS      MiB/s    Average        min        max
+PCIE (0000:46:00.0) [1344:51c4] NSID 1 from core  1:  523108.15    2043.39     244.68      57.44    2054.05
+========================================================
+Total                                              :  523108.15    2043.39     244.68      57.44    2054.05
+
+Summary latency data for PCIE (0000:46:00.0) [1344:51c4] NSID 1      from core 1:
+=================================================================================
+  1.00000% :    61.196us
+ 10.00000% :    83.870us
+ 25.00000% :   117.516us
+ 50.00000% :   192.122us
+ 75.00000% :   317.928us
+ 90.00000% :   479.817us
+ 95.00000% :   600.747us
+ 98.00000% :   756.785us
+ 99.00000% :   869.912us
+ 99.50000% :   979.139us
+ 99.90000% :  1232.701us
+ 99.99000% :  1544.777us
+ 99.99900% :  1794.438us
+ 99.99990% :  2028.495us
+ 99.99999% :  2059.703us
+

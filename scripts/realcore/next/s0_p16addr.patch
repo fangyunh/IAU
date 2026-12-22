@@ -1,0 +1,38 @@
+--- a/lib/nvme/nvme_pcie_common.c
++++ b/lib/nvme/nvme_pcie_common.c
+@@ -299,7 +299,7 @@
+ 		TAILQ_INSERT_HEAD(&pqpair->free_tr, tr, tq_list);
+ 	}
+ 
+-	nvme_pcie_qpair_reset(qpair);
++	nvme_pcie_qpair_reset(qpair); if (qpair->id != 0) { nvme_pcie_p16_addrs(pqpair, num_trackers, opts->io_queue_requests); }	/* P16: one line, stage_map_p16.csv pins this file's lines */
+ 
+ 	return 0;
+ }
+--- a/lib/nvme/nvme_pcie_internal.h
++++ b/lib/nvme/nvme_pcie_internal.h
+@@ -373,4 +373,24 @@
+ 	spdk_nvme_disconnected_qpair_cb disconnected_qpair_cb);
+ int nvme_pcie_poll_group_destroy(struct spdk_nvme_transport_poll_group *tgroup);
+ 
++/*
++ * P16: address attribution (perfdiag pebsd), SPDK_PERF_ADDRS=1 only; num_requests as passed to nvme_qpair_init(), which
++ * allocates one more. Static here, not public at the end of nvme_pcie_common.c: gcc would emit that one last with
++ * nvme_pcie_qpair_construct and its callers after it, and the per-IO functions would move 16 B. It comes first in the
++ * object instead: 256 B with the .skip, and the construct's end keeps its 64 B phase, so nothing after it changes phase.
++ */
++static void __attribute__((noinline, unused))
++nvme_pcie_p16_addrs(struct nvme_pcie_qpair *pq, uint16_t num_trackers, uint32_t num_requests)
++{
++	if (getenv("SPDK_PERF_ADDRS") == NULL) {
++		return;
++	}
++	fprintf(stderr, "P16_ADDR sq base=%p bytes=%zu\n", (void *)pq->cmd, pq->num_entries * sizeof(*pq->cmd));
++	fprintf(stderr, "P16_ADDR cq base=%p bytes=%zu\n", (void *)pq->cpl, pq->num_entries * sizeof(*pq->cpl));
++	fprintf(stderr, "P16_ADDR tr base=%p bytes=%zu\n", (void *)pq->tr, num_trackers * sizeof(*pq->tr));
++	fprintf(stderr, "P16_ADDR req_pool base=%p bytes=%zu\n", pq->qpair.req_buf,
++		((size_t)num_requests + 1) * ((sizeof(struct nvme_request) + 63) & ~(size_t)63));
++	__asm__(".skip 50, 0x90");
++}
++
+ #endif

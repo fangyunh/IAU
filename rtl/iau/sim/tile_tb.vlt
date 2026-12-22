@@ -1,0 +1,34 @@
+`verilator_config
+// ctl's det_q (a DETACH executed, B-131) is read by the C++ tb through the hierarchy; no RTL port change
+public_flat_rd -module "iau2_ctl" -var "det_q"
+// Task 18 b1 evidence probes (f9_reset: A-17 read in flight across a requeue RESET, A-21 control queue and downs_x)
+public_flat_rd -module "iau2_ctl" -var "xs_q"
+public_flat_rd -module "iau2_ctl" -var "dx_q"
+public_flat_rd -module "iau2_ctl" -var "dsx_q"
+public_flat_rd -module "iau2_responder" -var "q_v_q"
+public_flat_rd -module "iau2_responder" -var "q_rs_q"
+public_flat_rd -module "iau2_responder" -var "rst2_v"
+public_flat_rd -module "iau2_responder" -var "ru_v"
+public_flat_rd -module "iau2_qtable" -var "upto_r"
+// Task 20b timing probes (scen_h.cpp: a step placed at a sweep position, a release in the sweep's S2 cycle)
+public_flat_rd -module "iau2_ctl" -var "sw_ptr_q"
+public_flat_rd -module "iau2_ctl" -var "w2_q"
+// Task 22 replay quiesce: the sweep pass running or pending (a pass at idle shows on no face)
+public_flat_rd -module "iau2_ctl" -var "sw_run_q"
+public_flat_rd -module "iau2_ctl" -var "sw_pend_q"
+public_flat_rd -module "iau2_ctl" -var "tick_q"
+public_flat_rd -module "iau2_ctl" -var "op_slot_q"
+// Task 20b window evidence (scen_h.cpp: bp2, ocontend, resv2 assert they reached their window)
+public_flat_rd -module "iau2_responder" -var "bp_q"
+public_flat_rd -module "iau2_store_sva" -var "w_ocontend"
+public_flat_rd -module "iau2_recw_sva" -var "w_resv2"
+// Task 21 perf bench port use (perf.cpp): memory enables per phase, slot takes and frees, the drive request buffer count
+public_flat_rd -module "iau2_store" -var "ph_q"
+public_flat_rd -module "iau2_store" -var "cmd_en"
+public_flat_rd -module "iau2_store" -var "ret_en"
+public_flat_rd -module "iau2_store" -var "st_en"
+public_flat_rd -module "iau2_store" -var "ord_en"
+public_flat_rd -module "iau2_slots" -var "fl_en"
+public_flat_rd -module "iau2_slots" -var "take_v"
+public_flat_rd -module "iau2_slots" -var "free_v"
+public_flat_rd -module "iau2_responder" -var "rqb_n"

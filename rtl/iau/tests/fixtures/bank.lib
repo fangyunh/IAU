@@ -1,0 +1,29 @@
+library (fix) {
+  time_unit : "1ns";
+  cell (srambank_64x4x16_6t122) {
+    area : 249.14304;
+    cell_leakage_power : 0;
+    pin (clk) {
+      direction : input;
+      timing () {
+        related_pin : "clk";
+        timing_type : minimum_period;
+        rise_constraint (t) { values ( \
+          "0, 0, 0" ); }
+      }
+    }
+    bus (ADDRESS) {
+      internal_power () { rise_power (p) { values ("1"); } }
+      pin (ADDRESS[0]) { direction : input; }
+    }
+    bus (dataout) {
+      internal_power () { rise_power (p) { values ("1"); } }
+      timing () {
+          related_pin : "clk";
+          timing_type : rising_edge;
+          cell_rise (d) { values ("0.1, 0.2", "0.3, 0.4"); }
+      }
+      pin (dataout[0]) { direction : output; }
+    }
+  }
+}

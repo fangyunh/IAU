@@ -1,0 +1,1 @@
+stdbuf -oL env SPDK_PERF_WORKER_GROUP=1 SPDK_COMPUTE_PER_IO=0 PERF_QPAIR_ORDERED=1 SPDK_IO_CYCLE_ENABLE=0 /home/fangy6/SimpleSSD_Gem5_simulation/.build/spdk-host-upstream-harness-p14/src/spdk/build/bin/spdk_nvme_perf -r trtype:PCIe\ traddr:0000:46:00.0 -w randread -o 4096 -q 64 -t 20 --warmup-time 5 -c 0x2 -P 1 -L --transport-stats -Q 1 -s 2048 -g 

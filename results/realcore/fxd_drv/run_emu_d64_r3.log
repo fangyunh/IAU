@@ -1,0 +1,53 @@
+PERF_WORKER_GROUP enabled
+EAL: '-c <coremask>' option is deprecated, and will be removed in a future release
+EAL: 	Use '-l <corelist>' or '--lcores=<corelist>' option instead
+Initializing NVMe Controllers
+[2026-12-18 12:08:39.453143] pci_event.c:  54:spdk_pci_event_listen: *ERROR*: Socket recv buffer is too small (< 1048576), see SO_RCVBUF section in socket(7) man page for specifics on how to adjust the system setting.Attached to NVMeoF Controller at VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0)
+Associating VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0) NSID 1 with lcore 1
+Initialization complete. Launching workers.
+PERF_WORKER_GROUP lcore=1 group=created
+MD_DBCOST ssd_ns=130 iau_ns=0 ticks=273 iau_ticks=0
+QPAIR_MAP lcore=1 qid=1
+PHASE1_TRACE_INFO: SPDK_COMPUTE_PER_IO=0 (co-resident distance kernels/IO)
+PERF_IDLE_TIME lcore=1 idle_tsc=19811455132 window_tsc=42000000454 idle_time_frac=0.4717
+PERF_WORKER_GROUP lcore=1 ns_ctx=1 qpairs=1
+
+====================
+lcore 1, worker group (ns VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0) NSID 1 +0 more) statistics:
+PCIE transport:
+	polls:               298696847
+	idle_polls:          296403027
+	completions:         114507361
+	cq_mmio_doorbell_updates: 2293820
+	cq_shadow_doorbell_updates: 0
+	submitted_requests:  114507361
+	sq_mmio_doorbell_updates:  2293820
+	sq_shadow_doorbell_updates:  0
+	queued_requests:     0
+	pcie_stats: polls=298696847 completions=114507361 sq_mmio=2293820 cq_mmio=2293820
+	compute_stats: compute_ops=0 compute_per_io=0 compute_calls=0
+========================================================
+                                                                                                                         Latency(us)
+Device Information                                                                   :       IOPS      MiB/s    Average        min        max
+VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0) NSID 1 from core  1: 4558828.30   17807.92      14.01       5.08      78.55
+========================================================
+Total                                                                                : 4558828.30   17807.92      14.01       5.08      78.55
+
+Summary latency data for VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simul from core 1:
+=================================================================================
+  1.00000% :     9.509us
+ 10.00000% :    11.520us
+ 25.00000% :    12.495us
+ 50.00000% :    13.897us
+ 75.00000% :    15.055us
+ 90.00000% :    16.701us
+ 95.00000% :    17.920us
+ 98.00000% :    20.358us
+ 99.00000% :    23.162us
+ 99.50000% :    24.869us
+ 99.90000% :    27.672us
+ 99.99000% :    31.451us
+ 99.99900% :    37.547us
+ 99.99990% :    48.762us
+ 99.99999% :    72.655us
+

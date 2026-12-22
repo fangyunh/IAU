@@ -1,0 +1,8 @@
+`verilator_config
+// exh (plan Task 23): the store's in-use bits, read for "every slot free" after a drain and written once by --fault slot_cons
+public_flat_rw -module "iau2_store" -var "inuse_q"
+// the purpose-reach predicates: counters (LATE, QUARANTINED), queue room and SQ appends
+public_flat_rd -module "iau2_regs" -var "c_lo"
+public_flat_rd -module "iau2_regs" -var "c_hi"
+public_flat_rd -module "iau2_qtable" -var "room_r"
+public_flat_rd -module "iau2_qtable" -var "app_r"

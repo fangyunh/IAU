@@ -1,0 +1,12 @@
+EXH E5 seed=e5_reset round depth=1 states=10 cut=9 transitions=9 drains=10 wall_s=0
+EXH E5 seed=e5_reset round depth=2 states=66 cut=56 transitions=93 drains=66 wall_s=0
+EXH E5 seed=e5_reset round depth=3 states=327 cut=273 transitions=584 drains=327 wall_s=1
+EXH E5 seed=e5_reset round depth=4 states=1417 cut=1190 transitions=2958 drains=1417 wall_s=5
+EXH E5 seed=e5_reset round depth=5 states=5080 cut=4261 transitions=13023 drains=5080 wall_s=19
+EXH E5 seed=e5_reset round depth=6 states=17335 cut=14721 transitions=50463 drains=17335 wall_s=72
+EXH E5 seed=e5_reset round depth=7 states=55155 cut=47524 transitions=181011 drains=55155 wall_s=242
+EXH E5 seed=e5_reset round depth=8 states=169223 cut=148100 transitions=609873 drains=169223 wall_s=773
+EXH PURPOSE E5 seed=e5_reset "reset-form walk with IOs of both cores" reached=yes first_depth=5 transitions=1830 | SUB0.0 SUB1.0 DB0.0 DB1.0+FET0.0 FET0.0 SQRD0.0 SQRD1.0 DOWN0.0 DB0.0 FET0.0 QDEL0.0 QCRE0.0 RALL0.0 DB0.0 FET0.0
+EXH PURPOSE E5 seed=e5_reset "RETRY_ALL resend read by the drive" reached=yes first_depth=6 transitions=1543 | SUB0.0 SUB1.0 DB0.0 DB1.0+FET0.0 FET0.0 SQRD0.0 SQRD1.0 DOWN0.0 DB0.0 FET0.0 QDEL0.0 QCRE0.0 RALL0.0 DB0.0 FET0.0 SQRD0.0
+EXH E5 seed=e5_reset complete_depth=8 cut_at_bound=148100 drained_states=370113 transitions=1495040 revisits=156356 drain_max_cyc=374 settle_max_cyc=47 max_depth=40 stopped_by_time=1 wall_s=1800 fault=none
+EXH PASS E5 seed=e5_reset states=169223 closed=no depth=8 stop=time violations=0 deadlocks=0 purposes=2/2

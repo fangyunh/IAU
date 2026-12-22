@@ -1,0 +1,124 @@
+m01 doorbell iau2_doorbell.v:109 B-076 killed_by unit results/iau2_rtl/mut/logs/m01.log [52 s] // round robin stuck (pointer not advanced past the grant)
+m02 doorbell iau2_doorbell.v:100 B-074 killed_by unit results/iau2_rtl/mut/logs/m02.log [53 s] // SQ and CQ doorbell addresses swapped
+m03 doorbell iau2_doorbell.v:101 B-074 killed_by unit results/iau2_rtl/mut/logs/m03.log [52 s] // SQ tail and CQ head values swapped
+m04 doorbell iau2_doorbell.v:102 B-076 killed_by unit results/iau2_rtl/mut/logs/m04.log [52 s] // announce pulse without the push (db_ready ignored)
+m05 doorbell iau2_doorbell.v:104 B-076 killed_by unit results/iau2_rtl/mut/logs/m05.log [53 s] // ring pulse without the push (db_ready ignored)
+m06 doorbell iau2_doorbell.v:69 B-076 killed_by unit results/iau2_rtl/mut/logs/m06.log [55 s] // pointer position itself ranks last (k > ptr)
+m07 qtable iau2_qtable.v:228 B-067 killed_by unit results/iau2_rtl/mut/logs/m07.log [52 s] // room drops the CQ-reported term
+m08 qtable iau2_qtable.v:226 B-067 killed_by unit results/iau2_rtl/mut/logs/m08.log [52 s] // full ignores the reported difference
+m09 qtable iau2_qtable.v:344 B-068 killed_by unit results/iau2_rtl/mut/logs/m09.log [53 s] // pick ties go to the highest queue
+m10 qtable iau2_qtable.v:207 B-069 killed_by unit results/iau2_rtl/mut/logs/m10.log [52 s] // sq_head moves past the announced count (no signed check)
+m11 qtable iau2_qtable.v:206 B-069 killed_by unit results/iau2_rtl/mut/logs/m11.log [54 s] // sq_head high part misses the position wrap
+m12 qtable iau2_qtable.v:236 B-075 killed_by unit results/iau2_rtl/mut/logs/m12.log [58 s] // CQ head reported only above the threshold (> instead of >=)
+m13 qtable iau2_qtable.v:236 B-075 killed_by unit results/iau2_rtl/mut/logs/m13.log [50 s] // CQ head reported while the cpl block still holds an entry of the queue
+m14 qtable iau2_qtable.v:234 B-074 killed_by unit results/iau2_rtl/mut/logs/m14.log [50 s] // SQ tail announced during abort_hold
+m15 qtable iau2_qtable.v:291 B-071 killed_by unit results/iau2_rtl/mut/logs/m15.log [49 s] // gate RUN once any queue of the drive is created
+m16 qtable iau2_qtable.v:298 B-070 killed_by unit results/iau2_rtl/mut/logs/m16.log [49 s] // DRIVE_DOWN does not bring up to 0
+m17 qtable iau2_qtable.v:212 B-072 killed_by unit results/iau2_rtl/mut/logs/m17.log [56 s] // completion-side reset leaves announced untouched
+m18 qtable iau2_qtable.v:218 B-066 killed_by unit results/iau2_rtl/mut/logs/m18.log [56 s] // a stray CQ entry counts as a completed command
+m19 slots iau2_slots.v:143 B-054 killed_by unit results/iau2_rtl/mut/logs/m19.log [63 s] // A-24 guarantee: a POOL take is charged to the core
+m20 slots iau2_slots.v:144 B-054 killed_by unit results/iau2_rtl/mut/logs/m20.log [63 s] // A-24 guarantee: a POOL free is charged to the core (pool bit ignored at free)
+m21 slots iau2_slots.v:156 B-054 killed_by unit results/iau2_rtl/mut/logs/m21.log [74 s] // guarantee granted up to GUAR + 1 (<= at inc)
+m22 slots iau2_slots.v:83 B-053 killed_by unit results/iau2_rtl/mut/logs/m22.log [73 s] // FL prefetch read without the 2-entry bound
+m23 slots iau2_slots.v:102 B-055 killed_by unit results/iau2_rtl/mut/logs/m23.log [75 s] // last fresh slot never handed out
+m24 slots iau2_slots.v:86 B-158 killed_by unit results/iau2_rtl/mut/logs/m24.log [74 s] // noticed count not carried through the free list
+m25 slots iau2_slots.v:171 B-054 killed_by unit results/iau2_rtl/mut/logs/m25.log [60 s] // pool admits POOLN + 1 (<= at hold)
+m26 store iau2_store.v:312 B-060 killed_by unit results/iau2_rtl/mut/logs/m26.log [46 s] // S1 does not see the previous op's free (in-use not forwarded)
+m27 store iau2_store.v:309 B-060 killed_by unit results/iau2_rtl/mut/logs/m27.log [49 s] // S1 does not see the previous op's ST write
+m28 store iau2_store.v:179 B-061 killed_by unit results/iau2_rtl/mut/logs/m28.log [48 s] // no reserved SWP grant
+m29 store iau2_store.v:180 B-061 killed_by unit results/iau2_rtl/mut/logs/m29.log [42 s] // FIN does not alternate with the rare group
+m30 store iau2_store.v:279 B-063 killed_by unit results/iau2_rtl/mut/logs/m30.log [41 s] // responder always wins the ORDER read
+m31 store iau2_store.v:163 B-062 killed_by unit results/iau2_rtl/mut/logs/m31.log [43 s] // allocation not held off by a SUP S3 ST write
+m32 store iau2_store.v:363 B-099 killed_by unit results/iau2_rtl/mut/logs/m32.log [42 s] // pool bit of the freed ST word ignored (A-24)
+m33 store iau2_store.v:361 B-158 killed_by unit results/iau2_rtl/mut/logs/m33.log [38 s] // free pushes noticed 0
+m34 store iau2_store.v:351 B-064 EQUIV [s3_wr_q <= rst_n & live & a_wr; => s3_wr_q <= rst_n & a_wr;] results/iau2_rtl/mut/logs/m34.log [2625 s] // S3 writes a slot that is not in use
+m35 cpl iau2_cpl.v:148 B-094 killed_by unit results/iau2_rtl/mut/logs/m35.log [52 s] // a CQE of another drive's slot is accepted
+m36 cpl iau2_cpl.v:153 B-097 killed_by unit results/iau2_rtl/mut/logs/m36.log [54 s] // PARKED with a taken decision treated as parked-undecided
+m37 cpl iau2_cpl.v:143 B-098 killed_by unit results/iau2_rtl/mut/logs/m37.log [48 s] // error test ignores the status code type
+m38 cpl iau2_cpl.v:192 B-097 killed_by unit results/iau2_rtl/mut/logs/m38.log [50 s] // late record does not hold the slot (CB not set)
+m39 cpl iau2_cpl.v:198 B-098 killed_by unit results/iau2_rtl/mut/logs/m39.log [51 s] // noticed count not advanced at an ERROR notice
+m40 cpl iau2_cpl.v:138 B-150 killed_by unit results/iau2_rtl/mut/logs/m40.log [62 s] // record status keeps the phase bit
+m41 cpl iau2_cpl.v:165 B-098 killed_by unit results/iau2_rtl/mut/logs/m41.log [76 s] // a detached core's slot is not freed silently
+m42 cpl iau2_cpl.v:125 B-094 killed_by unit results/iau2_rtl/mut/logs/m42.log [73 s] // cid >= SLOTS not dropped
+m43 recw iau2_recw.v:421 B-104 killed_by unit results/iau2_rtl/mut/logs/m43.log [48 s] // LAP not toggled at the wrap
+m44 recw iau2_recw.v:219 B-109 killed_by unit results/iau2_rtl/mut/logs/m44.log [30 s] // FETCHED cap removed (count not held at a BUSY line)
+m45 recw iau2_recw.v:242 B-111 killed_by unit results/iau2_rtl/mut/logs/m45.log [30 s] // write A and B byte enables swapped
+m46 recw iau2_recw.v:262 B-112 killed_by unit results/iau2_rtl/mut/logs/m46.log [30 s] // line pick pointer stuck on the sent core
+m47 recw iau2_recw.v:393 B-108 killed_by unit results/iau2_rtl/mut/logs/m47.log [31 s] // a first record after a quiet time is not sent at once
+m48 recw iau2_recw.v:402 B-108 killed_by unit results/iau2_rtl/mut/logs/m48.log [30 s] // a full line is not sent at once
+m49 recw iau2_recw.v:183 B-113 killed_by unit results/iau2_rtl/mut/logs/m49.log [30 s] // a det core's line can still be picked
+m50 recw iau2_recw.v:314 B-105 killed_by unit results/iau2_rtl/mut/logs/m50.log [29 s] // write-cycle arbitration sticks to the rejection record
+m51 recw iau2_recw.v:415 B-107 killed_by unit results/iau2_rtl/mut/logs/m51.log [28 s] // a record fits without the reserved positions
+m52 responder iau2_responder.v:412 B-090 killed_by unit results/iau2_rtl/mut/logs/m52.log [42 s] // PRP2 for exactly 2 pages is the buffer address
+m53 responder iau2_responder.v:392 B-086 killed_by unit results/iau2_rtl/mut/logs/m53.log [51 s] // cid = slot + 1 (off by one)
+m54 responder iau2_responder.v:191 B-081 killed_by unit results/iau2_rtl/mut/logs/m54.log [51 s] // SQ read address alignment not checked
+m55 responder iau2_responder.v:191 B-081 killed_by unit results/iau2_rtl/mut/logs/m55.log [50 s] // SQ read may end one entry past the ring (< instead of <=)
+m56 responder iau2_responder.v:154 B-083 killed_by unit results/iau2_rtl/mut/logs/m56.log [53 s] // CQ write length not checked
+m57 responder iau2_responder.v:397 B-088 killed_by unit results/iau2_rtl/mut/logs/m57.log [52 s] // DSM cdw11 keeps all slba bits
+m58 responder iau2_responder.v:401 B-086 killed_by unit results/iau2_rtl/mut/logs/m58.log [51 s] // FUA taken from the LR flag
+m59 responder iau2_responder.v:429 B-092 killed_by unit results/iau2_rtl/mut/logs/m59.log [54 s] // page list: one entry more than dq_len in the last beat
+m60 responder iau2_responder.v:201 B-084 killed_by unit results/iau2_rtl/mut/logs/m60.log [54 s] // SQ entry built one position past the announced tail
+m61 responder iau2_responder.v:244 B-084 killed_by unit results/iau2_rtl/mut/logs/m61.log [51 s] // read_upto advanced after a requeue RESET of the drive
+m62 ctl iau2_ctl.v:241 B-120 killed_by unit results/iau2_rtl/mut/logs/m62.log [127 s] // sweep times out at 1 tick
+m63 ctl iau2_ctl.v:241 B-119 killed_by unit results/iau2_rtl/mut/logs/m63.log [124 s] // sweep times out a PARKED slot
+m64 ctl iau2_ctl.v:395 B-123 killed_by unit results/iau2_rtl/mut/logs/m64.log [122 s] // RETRY / GIVEUP decision without the noticed guard
+m65 ctl iau2_ctl.v:658 B-124 killed_by unit results/iau2_rtl/mut/logs/m65.log [125 s] // GIVEUP cdw0 not taken from the descriptor argument
+m66 ctl iau2_ctl.v:206 B-117 killed_by unit results/iau2_rtl/mut/logs/m66.log [120 s] // tick one cycle late (carry-in 0)
+m67 ctl iau2_ctl.v:652 B-125 killed_by unit results/iau2_rtl/mut/logs/m67.log [125 s] // ABORT answer bit 0 inverted
+m68 ctl iau2_ctl.v:409 B-131 killed_by unit results/iau2_rtl/mut/logs/m68.log [121 s] // DETACH frees a slot with a command at the drive
+m69 ctl iau2_ctl.v:399 B-124 EQUIV [wire c_gur = c_g & e_gu & ~s_cb & ~s_dt; => wire c_gur = c_g & e_gu & ~s_cb;] results/iau2_rtl/mut/logs/m69.log [2958 s] // GIVEUP final record also for a detached core
+m70 ctl iau2_ctl.v:432 B-136 killed_by unit results/iau2_rtl/mut/logs/m70.log [122 s] // quarantine keeps no fresh tick stamp
+m71 ctl iau2_ctl.v:246 B-118 killed_by unit results/iau2_rtl/mut/logs/m71.log [92 s] // sweep pass ends one slot early
+m72 ctl iau2_ctl.v:406 B-127 killed_by unit results/iau2_rtl/mut/logs/m72.log [91 s] // RETRY_ALL on a dead drive takes the reset form
+m73 fetch iau2_fetch.v:201 B-013 killed_by unit results/iau2_rtl/mut/logs/m73.log [48 s] // a backward doorbell not ignored
+m74 fetch iau2_fetch.v:305 B-014 killed_by unit results/iau2_rtl/mut/logs/m74.log [48 s] // issue round robin stuck
+m75 fetch iau2_fetch.v:306 B-017 killed_by unit results/iau2_rtl/mut/logs/m75.log [47 s] // unpack round robin stuck
+m76 fetch iau2_fetch.v:235 B-020 killed_by unit results/iau2_rtl/mut/logs/m76.log [46 s] // descriptor fetch not held off by a pass-through read
+m77 fetch iau2_fetch.v:265 B-019 killed_by unit results/iau2_rtl/mut/logs/m77.log [47 s] // a request issued in its core's clear cycle stays live
+m78 fetch iau2_fetch.v:363 B-016 killed_by unit results/iau2_rtl/mut/logs/m78.log [47 s] // reorder line not released when its half 1 is taken
+m79 fetch iau2_fetch.v:336 B-015 killed_by unit results/iau2_rtl/mut/logs/m79.log [46 s] // next line address not advanced
+m80 fetch iau2_fetch.v:334 B-017 killed_by unit results/iau2_rtl/mut/logs/m80.log [47 s] // line advances after half 0
+m81 fetch iau2_fetch.v:215 B-013 killed_by unit results/iau2_rtl/mut/logs/m81.log [48 s] // doorbell W = count, not count / 2
+m82 intake iau2_intake.v:260 B-023 killed_by unit results/iau2_rtl/mut/logs/m82.log [46 s] // Invalid NS or Format ranks above Invalid Opcode
+m83 intake iau2_intake.v:254 B-026 killed_by unit results/iau2_rtl/mut/logs/m83.log [60 s] // count == MAX_BLOCKS + 1 accepted
+m84 intake iau2_intake.v:255 B-026 killed_by unit results/iau2_rtl/mut/logs/m84.log [66 s] // the 2 MiB limit applies with LIST too
+m85 intake iau2_intake.v:257 B-027 killed_by unit results/iau2_rtl/mut/logs/m85.log [56 s] // DSM with 256 ranges accepted
+m86 intake iau2_intake.v:263 B-028 killed_by unit results/iau2_rtl/mut/logs/m86.log [54 s] // a shut tile does not answer BUSY NNR
+m87 intake iau2_intake.v:266 B-049 killed_by unit results/iau2_rtl/mut/logs/m87.log [43 s] // A-24: no guaranteed slot (pool only)
+m88 intake iau2_intake.v:266 B-029 killed_by unit results/iau2_rtl/mut/logs/m88.log [47 s] // pass-through with a full PT buffer admitted
+m89 intake iau2_intake.v:316 B-037 killed_by unit results/iau2_rtl/mut/logs/m89.log [43 s] // RETRY / GIVEUP of another core's slot accepted
+m90 intake iau2_intake.v:239 B-025 killed_by unit results/iau2_rtl/mut/logs/m90.log [46 s] // drive == NDRIVE counts as attached
+m91 intake iau2_intake.v:258 B-027 killed_by unit results/iau2_rtl/mut/logs/m91.log [42 s] // pass-through address alignment checked at 4 bytes
+m92 intake iau2_intake.v:318 B-038 killed_by unit results/iau2_rtl/mut/logs/m92.log [47 s] // RETRY of an OUT slot may answer BUSY 0
+m93 regs iau2_regs.v:190 B-003 killed_by unit results/iau2_rtl/mut/logs/m93.log [720 s] // REC_ADDR alignment not validated
+m94 regs iau2_regs.v:187 B-002 killed_by unit results/iau2_rtl/mut/logs/m94.log [708 s] // core block fields writable while ACTIVE
+m95 regs iau2_regs.v:278 B-008 killed_by unit results/iau2_rtl/mut/logs/m95.log [802 s] // QUEUES == QPD + 1 accepted
+m96 regs iau2_regs.v:279 B-008 killed_by unit results/iau2_rtl/mut/logs/m96.log [799 s] // LBA_SHIFT 9 refused
+m97 regs iau2_regs.v:303 B-009 killed_by unit results/iau2_rtl/mut/logs/m97.log [828 s] // a STATE event of queue index == QUEUES accepted
+m98 regs iau2_regs.v:206 B-004 killed_by unit results/iau2_rtl/mut/logs/m98.log [876 s] // a REFUSED block frees on a nonzero write
+m99 regs iau2_regs.v:231 B-003 killed_by unit results/iau2_rtl/mut/logs/m99.log [881 s] // the doorbell does not restart from 0 at a registration
+m100 regs iau2_regs.v:192 B-005 killed_by unit results/iau2_rtl/mut/logs/m100.log [674 s] // a nonzero write in DETACHING not counted as bad_cfg
+m101 tile iau2_tile.v:111 B-141 killed_by unit results/iau2_rtl/mut/logs/m101.log [98 s] // rg_ready not gated by the reset flop
+m102 tile iau2_tile.v:275 B-011 killed_by unit results/iau2_rtl/mut/logs/m102.log [75 s] // quarantined gauge decremented at every free
+m103 tile iau2_tile.v:280 B-011 killed_by scen results/iau2_rtl/mut/logs/m103.log [446 s] // late counter wired to the dropped pulse
+m104 tile iau2_tile.v:286 B-011 killed_by scen results/iau2_rtl/mut/logs/m104.log [285 s] // bad_drive_req counter wired to the BAD pulse
+m105 tile iau2_tile.v:271 B-113 killed_by unit results/iau2_rtl/mut/logs/m105.log [89 s] // det_done does not wait for the mw skid
+m106 tile iau2_tile.v:296 B-133 killed_by unit results/iau2_rtl/mut/logs/m106.log [110 s] // CTL SUP requests carry the sweep slot
+m107 fifo iau2_fifo.v:24 B-079 killed_by unit results/iau2_rtl/mut/logs/m107.log [16 s] // push accepted while full
+m108 fifo iau2_fifo.v:25 B-138 killed_by unit results/iau2_rtl/mut/logs/m108.log [12 s] // pop accepted while empty
+m109 fifo iau2_fifo.v:40 B-079 killed_by unit results/iau2_rtl/mut/logs/m109.log [11 s] // full one entry early
+m110 rf iau2_rf.v:21 B-016 killed_by unit results/iau2_rtl/mut/logs/m110.log [11 s] // write enable ignored
+m111 rf iau2_rf.v:26 B-104 killed_by unit results/iau2_rtl/mut/logs/m111.log [11 s] // every read port reads at port 0's address
+m112 skid iau2_skid.v:37 B-140 killed_by unit results/iau2_rtl/mut/logs/m112.log [12 s] // in_ready always 1 (skid entry overrun)
+m113 skid iau2_skid.v:25 B-140 killed_by unit results/iau2_rtl/mut/logs/m113.log [12 s] // the skid entry is not drained first
+m114 skid iau2_skid.v:33 B-140 killed_by unit results/iau2_rtl/mut/logs/m114.log [11 s] // the output takes the input before the skid entry
+m115 sram_sp iau2_sram_sp.v:81 B-058 killed_by unit results/iau2_rtl/mut/logs/m115.log [13 s] // banked: row of the last read follows writes too
+m116 sram_sp iau2_sram_sp.v:33 B-058 killed_by unit results/iau2_rtl/mut/logs/m116.log [14 s] // generic: read data changes at a write
+m117 sram_sp iau2_sram_sp.v:82 B-058 killed_by unit results/iau2_rtl/mut/logs/m117.log [14 s] // banked: read data selects the row of the current address
+m118 intake iau2_intake.v:348 B-040 EQUIV [wire cm_cn = cm_s2 & cm_m & ~cn_v_q; => wire cm_cn = cm_s2 & (cm_m | cnc_q) & ~cn_v_q;] results/iau2_rtl/mut/logs/m118.log [1811 s] // ABORT compaction also cancels the neighbour of a matching slot
+m119 ctl iau2_ctl.v:428 B-123 killed_by unit results/iau2_rtl/mut/logs/m119.log [103 s] // RETRY of a timed-out slot leaves it as it was (no fresh stamp, PARKED and NOTICE kept)
+m120 ctl iau2_ctl.v:658 B-124 killed_by unit results/iau2_rtl/mut/logs/m120.log [100 s] // GIVEUP final record takes its status from the argument bits
+m121 ctl iau2_ctl.v:427 B-123 killed_by unit results/iau2_rtl/mut/logs/m121.log [139 s] // quarantine skipped: RETRY or GIVEUP decision of a CB slot at the drive (c_cbo) leaves it as it was
+m122 ctl iau2_ctl.v:427 B-124 killed_by unit results/iau2_rtl/mut/logs/m122.log [137 s] // quarantine skipped: GIVEUP of a slot that may be at the drive (c_guq) leaves it as it was
+m123 intake iau2_intake.v:486 B-029 killed_by unit results/iau2_rtl/mut/logs/m123.log [108 s] // bad-before-busy swapped: a BAD descriptor that also finds no room is answered BUSY
+m124 intake iau2_intake.v:349 B-040 killed_by unit results/iau2_rtl/mut/logs/m124.log [50 s] // ABORT compaction drops a kept neighbour peeked while a matching slot's CANCEL still waits

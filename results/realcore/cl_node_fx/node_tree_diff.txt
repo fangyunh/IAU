@@ -1,0 +1,14 @@
+diff --git a/scripts/realcore/lib.sh b/scripts/realcore/lib.sh
+index a44a0e4b..aae45173 100755
+--- a/scripts/realcore/lib.sh
++++ b/scripts/realcore/lib.sh
+@@ -212,7 +212,7 @@ rc_export_inv_env() {   # $1 = spec string (may be empty), $2 = the harness mode
+         [ "$mode" = 0 ] || { echo "env entry not allowed: $kv (the native SQ copy is a mode 0 knob, not mode ${mode:-?})" >&2; return 2; }
+         export "$kv" ;;
+       SPDK_CHASE_KB=*|SPDK_CHASE_PER_IO=*) export "$kv" ;;   # P16: the pressure level, any mode
+-      RC_HUGE=0|RC_HUGE=1|RC_PERF_EXTRA=|RC_PERF_EXTRA=-g|"RC_PERF_EXTRA=-O 4096") export "$kv" ;;   # CL5: the memory mode as an arm (mirrors gen_inv_points.py MEM_KNOBS)
++      RC_HUGE=0|RC_HUGE=1|RC_PERF_EXTRA=|RC_PERF_EXTRA=-g|"RC_PERF_EXTRA=-O 4096"|"RC_PERF_EXTRA=-g -O 4096") export "$kv" ;;   # CL5: the memory mode as an arm (mirrors gen_inv_points.py MEM_KNOBS)
+       *) echo "env entry not allowed: $kv" >&2; return 2 ;;
+     esac
+   done
+8661fa95

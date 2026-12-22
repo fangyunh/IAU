@@ -1,0 +1,5 @@
+`verilator_config
+// Coverage build only (sim/build.sh --cov). The ASAP7 SRAM bank models are library behavioural models, not IAU2 RTL:
+// no line, branch, expression or toggle points in them. Memory arrays wider than 256 bits in total (every iau2_rf and
+// generic iau2_sram_sp array of the must build) get no toggle points by Verilator's --coverage-max-width default.
+coverage_off -file "*/srambank_*_6t122.v"

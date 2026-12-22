@@ -1,0 +1,221 @@
+IAU2_OPS desc_lines=256 rec_lines=4096 queues_per_drive=2 queue_positions=512 detach_us=1000000 db_batch=64 max_inflight=1856 reset=giveup instances=1
+[trace] loaded 1225846 entries (19613536 bytes) from /home/fangy6/SimpleSSD_Gem5_simulation/artifacts/bigann/diskann_bigann_trace.bin
+PERF_WORKER_GROUP enabled
+EAL: '-c <coremask>' option is deprecated, and will be removed in a future release
+EAL: 	Use '-l <corelist>' or '--lcores=<corelist>' option instead
+[2026-12-10 01:40:18.009032] pci_event.c:  54:spdk_pci_event_listen: *ERROR*: Socket recv buffer is too small (< 1048576), see SO_RCVBUF section in socket(7) man page for specifics on how to adjust the system setting.MD_DBCOST ssd_ns=130 iau_ns=130 ticks=273 iau_ticks=273
+IAU2_ATTACH core=0 drives=1
+IAU2_ATTACH core=0 drives=2
+IAU2_ATTACH core=0 drives=3
+IAU2_ATTACH core=0 drives=4
+IAU2_ATTACH core=0 drives=5
+IAU2_ATTACH core=0 drives=6
+IAU2_ATTACH core=0 drives=7
+IAU2_ATTACH core=0 drives=8
+PERF_IDLE_TIME lcore=1 idle_tsc=365288 window_tsc=42000076014 idle_time_frac=0.0000
+IAU2_STATS submitted=136857032 records=136857032 busy=0 exc=0 doorbells=654589 lines=48393981 cb_fallback=0 core=0 declined=0 req=0 split_children=0 fused=0 resent=0 retries=0 giveups=0 aborts=0 cancelled=0 drvcmds=0 ended=0 xinst=0
+Initializing NVMe Controllers
+Attached to NVMeoF Controller at VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0)
+Attached to NVMeoF Controller at VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu1)
+Attached to NVMeoF Controller at VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu2)
+Attached to NVMeoF Controller at VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu3)
+Attached to NVMeoF Controller at VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu4)
+Attached to NVMeoF Controller at VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu5)
+Attached to NVMeoF Controller at VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu6)
+Attached to NVMeoF Controller at VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu7)
+Associating VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0) NSID 1 with lcore 1
+Associating VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu1) NSID 1 with lcore 1
+Associating VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu2) NSID 1 with lcore 1
+Associating VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu3) NSID 1 with lcore 1
+Associating VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu4) NSID 1 with lcore 1
+Associating VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu5) NSID 1 with lcore 1
+Associating VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu6) NSID 1 with lcore 1
+Associating VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu7) NSID 1 with lcore 1
+Initialization complete. Launching workers.
+PERF_WORKER_GROUP lcore=1 group=created
+WARNING: PERF_QPAIR_ORDERED needs exactly one ns_ctx per worker; unordered
+QPAIR_MAP lcore=1 qid=1
+QPAIR_MAP lcore=1 qid=1
+QPAIR_MAP lcore=1 qid=1
+QPAIR_MAP lcore=1 qid=1
+QPAIR_MAP lcore=1 qid=1
+QPAIR_MAP lcore=1 qid=1
+QPAIR_MAP lcore=1 qid=1
+QPAIR_MAP lcore=1 qid=1
+PHASE1_TRACE_INFO: SPDK_COMPUTE_PER_IO=0 (co-resident distance kernels/IO)
+PHASE1_TRACE_INFO: SPDK_CHASE_KB=0 SPDK_CHASE_PER_IO=0
+PERF_WORKER_GROUP lcore=1 ns_ctx=8 qpairs=8
+
+====================
+lcore 1, worker group (ns VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0) NSID 1 +7 more) statistics:
+PCIE transport:
+	polls:               69523
+	idle_polls:          69523
+	completions:         0
+	cq_mmio_doorbell_updates: 0
+	cq_shadow_doorbell_updates: 0
+	submitted_requests:  0
+	sq_mmio_doorbell_updates:  0
+	sq_shadow_doorbell_updates:  0
+	queued_requests:     0
+	pcie_stats: polls=69523 completions=0 sq_mmio=0 cq_mmio=0
+	compute_stats: compute_ops=0 compute_per_io=0 compute_calls=0
+	chase_stats: chase_ops=0 chase_per_io=0 chase_calls=0 chase_kb=0 chase_cycle=0
+========================================================
+                                                                                                                         Latency(us)
+Device Information                                                                   :       IOPS      MiB/s    Average        min        max
+VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu0) NSID 1 from core  1:  966932.46    3777.08     158.84      78.16     527.87
+VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu1) NSID 1 from core  1:  952255.84    3719.75     156.06      79.47    1072.73
+VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu2) NSID 1 from core  1:  937527.16    3662.22     152.55      78.78    1608.28
+VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu3) NSID 1 from core  1:  929674.68    3631.54     148.73      79.26    2140.08
+VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu4) NSID 1 from core  1:  932556.72    3642.80     143.60      79.45    2667.77
+VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu5) NSID 1 from core  1:  756003.89    2953.14     138.88      78.72    3207.85
+VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu6) NSID 1 from core  1:      24.70       0.10    1426.46      94.70    3829.57
+VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simulation/.build/run/vfu7) NSID 1 from core  1:       8.80       0.03    4326.36    4268.93    4382.48
+========================================================
+Total                                                                                : 5474984.25   21386.66     150.22      78.16    4382.48
+
+Summary latency data for VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simul from core 1:
+=================================================================================
+  1.00000% :    93.135us
+ 10.00000% :   136.533us
+ 25.00000% :   152.137us
+ 50.00000% :   160.914us
+ 75.00000% :   171.642us
+ 90.00000% :   179.444us
+ 95.00000% :   182.370us
+ 98.00000% :   185.295us
+ 99.00000% :   187.246us
+ 99.50000% :   188.221us
+ 99.90000% :   190.171us
+ 99.99000% :   193.097us
+ 99.99900% :   314.027us
+ 99.99990% :   526.629us
+ 99.99999% :   530.530us
+
+Summary latency data for VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simul from core 1:
+=================================================================================
+  1.00000% :    92.648us
+ 10.00000% :   141.410us
+ 25.00000% :   148.236us
+ 50.00000% :   157.989us
+ 75.00000% :   167.741us
+ 90.00000% :   174.568us
+ 95.00000% :   178.469us
+ 98.00000% :   180.419us
+ 99.00000% :   182.370us
+ 99.50000% :   183.345us
+ 99.90000% :   185.295us
+ 99.99000% :   187.246us
+ 99.99900% :   317.928us
+ 99.99990% :  1068.861us
+ 99.99999% :  1076.663us
+
+Summary latency data for VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simul from core 1:
+=================================================================================
+  1.00000% :    92.648us
+ 10.00000% :   139.459us
+ 25.00000% :   145.310us
+ 50.00000% :   154.088us
+ 75.00000% :   163.840us
+ 90.00000% :   170.667us
+ 95.00000% :   173.592us
+ 98.00000% :   175.543us
+ 99.00000% :   176.518us
+ 99.50000% :   177.493us
+ 99.90000% :   179.444us
+ 99.99000% :   182.370us
+ 99.99900% :   319.878us
+ 99.99990% :  1607.192us
+ 99.99999% :  1614.994us
+
+Summary latency data for VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simul from core 1:
+=================================================================================
+  1.00000% :    92.160us
+ 10.00000% :   135.558us
+ 25.00000% :   141.410us
+ 50.00000% :   150.187us
+ 75.00000% :   159.939us
+ 90.00000% :   165.790us
+ 95.00000% :   167.741us
+ 98.00000% :   169.691us
+ 99.00000% :   171.642us
+ 99.50000% :   171.642us
+ 99.90000% :   173.592us
+ 99.99000% :   176.518us
+ 99.99900% :   321.829us
+ 99.99990% :  2137.722us
+ 99.99999% :  2153.326us
+
+Summary latency data for VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simul from core 1:
+=================================================================================
+  1.00000% :    92.160us
+ 10.00000% :   130.682us
+ 25.00000% :   136.533us
+ 50.00000% :   145.310us
+ 75.00000% :   155.063us
+ 90.00000% :   159.939us
+ 95.00000% :   162.865us
+ 98.00000% :   164.815us
+ 99.00000% :   165.790us
+ 99.50000% :   166.766us
+ 99.90000% :   168.716us
+ 99.99000% :   172.617us
+ 99.99900% :   323.779us
+ 99.99990% :  2668.251us
+ 99.99999% :  2668.251us
+
+Summary latency data for VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simul from core 1:
+=================================================================================
+  1.00000% :    92.648us
+ 10.00000% :   127.756us
+ 25.00000% :   131.657us
+ 50.00000% :   139.459us
+ 75.00000% :   148.236us
+ 90.00000% :   154.088us
+ 95.00000% :   156.038us
+ 98.00000% :   158.964us
+ 99.00000% :   159.939us
+ 99.50000% :   160.914us
+ 99.90000% :   162.865us
+ 99.99000% :   166.766us
+ 99.99900% :   327.680us
+ 99.99990% :  3214.385us
+ 99.99999% :  3214.385us
+
+Summary latency data for VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simul from core 1:
+=================================================================================
+  1.00000% :    97.036us
+ 10.00000% :   124.830us
+ 25.00000% :   125.806us
+ 50.00000% :   130.682us
+ 75.00000% :  3760.518us
+ 90.00000% :  3807.330us
+ 95.00000% :  3822.933us
+ 98.00000% :  3838.537us
+ 99.00000% :  3838.537us
+ 99.50000% :  3838.537us
+ 99.90000% :  3838.537us
+ 99.99000% :  3838.537us
+ 99.99900% :  3838.537us
+ 99.99990% :  3838.537us
+ 99.99999% :  3838.537us
+
+Summary latency data for VFIOUSER (/home/fangy6/SimpleSSD_Gem5_simul from core 1:
+=================================================================================
+  1.00000% :  4275.444us
+ 10.00000% :  4306.651us
+ 25.00000% :  4306.651us
+ 50.00000% :  4337.859us
+ 75.00000% :  4369.067us
+ 90.00000% :  4400.274us
+ 95.00000% :  4400.274us
+ 98.00000% :  4400.274us
+ 99.00000% :  4400.274us
+ 99.50000% :  4400.274us
+ 99.90000% :  4400.274us
+ 99.99000% :  4400.274us
+ 99.99900% :  4400.274us
+ 99.99990% :  4400.274us
+ 99.99999% :  4400.274us
+

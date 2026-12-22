@@ -1,0 +1,68 @@
+@@ -121,8 +121,7 @@
+ mov    0x130(%rbx),%rdi
+ mov    %r13,%rdx
+ mov    %r14,%rsi
+-call   <reloc>
+-  reloc R_X86_64_PLT32 fp_pop_due-0x4
++call   *0x1c8(%rbx)
+ test   %eax,%eax
+ jne    <nvmf_vfio_user_sq_poll>
+ add    %r15d,%ebp
+@@ -258,8 +257,7 @@
+ mov    %eax,0xbc(%rsp)
+ jne    <nvmf_vfio_user_sq_poll>
+ mov    0x130(%rbx),%rdi
+-call   <reloc>
+-  reloc R_X86_64_PLT32 fp_schedule-0x4
++call   *0x1c0(%rbx)
+ cmp    $0xffffffffffffffff,%rax
+ jne    <nvmf_vfio_user_sq_poll>
+ mov    (%r14),%rax
+@@ -449,8 +447,8 @@
+ je     <nvmf_vfio_user_sq_poll>
+ cmp    $0x4,%r8b
+ jne    <nvmf_vfio_user_sq_poll>
+-mov    0x10a0(%r14,%r11,8),%r8
+-mov    0x8(%r8),%eax
++mov    0x10a0(%r14,%r11,8),%rsi
++mov    0x8(%rsi),%eax
+ test   %eax,%eax
+ je     <nvmf_vfio_user_sq_poll>
+ mov    (%r14),%rax
+@@ -766,24 +764,10 @@
+   reloc R_X86_64_PLT32 spdk_nvmf_qpair_disconnect-0x4
+ mov    %r15d,%eax
+ jmp    <nvmf_vfio_user_sq_poll>
+-cmpq   $0x0,0x18(%r8)
+-je     <nvmf_vfio_user_sq_poll>
+-mov    (%r14),%rcx
+-mov    0x28(%r8),%rsi
+-mov    0x8(%rcx),%rdi
+-lea    0x18(%r8),%rdx
+-mov    $0x1,%ecx
+-mov    %eax,0x20(%rsp)
+-mov    %r8,0x18(%rsp)
++mov    %eax,0x18(%rsp)
+ call   <reloc>
+-  reloc R_X86_64_PLT32 vfu_sgl_put-0x4
+-mov    0x18(%rsp),%r8
+-mov    0x20(%rsp),%eax
+-movq   $0x0,0x18(%r8)
+-movl   $0x0,0x10(%r8)
+-movl   $0x2,0x40(%r8)
+-movq   $0x0,(%r8)
+-movq   $0x0,0x58(%r8)
++  reloc R_X86_64_PC32 .text.vfio_user_iau_engine
++mov    0x18(%rsp),%eax
+ xor    %r9d,%r9d
+ jmp    <nvmf_vfio_user_sq_poll>
+ mov    0x98(%r14),%rcx
+@@ -1405,7 +1389,7 @@
+ movb   $0x1,0x151(%rax)
+ jmp    <nvmf_vfio_user_sq_poll>
+ mov    $0x1,%edi
+-mov    $0x270,%esi
++mov    $0x2a0,%esi
+ call   <reloc>
+   reloc R_X86_64_PLT32 calloc-0x4
+ mov    %rax,%rdi

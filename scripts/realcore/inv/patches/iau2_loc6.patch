@@ -1,0 +1,493 @@
+# inv-patch: iau2_loc6
+# purpose: rdtsc stamps at each IAU2 hand-off (Task 27 round 2 Locate); made against the 8c1d2bec spdk tree (nx-r1m)
+# safety: SAFE
+# breaks: none
+# env: none (writes /dev/shm/iau2_loc6; diagnostic, never a measured binary)
+# base: none
+diff -ruN a/include/spdk_internal/iau2_loc.h b/include/spdk_internal/iau2_loc.h
+--- a/include/spdk_internal/iau2_loc.h
++++ b/include/spdk_internal/iau2_loc.h
+@@ -0,0 +1,126 @@
++/* SPDX-License-Identifier: BSD-3-Clause
++ * Diagnostic overlay inv-iau2loc6 (IAU2 Task 27 round 2, PF-6 Locate); never in a measured binary.
++ * rdtsc stamps at each hand-off of an IO, in a shared-memory file the target creates (transport create) and an IAU2
++ * host maps (attach). The target prints per-hop p50 / p99 at the first I/O SQ delete (IAU2_LOC lines).
++ * Valid only with one IO in flight on one drive and one poll group (cell knd1): every stage counts its own events
++ * (one writer thread each), so entry i of every stage is the same IO; the host's, S's and F's callback arguments are
++ * kept to check that.
++ */
++#ifndef SPDK_IAU2_LOC_H
++#define SPDK_IAU2_LOC_H
++
++#include <fcntl.h>
++#include <stdint.h>
++#include <sys/mman.h>
++#include <unistd.h>
++
++#define IAU2_LOC_PATH	"/dev/shm/iau2_loc6"
++#define IAU2_LOC_N	(1u << 17)
++
++enum {
++	IAU2_L_H_SUB,	/* host: descriptor stored (nvme_iau2_rw) */
++	IAU2_L_H_DB,	/* host: doorbell stored (before the modelled spin) */
++	IAU2_L_S_SEEN,	/* S: the pass that read the doorbell and found the line */
++	IAU2_L_S_ADM,	/* S: descriptor admitted (slot written) */
++	IAU2_L_S_ANN,	/* S: announced to the drive (SQ tail word stored) */
++	IAU2_L_D_FETCH,	/* drive fetch stage: command read from the IAU (iau2_face_fetch) */
++	IAU2_L_D_SEEN,	/* drive stock decode: new SQ tail seen (handle_sq_tdbl_write) */
++	IAU2_L_D_CONS,	/* drive: command consumed, timing model scheduled */
++	IAU2_L_D_DUE,	/* drive: the model's due time */
++	IAU2_L_D_POST,	/* drive: CQ entry written (post_completion) */
++	IAU2_L_D_FWD,	/* drive: CQ entry handed to the IAU (iau2_drive_write_cpl) */
++	IAU2_L_F_TAKE,	/* F: completion taken, record staged, slot freed */
++	IAU2_L_F_LINE,	/* F: record line stored in the host's ring */
++	IAU2_L_H_SEEN,	/* host: poll found the record line */
++	IAU2_L_N
++};
++enum { IAU2_LA_H, IAU2_LA_S, IAU2_LA_F, IAU2_LA_N };
++enum { IAU2_LP_DRIVE, IAU2_LP_HOST, IAU2_LP_N };	/* poll counters: drive poll group, host poll */
++
++struct iau2_loc {
++	uint64_t	cnt[IAU2_L_N][8];	/* a line per stage */
++	uint64_t	acnt[IAU2_LA_N][8];
++	uint64_t	pp[IAU2_LP_N][8];	/* count, first tsc, last tsc */
++	uint64_t	t[IAU2_L_N][IAU2_LOC_N];
++	uint64_t	arg[IAU2_LA_N][IAU2_LOC_N];
++};
++
++__attribute__((weak)) struct iau2_loc *g_iau2_loc;
++
++static inline uint64_t
++iau2_loc_now(void)
++{
++	return __builtin_ia32_rdtsc();
++}
++
++static inline void
++iau2_loc_stamp(unsigned k, uint64_t t)
++{
++	struct iau2_loc *L = g_iau2_loc;
++	uint64_t n;
++
++	if (L != NULL) {
++		n = L->cnt[k][0];
++		L->t[k][n % IAU2_LOC_N] = t;
++		L->cnt[k][0] = n + 1;
++	}
++}
++
++static inline void
++iau2_loc_arg(unsigned k, uint64_t v)
++{
++	struct iau2_loc *L = g_iau2_loc;
++	uint64_t n;
++
++	if (L != NULL) {
++		n = L->acnt[k][0];
++		L->arg[k][n % IAU2_LOC_N] = v;
++		L->acnt[k][0] = n + 1;
++	}
++}
++
++static inline void
++iau2_loc_poll(unsigned k)
++{
++	struct iau2_loc *L = g_iau2_loc;
++	uint64_t t;
++
++	if (L != NULL) {
++		t = iau2_loc_now();
++		L->pp[k][1] = L->pp[k][0]++ == 0 ? t : L->pp[k][1];
++		L->pp[k][2] = t;
++	}
++}
++
++/* create: the target (a fresh file, so no stale mapping of an earlier process shares it); else the host (an existing
++ * file only) */
++static inline void
++iau2_loc_map(int create)
++{
++	void *p;
++	int fd;
++
++	if (g_iau2_loc != NULL) {
++		return;
++	}
++	if (create) {
++		unlink(IAU2_LOC_PATH);
++		fd = open(IAU2_LOC_PATH, O_RDWR | O_CREAT | O_EXCL, 0600);
++		if (fd >= 0 && ftruncate(fd, sizeof(struct iau2_loc)) != 0) {
++			close(fd);
++			fd = -1;
++		}
++	} else {
++		fd = open(IAU2_LOC_PATH, O_RDWR);
++	}
++	if (fd < 0) {
++		return;
++	}
++	p = mmap(NULL, sizeof(struct iau2_loc), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
++	close(fd);
++	if (p != MAP_FAILED) {
++		g_iau2_loc = p;
++	}
++}
++
++#endif
+diff -ruN a/lib/nvme/nvme_iau2.c b/lib/nvme/nvme_iau2.c
+--- a/lib/nvme/nvme_iau2.c
++++ b/lib/nvme/nvme_iau2.c
+@@ -7,6 +7,7 @@
+ #include "nvme_iau.h"
+ #include "nvme_text_pad.h"
+ #include "spdk/vfio_user_pci.h"
++#include "spdk_internal/iau2_loc.h"
+ 
+ NVME_TEXT_PAD64();	/* an object new to C_SRCS: everything linked after it keeps its 64 B phase */
+ #ifdef __CET__
+@@ -397,6 +398,7 @@
+ 		return -ENOMEM;
+ 	}
+ 	g_iau2_cores |= 1u << c;
++	iau2_loc_map(0);	/* inv-iau2loc6 */
+ 	/* IOVA = VA on vfio-user (nvme_pcie_vtophys()) */
+ 	*(volatile uint64_t *)(b + IAU2_REG_DESC_ADDR) = (uint64_t)(uintptr_t)a->desc;
+ 	*(volatile uint64_t *)(b + IAU2_REG_REC_ADDR) = (uint64_t)(uintptr_t)a->rec;
+@@ -474,6 +476,13 @@
+ 			a->pos = ++p;
+ 		}
+ 		__atomic_store_n((volatile uint64_t *)(a->reg + IAU2_REG_DOORBELL), p, __ATOMIC_RELEASE);
++		if (g_iau2_loc != NULL) {	/* inv-iau2loc6: every IO submitted since the last doorbell */
++			uint64_t t = iau2_loc_now();
++
++			while (g_iau2_loc->cnt[IAU2_L_H_DB][0] < g_iau2_loc->cnt[IAU2_L_H_SUB][0]) {
++				iau2_loc_stamp(IAU2_L_H_DB, t);
++			}
++		}
+ 		a->rung = p;
+ 		a->st.doorbells++;
+ 		nvme_db_cost(g_nvme_db_cost_iau_ticks);
+@@ -699,6 +708,8 @@
+ 	d->lba = lba;
+ 	d->buf = (uint64_t)(uintptr_t)buffer;
+ 	d->cb_arg = (uint64_t)(uintptr_t)cb_arg;
++	iau2_loc_stamp(IAU2_L_H_SUB, iau2_loc_now());	/* inv-iau2loc6 */
++	iau2_loc_arg(IAU2_LA_H, (uint64_t)(uintptr_t)cb_arg);
+ 	a->pos = pos + 1;
+ 	a->inflight++;
+ 	a->st.submitted++;
+@@ -1781,7 +1792,7 @@
+ {
+ 	uint32_t h = a->rhead, n = 0, lines = 0, recs = 0, next_db = a->db_batch, i, r;
+ 	const struct iau2_rec *l;
+-	uint64_t w;
++	uint64_t w, tl;
+ 
+ 	for (;;) {
+ 		l = iau2_line(a, h);
+@@ -1789,9 +1800,11 @@
+ 		if (!iau2_present(w, h)) {
+ 			break;
+ 		}
++		tl = iau2_loc_now();	/* inv-iau2loc6 */
+ 		__builtin_prefetch(iau2_line(a, h + 1));
+ 		for (i = 0;;) {
+ 			if (spdk_likely(!(IAU2_W_FLAGS(w) & (IAU2_RF_EXC | IAU2_RF_FETCHED)))) {
++				iau2_loc_stamp(IAU2_L_H_SEEN, tl);	/* inv-iau2loc6 */
+ 				iau2_call(a, &l[i], w);
+ 				recs++;
+ 				n++;
+@@ -1880,6 +1893,7 @@
+ 	struct nvme_iau2_att *a = &SPDK_CONTAINEROF(tg, struct nvme_iau2_pg, pg.group)->att;
+ 	int64_t n = 0, s = 0;
+ 
++	iau2_loc_poll(IAU2_LP_HOST);	/* inv-iau2loc6 */
+ 	if (spdk_likely(a->rec != NULL)) {
+ 		n = iau2_records(a, cpq != 0 ? cpq : NVME_IAU2_PASS_RECORDS);
+ 	}
+diff -ruN a/lib/nvmf/vfio_user.c b/lib/nvmf/vfio_user.c
+--- a/lib/nvmf/vfio_user.c
++++ b/lib/nvmf/vfio_user.c
+@@ -34,6 +34,122 @@
+ #include "vfio_user_iau_tile_bind.h"
+ #include "vfio_user_iau2.h"
+ #include <cpuid.h>
++#include "spdk_internal/iau2_loc.h"
++
++/* inv-iau2loc6: the stock decode's doorbell-seen time (one drive poll group) and the report */
++static uint64_t g_iau2_loc_dseen;
++
++static int
++iau2_loc_cmp(const void *x, const void *y)
++{
++	int64_t a = *(const int64_t *)x, b = *(const int64_t *)y;
++
++	return a < b ? -1 : a > b;
++}
++
++/* p50 / p99 / mean in ns of t[kb][i + db] - t[ka][i] over [lo, hi) (db = 1: the next IO's stamp) */
++static void
++iau2_loc_hop(const struct iau2_loc *L, const char *name, unsigned ka, unsigned kb, unsigned db, uint64_t lo,
++	     uint64_t hi, int64_t *v)
++{
++	double tpn = (double)spdk_get_ticks_hz() / 1e9, sum = 0;
++	uint64_t i, n = 0, neg = 0;
++
++	if (L->cnt[ka][0] == 0 || L->cnt[kb][0] == 0) {
++		return;
++	}
++	for (i = lo; i < hi; i++) {
++		uint64_t a = L->t[ka][i % IAU2_LOC_N], b = L->t[kb][(i + db) % IAU2_LOC_N];
++
++		if (a == 0 || b == 0) {
++			continue;
++		}
++		v[n] = (int64_t)(b - a);
++		neg += v[n] < 0;
++		sum += (double)v[n];
++		n++;
++	}
++	if (n == 0) {
++		return;
++	}
++	qsort(v, n, sizeof(*v), iau2_loc_cmp);
++	SPDK_NOTICELOG("IAU2_LOC hop=%s n=%" PRIu64 " p50_ns=%.1f p99_ns=%.1f p10_ns=%.1f p90_ns=%.1f mean_ns=%.1f "
++		       "neg=%" PRIu64 "\n", name, n, (double)v[n / 2] / tpn, (double)v[n * 99 / 100] / tpn,
++		       (double)v[n / 10] / tpn, (double)v[n * 9 / 10] / tpn, sum / (double)n / tpn, neg);
++}
++
++static void
++iau2_loc_report(void)
++{
++	static const char *const nm[IAU2_L_N] = { "h_sub", "h_db", "s_seen", "s_adm", "s_ann", "d_fetch", "d_seen",
++						  "d_cons", "d_due", "d_post", "d_fwd", "f_take", "f_line", "h_seen" };
++	static int done;
++	const struct iau2_loc *L = g_iau2_loc;
++	uint64_t lo, hi = UINT64_MAX, i, ok = 0, chk = 0;
++	double tpn = (double)spdk_get_ticks_hz() / 1e9;
++	int64_t *v;
++	unsigned k;
++	char buf[512];
++	int off = 0;
++
++	if (done || L == NULL) {
++		return;
++	}
++	done = 1;
++	for (k = 0; k < IAU2_L_N; k++) {
++		off += snprintf(buf + off, sizeof(buf) - off, " %s=%" PRIu64, nm[k], L->cnt[k][0]);
++		if (L->cnt[k][0] != 0 && L->cnt[k][0] < hi) {
++			hi = L->cnt[k][0];
++		}
++	}
++	SPDK_NOTICELOG("IAU2_LOC_COUNTS%s args=%" PRIu64 "/%" PRIu64 "/%" PRIu64 "\n", buf, L->acnt[0][0], L->acnt[1][0],
++		       L->acnt[2][0]);
++	for (k = 0; k < IAU2_LP_N; k++) {
++		if (L->pp[k][0] > 1) {
++			SPDK_NOTICELOG("IAU2_LOC_POLL which=%s polls=%" PRIu64 " period_ns=%.1f\n", k == IAU2_LP_DRIVE ? "drive" : "host",
++				       L->pp[k][0], (double)(L->pp[k][2] - L->pp[k][1]) / (double)(L->pp[k][0] - 1) / tpn);
++		}
++	}
++	if (hi == UINT64_MAX || hi < 2000 + 16) {
++		SPDK_NOTICELOG("IAU2_LOC none\n");
++		return;
++	}
++	hi -= 8;	/* the last IOs: a stage may count one the next did not */
++	lo = hi > IAU2_LOC_N - 64 + 1000 ? hi - (IAU2_LOC_N - 64) : 1000;
++	if (L->acnt[0][0] != 0 && L->acnt[1][0] != 0 && L->acnt[2][0] != 0) {
++		for (i = lo; i < hi; i++, chk++) {
++			ok += L->arg[0][i % IAU2_LOC_N] == L->arg[1][i % IAU2_LOC_N] &&
++			      L->arg[1][i % IAU2_LOC_N] == L->arg[2][i % IAU2_LOC_N];
++		}
++	}
++	SPDK_NOTICELOG("IAU2_LOC_WINDOW lo=%" PRIu64 " hi=%" PRIu64 " args_checked=%" PRIu64 " args_match=%" PRIu64 "\n",
++		       lo, hi, chk, ok);
++	v = calloc(hi - lo, sizeof(*v));
++	if (v == NULL) {
++		return;
++	}
++	for (k = 0; k + 1 < IAU2_L_N; k++) {	/* consecutive stages, each skipped when a stage was not stamped */
++		unsigned kb = k + 1;
++
++		while (kb < IAU2_L_N && L->cnt[kb][0] == 0) {
++			kb++;
++		}
++		if (L->cnt[k][0] != 0 && kb < IAU2_L_N) {
++			snprintf(buf, sizeof(buf), "%s>%s", nm[k], nm[kb]);
++			iau2_loc_hop(L, buf, k, kb, 0, lo, hi, v);
++		}
++	}
++	iau2_loc_hop(L, "h_sub>h_seen", IAU2_L_H_SUB, IAU2_L_H_SEEN, 0, lo, hi, v);
++	iau2_loc_hop(L, "h_db>s_ann", IAU2_L_H_DB, IAU2_L_S_ANN, 0, lo, hi, v);
++	iau2_loc_hop(L, "s_ann>d_seen", IAU2_L_S_ANN, IAU2_L_D_SEEN, 0, lo, hi, v);
++	iau2_loc_hop(L, "d_seen>d_post", IAU2_L_D_SEEN, IAU2_L_D_POST, 0, lo, hi, v);
++	iau2_loc_hop(L, "d_post>h_seen", IAU2_L_D_POST, IAU2_L_H_SEEN, 0, lo, hi, v);
++	iau2_loc_hop(L, "next:h_seen>h_sub", IAU2_L_H_SEEN, IAU2_L_H_SUB, 1, lo, hi - 1, v);
++	iau2_loc_hop(L, "next:h_sub>h_sub", IAU2_L_H_SUB, IAU2_L_H_SUB, 1, lo, hi - 1, v);
++	iau2_loc_hop(L, "next:d_post>d_seen", IAU2_L_D_POST, IAU2_L_D_SEEN, 1, lo, hi - 1, v);
++	iau2_loc_hop(L, "next:d_seen>d_seen", IAU2_L_D_SEEN, IAU2_L_D_SEEN, 1, lo, hi - 1, v);
++	free(v);
++}
+ 
+ /* IAU_DEV_CHANNELS (devcfg: 1..DEVCFG_MAX_CHANNELS) indexes the fast path's next_free[FP_MAX_CHANNELS]. */
+ SPDK_STATIC_ASSERT(DEVCFG_MAX_CHANNELS == FP_MAX_CHANNELS,
+@@ -1845,6 +1961,7 @@
+ 		}
+ 	}
+ 
++	iau2_loc_map(1);	/* inv-iau2loc6 */
+ 	vu_transport = calloc(1, sizeof(*vu_transport));
+ 	if (vu_transport == NULL) {
+ 		SPDK_ERRLOG("Transport alloc fail: %m\n");
+@@ -5213,6 +5330,7 @@
+ 	free_sq_reqs(sq);
+ 
+ 	if (sq->qid != 0) {
++		iau2_loc_report();	/* inv-iau2loc6: the host has completed every IO */
+ 		sq_iau_detach(vu_ctrlr, sq, true);
+ 		sq_opc_stats_dump(sq);
+ 		devtrace_dump(&sq->dt, sq->qid);
+@@ -6032,11 +6150,16 @@
+ 			e.ts_db_seen = sq->ts_last_db_seen;
+ 			e.ts_fetched = now;
+ 		}
+-		if (spdk_unlikely(sq->fp_sched(sq->fp, now, slba, &e) == UINT64_MAX)) {
++		uint64_t due = sq->fp_sched(sq->fp, now, slba, &e);
++
++		if (spdk_unlikely(due == UINT64_MAX)) {
+ 			SPDK_ERRLOG("%s: fastpath queue full on sqid:%u\n", ctrlr_id(ctrlr), sq->qid);
+ 			return post_completion(ctrlr, ctrlr->cqs[sq->cqid], 0, sq->qid, cmd->cid,
+ 					       SPDK_NVME_SC_INTERNAL_DEVICE_ERROR, SPDK_NVME_SCT_GENERIC);
+ 		}
++		iau2_loc_stamp(IAU2_L_D_SEEN, g_iau2_loc_dseen);	/* inv-iau2loc6 */
++		iau2_loc_stamp(IAU2_L_D_CONS, now);
++		iau2_loc_stamp(IAU2_L_D_DUE, due);
+ 		return 0;
+ 	}
+ 
+@@ -6096,6 +6219,7 @@
+ 		 * e.sq_head_after; the host only uses it to free SQ slots, so this is safe. */
+ 		post_completion(ctrlr, ctrlr->cqs[sq->cqid], 0, sq->qid, e.cid,
+ 				SPDK_NVME_SC_SUCCESS, SPDK_NVME_SCT_GENERIC);
++		iau2_loc_stamp(IAU2_L_D_POST, iau2_loc_now());	/* inv-iau2loc6 */
+ 		n++;
+ 		if (spdk_unlikely(sq->dt.on)) {
+ 			struct devtrace_rec rec = {
+@@ -6130,6 +6254,7 @@
+ 	if (spdk_unlikely(sq->dt.on)) {
+ 		sq->ts_last_db_seen = spdk_get_ticks();
+ 	}
++	g_iau2_loc_dseen = iau2_loc_now();	/* inv-iau2loc6 */
+ 
+ 	if (ctrlr->sdbl != NULL && sq->qid != 0) {
+ 		/*
+@@ -8946,12 +9071,18 @@
+ 
+ 	SPDK_DEBUGLOG(vfio_user_db, "polling all SQs\n");
+ 
++	bool loc_io = false;	/* inv-iau2loc6: a poll of the group that holds the I/O SQs */
++
+ 	TAILQ_FOREACH_SAFE(sq, &vu_group->sqs, link, tmp) {
+ 		int ret;
+ 
+ 		if (spdk_unlikely(sq->sq_state != VFIO_USER_SQ_ACTIVE || !sq->size)) {
+ 			continue;
+ 		}
++		if (sq->qid != 0 && !loc_io) {
++			loc_io = true;
++			iau2_loc_poll(IAU2_LP_DRIVE);
++		}
+ 
+ 		ret = nvmf_vfio_user_sq_poll(sq);
+ 
+diff -ruN a/lib/nvmf/vfio_user_iau2.c b/lib/nvmf/vfio_user_iau2.c
+--- a/lib/nvmf/vfio_user_iau2.c
++++ b/lib/nvmf/vfio_user_iau2.c
+@@ -6,6 +6,7 @@
+ #include <string.h>
+ #include "vfio_user_iau2.h"
+ #include "vfio_user_text_pad.h"
++#include "spdk_internal/iau2_loc.h"
+ 
+ VU_TEXT_PAD64();	/* this object's .text is a multiple of 64 B: the objects linked after it keep their phase */
+ 
+@@ -258,6 +259,7 @@
+ 	int work = 0;
+ 
+ 	avail = (uint32_t)(db / 2) - k->fetched;
++	uint64_t tseen = avail != 0 ? iau2_loc_now() : 0;	/* inv-iau2loc6 */
+ 	for (n = 1; n < IAU2_GLUE_FETCH && n < avail && avail <= IAU2_DESC_LINES; n++) {	/* their misses overlap */
+ 		__builtin_prefetch(k->desc + (size_t)((k->fetched + n) % IAU2_DESC_LINES) * 64);
+ 	}
+@@ -283,6 +285,11 @@
+ 				goto out;	/* BUSY and BAD did nothing else: taken again next pass */
+ 			}
+ 			work = 1;
++			if (r == IAU2_A_ADMITTED) {	/* inv-iau2loc6 */
++				iau2_loc_stamp(IAU2_L_S_SEEN, tseen);
++				iau2_loc_stamp(IAU2_L_S_ADM, iau2_loc_now());
++				iau2_loc_arg(IAU2_LA_S, d[k->half].cb_arg);
++			}
+ 			g->sub.admitted += r == IAU2_A_ADMITTED;
+ 			g->sub.busy_recs += r == IAU2_A_BUSY;
+ 			g->sub.bad += r == IAU2_A_BAD;
+@@ -548,6 +555,9 @@
+ 				if (g->h.sq_tail != NULL) {
+ 					g->h.sq_tail(g->h.ctx, q, (unsigned)t);
+ 				}
++				for (uint64_t tn = iau2_loc_now(); prev != a->submit.announced[q]; prev++) {	/* inv-iau2loc6 */
++					iau2_loc_stamp(IAU2_L_S_ANN, tn);
++				}
+ 				work = 1;
+ 			}
+ 		}
+@@ -605,6 +615,12 @@
+ 		if (g->cldemote) {
+ 			iau2_cldemote(rec + (size_t)idx * 64);
+ 		}
++		for (uint64_t tn = iau2_loc_now(), i2 = 0; i2 < 4; i2++) {	/* inv-iau2loc6: callback records */
++			if ((line[16 * i2 + 15] & (IAU2_RF_VALID | IAU2_RF_FETCHED | IAU2_RF_EXC)) == IAU2_RF_VALID) {
++				iau2_loc_stamp(IAU2_L_F_LINE, tn);
++				iau2_loc_arg(IAU2_LA_F, *(const uint64_t *)(line + 16 * i2));
++			}
++		}
+ 		g->wr.lines++;
+ 		for (i = 0; i < 4; i++) {	/* records with a callback: not the FETCHED count, an exception once */
+ 			if (line[16 * i + 15] & IAU2_RF_VALID) {
+@@ -1037,6 +1053,9 @@
+ 		}
+ 		n = tail > f->fetched ? tail - f->fetched : f->size - f->fetched;	/* to the doorbell or the queue end */
+ 		got = iau2_drive_read_sq(f->io.a, f->q, f->fetched, n, &sq[f->fetched]);
++		for (uint64_t tn = iau2_loc_now(), i2 = 0; got > 0 && i2 < (uint64_t)got; i2++) {	/* inv-iau2loc6 */
++			iau2_loc_stamp(IAU2_L_D_FETCH, tn);
++		}
+ 		if (got > 0) {
+ 			f->cmds += (uint64_t)got;
+ 			f->fetched = (f->fetched + (uint32_t)got) % f->size;
+@@ -1074,6 +1093,7 @@
+ 			continue;
+ 		}
+ 		iau2_drive_write_cpl(f->io.a, f->q, &ring[f->fwd]);
++		iau2_loc_stamp(IAU2_L_D_FWD, iau2_loc_now());	/* inv-iau2loc6 */
+ 		n++;
+ 	}
+ 	return n;
+diff -ruN a/lib/nvmf/vfio_user_iau2_core.c b/lib/nvmf/vfio_user_iau2_core.c
+--- a/lib/nvmf/vfio_user_iau2_core.c
++++ b/lib/nvmf/vfio_user_iau2_core.c
+@@ -6,6 +6,7 @@
+ #include "spdk/nvme_spec.h"
+ #include "vfio_user_iau2_core.h"
+ #include "vfio_user_text_pad.h"
++#include "spdk_internal/iau2_loc.h"
+ 
+ VU_TEXT_PAD64();	/* this object's .text is a multiple of 64 B: the objects linked after it keep their phase */
+ 
+@@ -898,6 +899,7 @@
+ 			break;	/* the line is full: it goes out first, this entry stays for the next poll */
+ 		} else {
+ 			sqhd = c.sqhd;
++			iau2_loc_stamp(IAU2_L_F_TAKE, iau2_loc_now());	/* inv-iau2loc6 */
+ 		}
+ 		done++;
+ 		got++;

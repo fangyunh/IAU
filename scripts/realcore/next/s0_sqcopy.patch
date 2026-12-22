@@ -1,0 +1,80 @@
+--- a/lib/nvme/nvme_pcie_common.c	2026-11-21 20:30:00.310248390 +0000
++++ b/lib/nvme/nvme_pcie_common.c	2026-11-21 20:30:28.681117480 +0000
+@@ -24,6 +24,10 @@
+ /* P14: the doorbell-cost knob (nvme_pcie_internal.h nvme_db_cost()), same evidence line as the IAU fork */
+ uint64_t g_nvme_db_cost_ticks;
+ 
++/* E1: SPDK_SQ_COPY selects how nvme_pcie_copy_command() writes the SQ entry; 0 = stock (unset or "nt") */
++enum { SQ_COPY_NT = 0, SQ_COPY_P8, SQ_COPY_NT4, SQ_COPY_P4 };
++static int g_sq_copy;
++
+ void __attribute__((noinline))
+ nvme_db_cost_spin(uint64_t ticks)
+ {
+@@ -53,6 +57,24 @@
+ 		fprintf(stderr, "MD_DBCOST ssd_ns=%ld iau_ns=0 ticks=%" PRIu64 " iau_ticks=0\n",
+ 			ns, g_nvme_db_cost_ticks);
+ 	}
++
++	const char *m = getenv("SPDK_SQ_COPY");
++
++	if (m == NULL || strcmp(m, "nt") == 0) {
++		g_sq_copy = SQ_COPY_NT;
++	} else if (strcmp(m, "p8") == 0) {
++		g_sq_copy = SQ_COPY_P8;
++	} else if (strcmp(m, "nt4") == 0) {
++		g_sq_copy = SQ_COPY_NT4;
++	} else if (strcmp(m, "p4") == 0) {
++		g_sq_copy = SQ_COPY_P4;
++	} else {
++		fprintf(stderr, "SPDK_SQ_COPY=%s is not one of nt, p8, nt4, p4\n", m);
++		abort();
++	}
++	if (g_sq_copy != SQ_COPY_NT) {
++		fprintf(stderr, "MD_SQCOPY mode=%s\n", m);
++	}
+ }
+ 
+ /* once per process, from the first IO qpair construct (pthread_once: perf's workers create qpairs concurrently) */
+@@ -685,6 +707,11 @@
+ 	}
+ }
+ 
++/* E1: one load of the given width through a register the compiler cannot see through (no store merging, no vectors) */
++#define SQ_COPY_LD(v, expr) do { (v) = (expr); __asm__("" : "+r"(v)); } while (0)
++#define SQ_COPY_16(X) X(0) X(1) X(2) X(3) X(4) X(5) X(6) X(7) X(8) X(9) X(10) X(11) X(12) X(13) X(14) X(15)
++#define SQ_COPY_8(X) X(0) X(1) X(2) X(3) X(4) X(5) X(6) X(7)
++
+ static inline void
+ nvme_pcie_copy_command(struct spdk_nvme_cmd *dst, const struct spdk_nvme_cmd *src)
+ {
+@@ -693,6 +720,29 @@
+ 	__m128i *d128 = (__m128i *)dst;
+ 	const __m128i *s128 = (const __m128i *)src;
+ 
++	if (spdk_unlikely(g_sq_copy != SQ_COPY_NT)) {	/* E1: the stock copy below stays the straight path */
++		uint64_t *d64 = (uint64_t *)dst;
++		const uint64_t *s64 = (const uint64_t *)src;
++		uint32_t *d32 = (uint32_t *)dst;
++		const uint32_t *s32 = (const uint32_t *)src;
++		uint64_t q;
++		uint32_t w;
++
++		if (g_sq_copy == SQ_COPY_P8) {		/* 8 x 64-bit load, plain store */
++#define X(i) SQ_COPY_LD(q, s64[i]); d64[i] = q;
++			SQ_COPY_8(X)
++#undef X
++		} else if (g_sq_copy == SQ_COPY_NT4) {	/* 16 x 32-bit load, non-temporal store */
++#define X(i) SQ_COPY_LD(w, s32[i]); _mm_stream_si32((int *)&d32[i], (int)w);
++			SQ_COPY_16(X)
++#undef X
++		} else {				/* p4: 16 x 32-bit load, plain store */
++#define X(i) SQ_COPY_LD(w, s32[i]); d32[i] = w;
++			SQ_COPY_16(X)
++#undef X
++		}
++		return;
++	}
+ 	_mm_stream_si128(&d128[0], _mm_load_si128(&s128[0]));
+ 	_mm_stream_si128(&d128[1], _mm_load_si128(&s128[1]));
+ 	_mm_stream_si128(&d128[2], _mm_load_si128(&s128[2]));

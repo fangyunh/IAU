@@ -1,0 +1,16 @@
+# inv-patch: iau2_loc_lfence
+# purpose: serialized stamps for the iau2_loc6 overlays (lfence before rdtsc): a stamp is taken only after every earlier load has its data (Task 27 round 3 Locate, fetch -> decode)
+# safety: SAFE
+# breaks: none
+# env: none (diagnostic, never a measured binary)
+# base: iau2_loc6n.patch
+--- a/include/spdk_internal/iau2_loc.h
++++ b/include/spdk_internal/iau2_loc.h
+@@ -50,6 +50,7 @@
+ static inline uint64_t
+ iau2_loc_now(void)
+ {
++	__builtin_ia32_lfence();	/* inv-iau2loc6nf: every earlier load has its data before the stamp */
+ 	return __builtin_ia32_rdtsc();
+ }
+ 

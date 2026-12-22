@@ -1,0 +1,97 @@
+diff --git a/spdk/lib/nvme/nvme_iau2.c b/spdk/lib/nvme/nvme_iau2.c
+index f53eeb23..eba11d9c 100644
+--- a/spdk/lib/nvme/nvme_iau2.c
++++ b/spdk/lib/nvme/nvme_iau2.c
+@@ -499,11 +499,10 @@ iau2_detach(struct nvme_iau2_att *a)
+ 			" doorbells=%" PRIu64 " lines=%" PRIu64 " cb_fallback=%" PRIu64 " core=%u declined=%" PRIu64 " req=%"
+ 			PRIu64 " split_children=%" PRIu64 " fused=%" PRIu64 " resent=%" PRIu64 " retries=%" PRIu64
+ 			" giveups=%" PRIu64 " aborts=%" PRIu64 " cancelled=%" PRIu64 " drvcmds=%" PRIu64 " ended=%" PRIu64
+-			" xinst=%" PRIu64 " refused_inflight=%" PRIu64 " refused_room=%" PRIu64 " queued_max=%" PRIu64 " refused_free=%" PRIu64 "\n",
++			" xinst=%" PRIu64 "\n",
+ 			a->st.submitted, a->st.records, a->st.busy, a->st.exc, a->st.doorbells, a->st.lines, a->st.cb_fallback,
+ 			a->core, a->st.declined, a->st.req, a->st.split_children, a->st.fused, a->xs.resent, a->xs.retries,
+-			a->xs.giveups, a->xs.aborts, a->xs.cancelled, a->xs.drvcmds, a->xs.ended, a->xinst,
+-			a->xs.refused_inflight, a->xs.refused_room, a->xs.queued_max, a->xs.refused_free);
++			a->xs.giveups, a->xs.aborts, a->xs.cancelled, a->xs.drvcmds, a->xs.ended, a->xinst);
+ 		a->desc[a->pos++ % (2 * IAU2_DESC_LINES)] = (struct iau2_desc) { .w0 = IAU2_OP_DETACH };
+ 		if (a->pos & 1) {
+ 			a->desc[a->pos++ % (2 * IAU2_DESC_LINES)] = (struct iau2_desc) { .w0 = IAU2_OP_NONE };
+@@ -692,7 +691,6 @@ nvme_iau2_rw(struct spdk_nvme_ns *ns, struct spdk_nvme_qpair *qpair, void *buffe
+ 	}
+ 	pos = a->pos;
+ 	if (spdk_unlikely(a->inflight >= NVME_IAU2_MAX_INFLIGHT || !iau2_room(a))) {
+-		a->xs.refused_free++;
+ 		return -ENOMEM;
+ 	}
+ 	d = &a->desc[pos % (2 * IAU2_DESC_LINES)];
+@@ -843,7 +841,6 @@ iau2_submit_request(struct spdk_nvme_qpair *qpair, struct nvme_request *req)
+ 		}
+ 	}
+ 	if (spdk_unlikely(a->inflight >= NVME_IAU2_MAX_INFLIGHT || !iau2_room(a))) {
+-		a->inflight >= NVME_IAU2_MAX_INFLIGHT ? a->xs.refused_inflight++ : a->xs.refused_room++;
+ 		a->stock = 1;	/* the stock layer queues it; the stock pass resubmits it */
+ 		return -EAGAIN;
+ 	}
+@@ -987,11 +984,7 @@ iau2_e_check(struct nvme_iau2_att *a, const struct spdk_nvme_ns *ns, uint32_t io
+ 	    (*idx = fn == a->last_cb ? a->last_idx : iau2_cb_find(a, fn != NULL ? fn : iau2_cb_nop)) >= IAU2_CB_TABLE) {
+ 		return IAU2_DECLINE;
+ 	}
+-	if (spdk_unlikely(a->inflight >= NVME_IAU2_MAX_INFLIGHT || !iau2_room(a))) {
+-		a->xs.refused_free++;
+-		return -ENOMEM;
+-	}
+-	return 0;
++	return a->inflight >= NVME_IAU2_MAX_INFLIGHT || !iau2_room(a) ? -ENOMEM : 0;
+ }
+ 
+ /* a list for cb_arg (*e, not yet taken; iau2_e_check() passed, so the pool has one): IAU2_DECLINE when a list IO with
+@@ -1842,7 +1835,6 @@ iau2_stock_pass(struct nvme_iau2_att *a, struct spdk_nvme_transport_poll_group *
+ 		spdk_nvme_disconnected_qpair_cb cb)
+ {
+ 	struct spdk_nvme_qpair *qp, *tmp;
+-	uint64_t held = 0;
+ 	int64_t s;
+ 
+ 	a->in_stock = 1;	/* a free in its callbacks may drain (nvme_iau2_defer_free()) */
+@@ -1855,7 +1847,6 @@ iau2_stock_pass(struct nvme_iau2_att *a, struct spdk_nvme_transport_poll_group *
+ 	a->sweep = 0;
+ 	a->stock = a->rq.n != 0;
+ 	STAILQ_FOREACH(qp, &tg->connected_qpairs, poll_group_stailq) {
+-		held += qp->num_outstanding_reqs;	/* before the resubmits (queued_max=) */
+ 		if (!STAILQ_EMPTY(&qp->queued_req) && nvme_qpair_get_state(qp) == NVME_QPAIR_ENABLED) {
+ 			nvme_qpair_resubmit_requests(qp, UINT16_MAX);	/* until one is refused again */
+ 		}
+@@ -1863,7 +1854,6 @@ iau2_stock_pass(struct nvme_iau2_att *a, struct spdk_nvme_transport_poll_group *
+ 			a->stock = 1;
+ 		}
+ 	}
+-	a->xs.queued_max = spdk_max(a->xs.queued_max, held);
+ 	/* frees deferred inside a record pass (nvme_iau2_defer_free()) that the stock poll did not run (a disconnected
+ 	 * qpair, a failed controller's): here, outside it */
+ 	STAILQ_FOREACH_SAFE(qp, &tg->connected_qpairs, poll_group_stailq, tmp) {
+diff --git a/spdk/lib/nvme/nvme_iau2.h b/spdk/lib/nvme/nvme_iau2.h
+index b9a57f3d..8df6436e 100644
+--- a/spdk/lib/nvme/nvme_iau2.h
++++ b/spdk/lib/nvme/nvme_iau2.h
+@@ -72,7 +72,7 @@
+  *   to put both halves on one queue, adjacent, in one announce), an accel sequence or memory domain, a buffer not dword aligned, a scattered IO on a drive without SGL support or beyond one list or with
+  *   a bit bucket, a scattered pass-through, a pass-through above two pages without SGL) or cb_fallback= (the callback
+  *   table has no index for the request path). -EAGAIN at the in-flight bound or without ring room (never for a list:
+- *   the pool holds one per IO in flight; counted refused_inflight= / refused_room=): the stock layer queues the request (as for a PCIe queue without a free tracker) and the stock pass resubmits it,
++ *   the pool holds one per IO in flight): the stock layer queues the request (as for a PCIe queue without a free tracker) and the stock pass resubmits it,
+  *   so a split parent never loses a child to a full ring (with -ENOMEM the stock layer would drop the remaining
+  *   children and complete the parent from the submitted ones' status alone).
+  *   Detach at poll-group destroy (no qpair left and no IO in flight, else -EBUSY): IAU2_STATS, a DETACH descriptor
+@@ -228,12 +228,6 @@ struct nvme_iau2_att {
+ 		uint64_t	cancelled;	/* held IO descriptors an abort ended in the host */
+ 		uint64_t	drvcmds;	/* drive commands (DRIVE_DOWN, _RETRY_ALL, _GIVEUP_ALL; Task 12c) */
+ 		uint64_t	ended;		/* held IO descriptors a reset's give-up or a dead drive ended in the host */
+-		/* plan 2026-12-21: request-path refusals (-EAGAIN) by cause, the in-flight bound first (a queued request
+-		 * refused again counts again), and the most requests the stock layer held on the group's qpairs at a
+-		 * stock pass (their num_outstanding_reqs: the queued ones, also declined ones in their own queues and
+-		 * split parents) */
+-		uint64_t	refused_inflight, refused_room, queued_max;
+-		uint64_t	refused_free;	/* request-free submits refused with -ENOMEM (nvme_iau2_rw, iau2_e_check) */
+ 	} xs;
+ 	/* controller reset, failure and qpair teardown (Task 12c) */
+ 	uint16_t		drv_idx1;	/* iau2_drive_done()'s callback index + 1 (0: none yet) */
