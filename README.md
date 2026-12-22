@@ -134,22 +134,6 @@ The scripts default to the CPU split of our server: measurements on CPUs 0-7, bu
 - `IAU_RTL_CPUS=0-7 taskset -c 0-7 bash rtl/iau/run_unit.sh ...` sets the CPU set the RTL runners accept (default `8-15`). They refuse to start under any other affinity or while a campaign runs, so that they never disturb a measurement.
 - The cells file names the CPUs of a measurement in its columns `app_cpus`, `dev_cpus` and `engine_cpus`. Keep them on one socket and off the build CPUs.
 
-## Paper results and their data
-
-| In the paper | Data | Command |
-|---|---|---|
-| cycles per I/O by driver stage (`figures/cycle_breakdown.*`) | `results/realcore/fxd_stage_groups.csv`, made from `fxd_stage` | `python3 scripts/plot/plot_cycle_breakdown.py` |
-| IOPS per core against queue depth, 1.40x to 1.95x (`figures/eval_depth.*`) | `results/realcore/fxd_stage/ledger.csv` | `python3 scripts/plot/plot_eval.py` |
-| speedup per workload (`figures/eval_speedup.*`) | `results/realcore/fx_table.csv` (`fx_wr`), `fxd_stage` | `python3 scripts/plot/plot_eval.py` |
-| one to eight application cores (`figures/eval_scaling.*`) | `results/realcore/fx_scaling.csv` | `python3 scripts/plot/plot_eval.py` |
-| 150 million IOPS at 300 MHz | `results/iau_rtl/sim/perf/cp1/` | `run_regress.sh --repro perf_cp1` |
-| 0.33 mm², 0.727 MB of SRAM and 0.18 W at 300 MHz on ASAP7 | `results/iau_rtl/syn/must_3333/` | `run_regress.sh --repro all --from-results` |
-
-`results/README.md` describes every data folder.
-
-## Names used in the code
-
-The source uses the identifier `iau2` for this design (files `iau2_*.v`, `nvme_iau2.c`, `vfio_user_iau2*.c`, knobs `IAU2_*`, harness mode 7). In the data, the arm `TSd` is the IAU and the arm `S0nd` is native SPDK. The quick start arms `TSs` and `S0nt` are the same two drivers without the DMA engine.
 
 ## RTL
 
@@ -219,34 +203,6 @@ scripts/realcore/stop_target.sh
 
 An arm row gives the build of `spdk_nvme_perf` (`variant`), the build of `nvmf_tgt` (`tgt_variant`), the driver (`mode`: 0 is the native SPDK path, 7 is the IAU driver), the knobs (`env`) and the trace (empty replays the BigANN trace, `none` uses the workload of the cell). A cell row gives the CPUs, the number of SSDs (`controllers`), the queue depth per SSD (`qd`), the workload and the SSD model. `gen_inv_points.py` rotates the arm order from repeat to repeat. `check_l.py` checks in the logs of every point that its knobs took effect.
 
-| Knob | Meaning |
-|---|---|
-| `SPDK_DB_COST_NS=130`, `SPDK_DB_COST_IAU_NS=130` | core time charged for every doorbell write of the native driver and of the IAU driver |
-| `IAU2_TS=1` | the IAU runs as the timing stand-in. Without it, mode 7 runs the C model |
-| `IAU2_TS_DELIVERY`, `IAU_CQ_DMA` | how the IAU's records and native SPDK's completions are written: `dsa` is an Intel DSA device as the DMA engine. `IAU2_TS_DELIVERY=store`, or no `IAU_CQ_DMA`, is plain stores of the emulating thread |
-| `IAU_DEV_MODEL=ctrlr`, `IAU_DEV_CHANNELS=64` | SSD model: every controller is one SSD with 64 channels, up to 16 million IOPS |
-
-`ledger.csv` of a campaign has one row per point: `iops`, `busy_max` (the busiest emulating thread, as a fraction of its time), `p50_us` and `p99_us` (latency), `mmio_per_io` (doorbell writes per I/O), and `cycles_per_io` and `ghz` of the application core. The last two are filled when the campaign runs with `RC_CAMPAIGN_PERF_STAT=2`, which needs `perf`.
-
-`scripts/realcore/next/node/` holds the node setup used for the paper's data: packages, builds, clock pinning and DSA setup (`cl_node.sh`, `cl_dsa.sh`). Its patches rebuild the measured binaries from this tree:
-
-- `nx-t1d.patch` turns `spdk/` into the exact source of the IAU binaries behind `results/realcore/` (source digest in `nx-t1d.digest`, computed by `cl_srcsum.sh`). The tree here is 3 files newer.
-- `nx-p14a.patch` gives the harness files of the native SPDK baseline. Its `perf.c` is also stored as `perf_p14.c`, which `make_s0_tree.sh` puts on upstream SPDK 08e30b18. The result is the source of the measured baseline (digest `upstream-harness-p14.digest`).
-
-`cl_node.sh` expects the clone at the path of the measured runs (its variable `NR`). `scripts/realcore/next/stage_cycles.py` turns profiled runs into cycles per I/O by stage.
-
-## Figures
-
-```bash
-python3 scripts/plot/plot_cycle_breakdown.py   # figures/cycle_breakdown.*
-python3 scripts/plot/plot_eval.py              # figures/eval_depth.*, eval_speedup.*, eval_scaling.*
-python3 scripts/plot/make_iau_symbol.py        # figures/iau_symbol.*
-python3 scripts/plot/make_iau_pictures.py      # figures/iau_pic_*.*
-python3 scripts/plot/plot_iau_overview.py      # figures/iau_overview.*, iau_flow.*
-python3 scripts/plot/plot_iau_internals.py     # figures/iau_internals.*
-```
-
-The first two need matplotlib and read `results/realcore/`. The others need `rsvg-convert`.
 
 ## License
 
